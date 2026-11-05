@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "rule_version": "1.1",
+  "version": "1.2",
+  "rule_version": "1.2",
   "updated": "2026-11-05",
   "meta": {
     "total_capital": 101280.5,
@@ -169,9 +169,64 @@
       "status": "唯一接近成本的一只，MA60上行，距52周高-5.9%"
     }
   ],
+  "universe": [
+    {"code": "sh600519", "name": "贵州茅台"}, {"code": "sh600030", "name": "中信证券"},
+    {"code": "sz000725", "name": "京东方Ａ"}, {"code": "sz000977", "name": "浪潮信息"},
+    {"code": "sh601127", "name": "赛力斯"}, {"code": "sh601766", "name": "中国中车"},
+    {"code": "sz000425", "name": "徐工机械"}, {"code": "sh601689", "name": "拓普集团"},
+    {"code": "sh600487", "name": "亨通光电"}, {"code": "sh600522", "name": "中天科技"},
+    {"code": "sh603893", "name": "瑞芯微"}, {"code": "sh688825", "name": "长鑫科技"},
+    {"code": "sz300408", "name": "三环集团"}, {"code": "sz002384", "name": "东山精密"},
+    {"code": "sz002851", "name": "麦格米特"}, {"code": "sh600879", "name": "航天电子"},
+    {"code": "sh600585", "name": "海螺水泥"}, {"code": "sh601168", "name": "西部矿业"},
+    {"code": "sz002335", "name": "科华数据"}, {"code": "sh603993", "name": "洛阳钼业"},
+    {"code": "sh513010", "name": "恒生科技ETF"}, {"code": "sz002460", "name": "赣锋锂业"},
+    {"code": "sh603019", "name": "中科曙光"}, {"code": "sh603568", "name": "伟明环保"},
+    {"code": "sh601611", "name": "中国核建"}, {"code": "sh600415", "name": "小商品城"},
+    {"code": "sh513120", "name": "港股创新药ETF"}, {"code": "sz300499", "name": "高澜股份"},
+    {"code": "sh601698", "name": "中国卫通"}, {"code": "sh600118", "name": "中国卫星"},
+    {"code": "sz000831", "name": "中国稀土"}, {"code": "sz300260", "name": "新莱应材"},
+    {"code": "sh600989", "name": "宝丰能源"}, {"code": "sh512480", "name": "半导体ETF"},
+    {"code": "sh512010", "name": "医药ETF"}, {"code": "sz159928", "name": "消费ETF"},
+    {"code": "sz159530", "name": "机器人ETF"}, {"code": "sh510500", "name": "中证500ETF"},
+    {"code": "sh510050", "name": "上证50ETF"}, {"code": "sh513050", "name": "中概互联ETF"},
+    {"code": "sh601688", "name": "华泰证券"}, {"code": "sz002487", "name": "大金重工"}
+  ],
+  "theme": [
+    {"code": "sz002371", "name": "北方华创", "theme_tag": "半导体设备", "T": 0},
+    {"code": "sh688072", "name": "拓荆科技", "theme_tag": "半导体设备", "T": 0},
+    {"code": "sh688120", "name": "华海清科", "theme_tag": "半导体设备", "T": 0},
+    {"code": "sh688041", "name": "海光信息", "theme_tag": "AI算力", "T": 0},
+    {"code": "sz002463", "name": "沪电股份", "theme_tag": "AI算力", "T": 0},
+    {"code": "sh601138", "name": "工业富联", "theme_tag": "AI算力", "T": 0},
+    {"code": "sh600406", "name": "国电南瑞", "theme_tag": "电力设备", "T": 11},
+    {"code": "sz002028", "name": "思源电气", "theme_tag": "电力设备", "T": 0},
+    {"code": "sh600089", "name": "特变电工", "theme_tag": "电力设备", "T": 0},
+    {"code": "sh600276", "name": "恒瑞医药", "theme_tag": "创新药", "T": 15},
+    {"code": "sh603259", "name": "药明康德", "theme_tag": "创新药", "T": 9},
+    {"code": "hk06160", "name": "百济神州", "theme_tag": "创新药", "T": 30},
+    {"code": "sz000333", "name": "美的集团", "theme_tag": "消费制造", "T": 30},
+    {"code": "sz002475", "name": "立讯精密", "theme_tag": "消费电子", "T": 0},
+    {"code": "sz002050", "name": "三花智控", "theme_tag": "机器人/热管理", "T": 0}
+  ],
   "core": [],
-  "theme": [],
-  "inbox": [],
+  "inbox": [
+    {"code": "sh600183", "name": "生益科技", "theme_tag": "覆铜板"},
+    {"code": "sz002916", "name": "深南电路", "theme_tag": "PCB"},
+    {"code": "sh603986", "name": "兆易创新", "theme_tag": "存储/MCU"},
+    {"code": "sh688521", "name": "芯原股份", "theme_tag": "芯片IP"},
+    {"code": "sz002837", "name": "英维克", "theme_tag": "液冷"},
+    {"code": "sz300274", "name": "阳光电源", "theme_tag": "光储"},
+    {"code": "sz002202", "name": "金风科技", "theme_tag": "风电"},
+    {"code": "sh601727", "name": "上海电气", "theme_tag": "电力设备"},
+    {"code": "sh601179", "name": "中国西电", "theme_tag": "输配电"},
+    {"code": "sh600547", "name": "山东黄金", "theme_tag": "贵金属"},
+    {"code": "sh601318", "name": "中国平安", "theme_tag": "保险"},
+    {"code": "sh601888", "name": "中国中免", "theme_tag": "免税"},
+    {"code": "sz002714", "name": "牧原股份", "theme_tag": "养殖"},
+    {"code": "sh600584", "name": "长电科技", "theme_tag": "封测"},
+    {"code": "sz002156", "name": "通富微电", "theme_tag": "封测"}
+  ],
   "income": [
     { "code": "sz000651", "name": "格力电器", "note": "收息候选" },
     { "code": "sh601009", "name": "南京银行", "note": "收息候选" },
@@ -180,12 +235,21 @@
     { "code": "sh601088", "name": "中国神华", "note": "收息候选" },
     { "code": "sh601919", "name": "中远海控", "note": "收息候选" },
     { "code": "sh601225", "name": "陕西煤业", "note": "收息候选" },
-    { "code": "sh512890", "name": "红利低波ETF华泰柏瑞", "note": "红利工具" }
+    { "code": "sh512890", "name": "红利低波ETF华泰柏瑞", "note": "红利工具" },
+    { "code": "sz159201", "name": "自由现金流ETF华夏", "note": "现金流工具" }
+  ],
+  "dca": [
+    { "code": "sh513650", "name": "标普500ETF南方" },
+    { "code": "sz159941", "name": "纳指ETF广发" },
+    { "code": "sz159866", "name": "日经ETF工银" },
+    { "code": "sh510300", "name": "沪深300ETF华泰柏瑞" },
+    { "code": "sz159509", "name": "纳指科技ETF景顺" },
+    { "code": "sz161128", "name": "标普信息科技LOF" }
   ],
   "rejected": [],
   "_pending": {
-    "core_selection": "核心池 20 只待从 141 只「待买」中逐只过三问筛选",
-    "inbox_cleanup": "「待买」141 只、「历史」78 只尚未清理",
+    "core_pool": "核心池 0 只。主题池 15 只中仅美的集团/百济神州趋势满分，但美的资金分 7/25（5日主力净流出8738万、量比0.93），百济 PE 74.6 且未盈利，均未过 75 分线。等资金面转正由每日扫描自动晋级。",
+    "watchlist_cleanup": "386 → 96。274 只已软删除，需用户在自选股 App 里手动清空「待删除」分组后才彻底生效；「待买」「历史」「疫情股」「光刻胶」「AI选股」分组在清空后会自动变空，可手动删除分组。",
     "holdings_action": "3 只待处置决策：515880（清仓建议）、588200（减半建议）、588000（减半建议）"
   }
 }
