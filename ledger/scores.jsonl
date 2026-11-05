@@ -5,3 +5,39 @@
 {"date":"2026-11-05","code":"sh588000","name":"科创50ETF华夏","T":0,"M":7.5,"F":15,"V":10,"total":32.5,"max":80,"rule_version":"1.1","close":1.358,"note":"破全部均线"}
 {"date":"2026-11-05","code":"sh588200","name":"科创芯片ETF嘉实","T":0,"M":7.5,"F":15,"V":10,"total":32.5,"max":80,"rule_version":"1.1","close":0.863,"note":"破全部均线，20日主力净流出18亿"}
 {"date":"2026-11-05","code":"sh515880","name":"通信ETF国泰","T":0,"M":2.5,"F":15,"V":10,"total":27.5,"max":80,"rule_version":"1.1","close":0.429,"note":"全池最差，20日主力净流出22.2亿"}
+{"date": "2026-11-05", "code": "sz002315", "name": "焦点科技", "T": 30, "M": 15, "F": null, "V": null, "total": 45, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh601900", "name": "南方传媒", "T": 30, "M": 0, "F": null, "V": null, "total": 30, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh600233", "name": "圆通速递", "T": 30, "M": 0, "F": null, "V": null, "total": 30, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603129", "name": "春风动力", "T": 20, "M": 0, "F": null, "V": null, "total": 20, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh688169", "name": "石头科技", "T": 20, "M": 0, "F": null, "V": null, "total": 20, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh601156", "name": "东航物流", "T": 20, "M": 15, "F": null, "V": null, "total": 35, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603893", "name": "瑞芯微", "T": 20, "M": 15, "F": null, "V": null, "total": 35, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh688036", "name": "传音控股", "T": 15, "M": 0, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz002850", "name": "科达利", "T": 15, "M": 7, "F": null, "V": null, "total": 22, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603225", "name": "新凤鸣", "T": 15, "M": 0, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz300529", "name": "健帆生物", "T": 15, "M": 0, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh688516", "name": "奥特维", "T": 11, "M": 15, "F": null, "V": null, "total": 26, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz301606", "name": "绿联科技", "T": 11, "M": 8, "F": null, "V": null, "total": 19, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz300014", "name": "亿纬锂能", "T": 11, "M": 0, "F": null, "V": null, "total": 11, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603606", "name": "东方电缆", "T": 11, "M": 15, "F": null, "V": null, "total": 26, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh600309", "name": "万华化学", "T": 11, "M": 0, "F": null, "V": null, "total": 11, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz002517", "name": "恺英网络", "T": 11, "M": 8, "F": null, "V": null, "total": 19, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh601233", "name": "桐昆股份", "T": 10, "M": 0, "F": null, "V": null, "total": 10, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh605117", "name": "德业股份", "T": 10, "M": 15, "F": null, "V": null, "total": 25, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603596", "name": "伯特利", "T": 6, "M": 0, "F": null, "V": null, "total": 6, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz301275", "name": "汉朔科技", "T": 6, "M": 0, "F": null, "V": null, "total": 6, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz001301", "name": "尚太科技", "T": 6, "M": 7, "F": null, "V": null, "total": 13, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603613", "name": "国联股份", "T": 6, "M": 0, "F": null, "V": null, "total": 6, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz002493", "name": "荣盛石化", "T": 4, "M": 0, "F": null, "V": null, "total": 4, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh688019", "name": "安集科技", "T": 4, "M": 15, "F": null, "V": null, "total": 19, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603379", "name": "三美股份", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh603659", "name": "璞泰来", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz000893", "name": "亚钾国际", "T": 0, "M": 0, "F": null, "V": null, "total": 0, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh600346", "name": "恒力石化", "T": 0, "M": 0, "F": null, "V": null, "total": 0, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz002273", "name": "水晶光电", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz000680", "name": "山推股份", "T": 0, "M": 15, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz002709", "name": "天赐材料", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz301358", "name": "湖南裕能", "T": 0, "M": 15, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz300750", "name": "宁德时代", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sz000792", "name": "盐湖股份", "T": 0, "M": 15, "F": null, "V": null, "total": 15, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
+{"date": "2026-11-05", "code": "sh688012", "name": "中微公司", "T": 0, "M": 8, "F": null, "V": null, "total": 8, "max": 45, "partial": true, "rule_version": "1.3", "note": "全市场选股初筛：仅算趋势30+资金15（缺量比/换手/融资）"}
