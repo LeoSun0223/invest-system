@@ -1,0 +1,124 @@
+{
+  "version": "1.0",
+  "updated": "2026-11-05",
+  "meta": {
+    "total_capital": null,
+    "capital_note": "待用户填写总资金，用于仓位百分比换算",
+    "risk_flags": {
+      "consecutive_stops": 0,
+      "trading_paused_until": null
+    }
+  },
+  "holdings": [
+    {
+      "code": "sh588000",
+      "name": "科创50ETF华夏",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "科技成长",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sh588200",
+      "name": "科创芯片ETF嘉实",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "半导体",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sz159516",
+      "name": "半导体设备ETF国泰",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "半导体",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sh515880",
+      "name": "通信ETF国泰",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "通信/AI算力",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sz159326",
+      "name": "电网设备ETF华夏",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "电力设备",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sh518880",
+      "name": "黄金ETF华安",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "贵金属/避险",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    },
+    {
+      "code": "sh513850",
+      "name": "美国50ETF易方达",
+      "cost": null,
+      "shares": null,
+      "entry_date": null,
+      "theme": "海外宽基",
+      "thesis": "",
+      "stop_loss": null,
+      "target": null,
+      "score_history": [],
+      "status": "待补成本"
+    }
+  ],
+  "core": [],
+  "theme": [],
+  "inbox": [],
+  "income": [
+    { "code": "sz000651", "name": "格力电器", "note": "收息候选" },
+    { "code": "sh601009", "name": "南京银行", "note": "收息候选" },
+    { "code": "sh601988", "name": "中国银行", "note": "收息候选" },
+    { "code": "sh600900", "name": "长江电力", "note": "收息候选" },
+    { "code": "sh601088", "name": "中国神华", "note": "收息候选" },
+    { "code": "sh601919", "name": "中远海控", "note": "收息候选" },
+    { "code": "sh601225", "name": "陕西煤业", "note": "收息候选" },
+    { "code": "sh512890", "name": "红利低波ETF华泰柏瑞", "note": "红利工具" }
+  ],
+  "rejected": [],
+  "_pending": {
+    "core_selection": "核心池 20 只待用户确认后填入",
+    "inbox_cleanup": "收件箱待从 386 只自选中按三问筛选后填入",
+    "state_source": "持仓成本需用户提供，否则无法计算止损与浮盈"
+  }
+}
