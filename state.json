@@ -403,82 +403,130 @@
     {
       "code": "sh600183",
       "name": "生益科技",
-      "theme_tag": "覆铜板"
+      "theme_tag": "覆铜板AI",
+      "trigger": "站上104(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002916",
       "name": "深南电路",
-      "theme_tag": "PCB"
+      "theme_tag": "PCB",
+      "trigger": "站上281(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh603986",
       "name": "兆易创新",
-      "theme_tag": "存储/MCU"
+      "theme_tag": "存储MCU",
+      "trigger": "站上282(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh688521",
       "name": "芯原股份",
-      "theme_tag": "芯片IP"
+      "theme_tag": "芯片IP",
+      "trigger": "站上120(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002837",
       "name": "英维克",
-      "theme_tag": "液冷"
+      "theme_tag": "液冷",
+      "trigger": "站上43.3(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz300274",
       "name": "阳光电源",
-      "theme_tag": "光储"
+      "theme_tag": "光储",
+      "trigger": "突破89.4(MA60)",
+      "invalidate": "跌破74.8(MA20)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002202",
       "name": "金风科技",
-      "theme_tag": "风电"
+      "theme_tag": "风电",
+      "trigger": "突破17.6(MA60)",
+      "invalidate": "跌破15.0(MA20)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh601727",
       "name": "上海电气",
-      "theme_tag": "电力设备"
+      "theme_tag": "电力设备",
+      "trigger": "突破6.47(MA60)",
+      "invalidate": "跌破6.14",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh601179",
       "name": "中国西电",
-      "theme_tag": "输配电"
+      "theme_tag": "输配电",
+      "trigger": "突破12.13(MA60)",
+      "invalidate": "跌破11.07",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh600547",
       "name": "山东黄金",
-      "theme_tag": "贵金属"
+      "theme_tag": "贵金属",
+      "trigger": "突破30.5(MA60)",
+      "invalidate": "跌破25.6(MA20)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh601318",
       "name": "中国平安",
-      "theme_tag": "保险"
+      "theme_tag": "保险",
+      "trigger": "突破56.0(MA250)",
+      "invalidate": "跌破53.2(MA60)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh601888",
       "name": "中国中免",
-      "theme_tag": "免税"
+      "theme_tag": "免税",
+      "trigger": "突破67.2(MA250)",
+      "invalidate": "跌破53.9(MA120)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002714",
       "name": "牧原股份",
-      "theme_tag": "养殖"
+      "theme_tag": "养殖",
+      "trigger": "回踩43.3(MA250)不破",
+      "invalidate": "跌破41.5(MA20)",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sh600584",
       "name": "长电科技",
-      "theme_tag": "封测"
+      "theme_tag": "封测",
+      "trigger": "站上55.6(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002156",
       "name": "通富微电",
-      "theme_tag": "封测"
+      "theme_tag": "封测",
+      "trigger": "站上46.8(MA20)再评估",
+      "invalidate": "当前不买",
+      "note_date": "2026-11-05"
     },
     {
       "code": "sz002315",
       "name": "焦点科技",
-      "theme_tag": "跨境电商/AI"
+      "theme_tag": "跨境电商AI",
+      "trigger": "回踩29.7(MA250)不破且缩量",
+      "invalidate": "跌破26.4(MA20)",
+      "note_date": "2026-11-05"
     }
   ],
   "income": [
