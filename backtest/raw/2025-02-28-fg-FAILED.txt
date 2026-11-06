@@ -1,0 +1,15 @@
+2025-02-28 fund_flow collection FAILED - all 8 units blocked by upstream rate limit
+time_window: 2025-02-19..2025-02-28  (D=2025-02-28)
+error: error_type=2 suggest=2 msg=服务限频
+
+g1  sh601985,... (20 codes)   attempts=5  last=11:43  status=FAILED  (no file written)
+g2  sh601838,... (20 codes)   attempts=1  last=11:41  status=FAILED  (no file written)
+g3  sh600905,... (20 codes)   attempts=0  last=-       status=SKIPPED (upstream limit confirmed global)
+g4  sh688396,... (20 codes)   attempts=0  last=-       status=SKIPPED (upstream limit confirmed global)
+g5  sh600585,... (20 codes)   attempts=0  last=-       status=SKIPPED (upstream limit confirmed global)
+g6  sh688111,... (20 codes)   attempts=0  last=-       status=SKIPPED (upstream limit confirmed global)
+g7  sz002027,... (20 codes)   attempts=0  last=-       status=SKIPPED (upstream limit confirmed global)
+g8  sh601901,... (11 codes)   attempts=1  last=11:44  status=FAILED  (no file written)
+
+note: retries spaced 20s/60s/120s; small-payload probe (g8, 11 codes) also limited => quota-level block, not payload-related.
+note: 2025-02-28-fg1..fg8.json NOT created. Prior files (2025-02-28-a/b/idx.json) untouched.
