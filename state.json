@@ -26,6 +26,10 @@
       "stop_loss_never_executed": true
     }
   },
+  "income_review": {
+    "last_date": null,
+    "note": "收息池 §4.10 复核记录。按月份判定，不按星期几：本月无记录则复核一次并写回日期"
+  },
   "holdings": [
     {
       "code": "sh588000",
