@@ -71,14 +71,14 @@ def sma(vals, n):
 
 
 def status_of(close, ma20, ma60):
-    """§4.2.1 顺序不可颠倒"""
+    """§4.2.1 顺序不可颠倒。d20 始终返回，破MA60 也要有（容量淘汰要用）"""
     if ma20 is None or ma60 is None:
         return '数据不足', None
-    if close < ma60:
-        return '破MA60', None
-    if ma20 <= ma60:
-        return '均线未金叉', None
     d20 = close / ma20 - 1
+    if close < ma60:
+        return '破MA60', d20
+    if ma20 <= ma60:
+        return '均线未金叉', d20
     if d20 <= NEAR_MA20:
         return '回踩MA20', d20
     if d20 <= THEME_MA20:
