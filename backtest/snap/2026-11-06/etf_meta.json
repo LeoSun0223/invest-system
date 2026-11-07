@@ -1,0 +1,98 @@
+[
+ {
+  "code": "sh510300",
+  "cat": "宽基",
+  "index": "沪深300",
+  "name": "沪深300ETF",
+  "amt20d": 86.509,
+  "held": false
+ },
+ {
+  "code": "sh510500",
+  "cat": "宽基",
+  "index": "中证500",
+  "name": "中证500ETF",
+  "amt20d": 51.022,
+  "held": false
+ },
+ {
+  "code": "sz159915",
+  "cat": "宽基",
+  "index": "创业板指",
+  "name": "创业板ETF",
+  "amt20d": 121.251,
+  "held": false
+ },
+ {
+  "code": "sh588000",
+  "cat": "宽基",
+  "index": "科创50",
+  "name": "科创50ETF",
+  "amt20d": 120.486,
+  "held": true
+ },
+ {
+  "code": "sh563360",
+  "cat": "宽基",
+  "index": "中证A500",
+  "name": "A500ETF",
+  "amt20d": 55.485,
+  "held": false
+ },
+ {
+  "code": "sh512880",
+  "cat": "行业主题",
+  "index": "证券公司",
+  "name": "证券ETF",
+  "amt20d": 15.121,
+  "held": false
+ },
+ {
+  "code": "sh588200",
+  "cat": "行业主题",
+  "index": "科创芯片",
+  "name": "科创芯片ETF",
+  "amt20d": 27.961,
+  "held": true
+ },
+ {
+  "code": "sz159516",
+  "cat": "行业主题",
+  "index": "半导体设备",
+  "name": "半导体设备ETF",
+  "amt20d": 27.606,
+  "held": true
+ },
+ {
+  "code": "sh515880",
+  "cat": "行业主题",
+  "index": "通信设备",
+  "name": "通信ETF",
+  "amt20d": 30.415,
+  "held": true
+ },
+ {
+  "code": "sh518880",
+  "cat": "商品",
+  "index": "上海金",
+  "name": "黄金ETF",
+  "amt20d": 35.191,
+  "held": true
+ },
+ {
+  "code": "sh513180",
+  "cat": "海外",
+  "index": "恒生科技",
+  "name": "恒生科技ETF",
+  "amt20d": 22.4,
+  "held": false
+ },
+ {
+  "code": "sh513050",
+  "cat": "海外",
+  "index": "中国互联网50",
+  "name": "中概互联ETF",
+  "amt20d": 19.017,
+  "held": false
+ }
+]
