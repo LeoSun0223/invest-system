@@ -48,7 +48,8 @@ def load_daily(code):
         out.append({
             'date': str(b['date'])[:10],
             'open': b.get('open'), 'high': b.get('high'), 'low': b.get('low'),
-            'close': c, 'volume': b.get('volume') or 0,
+            'close': c, 'last': c, 'volume': b.get('volume') or 0,
+            'amount': b.get('amount'), 'exchange': b.get('exchange'),
         })
     out.sort(key=lambda x: x['date'])
     return out
@@ -183,7 +184,13 @@ def main():
                 if isinstance(old, dict):
                     meta = {k: v for k, v in old.items() if k != 'rows'}
             if meta:
-                meta['rows'] = bars
+                # 回写时保持 daily/ 原字段名：last（不是 close），并保留 amount/exchange 位
+                meta['rows'] = [{
+                    'date': b['date'], 'open': b.get('open'), 'high': b.get('high'),
+                    'low': b.get('low'), 'last': b.get('last', b.get('close')),
+                    'volume': b.get('volume'), 'amount': b.get('amount'),
+                    'exchange': b.get('exchange'),
+                } for b in bars]
                 json.dump(meta, open(dst, 'w'))
             else:
                 json.dump(bars, open(dst, 'w'))

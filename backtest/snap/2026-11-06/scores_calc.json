@@ -1,0 +1,432 @@
+[
+ {
+  "code": "sh600406",
+  "name": "国电南瑞",
+  "pool": "core",
+  "is_etf": false,
+  "T": 8.0,
+  "M": 7.0,
+  "F": 14.0,
+  "V": 3.0,
+  "score": 32.0,
+  "denom": 48,
+  "pct": 66.7,
+  "div": 2.62,
+  "detail": "多头1 站上1 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sz000333",
+  "name": "美的集团",
+  "pool": "theme",
+  "is_etf": false,
+  "T": 10.0,
+  "M": 7.0,
+  "F": 22.0,
+  "V": 3.0,
+  "score": 42.0,
+  "denom": 48,
+  "pct": 87.5,
+  "div": 4.7,
+  "detail": "多头1 站上1 斜率True MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh600233",
+  "name": "圆通速递",
+  "pool": "theme",
+  "is_etf": false,
+  "T": 8.0,
+  "M": 5.0,
+  "F": 14.0,
+  "V": 0.0,
+  "score": 27.0,
+  "denom": 48,
+  "pct": 56.2,
+  "div": 1.97,
+  "detail": "多头1 站上1 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh605117",
+  "name": "德业股份",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 1.5,
+  "M": 7.0,
+  "F": 22.0,
+  "V": 3.0,
+  "score": 33.5,
+  "denom": 48,
+  "pct": 69.8,
+  "div": 3.61,
+  "detail": "多头0 站上0 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh688036",
+  "name": "传音控股",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 10.0,
+  "M": 5.0,
+  "F": 14.0,
+  "V": 3.0,
+  "score": 32.0,
+  "denom": 48,
+  "pct": 66.7,
+  "div": 2.43,
+  "detail": "多头1 站上1 斜率True MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh603893",
+  "name": "瑞芯微",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 6.0,
+  "M": 7.0,
+  "F": 22.0,
+  "V": 0.0,
+  "score": 35.0,
+  "denom": 48,
+  "pct": 72.9,
+  "div": 0.7,
+  "detail": "多头0 站上1 斜率True MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sz300014",
+  "name": "亿纬锂能",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 4.0,
+  "M": 7.0,
+  "F": 14.0,
+  "V": 0.0,
+  "score": 25.0,
+  "denom": 48,
+  "pct": 52.1,
+  "div": 0.89,
+  "detail": "多头0 站上1 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh688072",
+  "name": "拓荆科技",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 1.5,
+  "M": 7.0,
+  "F": 14.0,
+  "V": 0.0,
+  "score": 22.5,
+  "denom": 48,
+  "pct": 46.9,
+  "div": 0.13,
+  "detail": "多头0 站上0 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh603259",
+  "name": "药明康德",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 3.5,
+  "M": 5.0,
+  "F": 22.0,
+  "V": 0.0,
+  "score": 30.5,
+  "denom": 48,
+  "pct": 63.5,
+  "div": 1.4,
+  "detail": "多头0 站上0 斜率True MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh510300",
+  "name": "沪深300ETF华泰柏瑞",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 3.0,
+  "score": 29.0,
+  "denom": 38,
+  "pct": 76.3,
+  "div": 2.82,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh510500",
+  "name": "中证500ETF南方",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 1.59,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sz159915",
+  "name": "创业板ETF易方达",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 1.24,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh588000",
+  "name": "科创50ETF华夏",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0.29,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh563360",
+  "name": "A500ETF华泰柏瑞",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 3.0,
+  "score": 29.0,
+  "denom": 38,
+  "pct": 76.3,
+  "div": 2.54,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh512880",
+  "name": "证券ETF国泰",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 3.0,
+  "score": 29.0,
+  "denom": 38,
+  "pct": 76.3,
+  "div": 2.32,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh588200",
+  "name": "科创芯片ETF嘉实",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0.14,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sz159516",
+  "name": "半导体设备ETF国泰",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0.17,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh515880",
+  "name": "通信ETF国泰",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 1.14,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh518880",
+  "name": "黄金ETF华安",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh513180",
+  "name": "恒生科技ETF华夏",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh513050",
+  "name": "中概互联网ETF易方达",
+  "pool": "inbox",
+  "is_etf": true,
+  "T": 5.0,
+  "M": 6.0,
+  "F": 15.0,
+  "V": 0.0,
+  "score": 26.0,
+  "denom": 38,
+  "pct": 68.4,
+  "div": 0,
+  "detail": "中性5",
+  "missing": [
+   "T-非沪深300成分股",
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ },
+ {
+  "code": "sh600309",
+  "name": "万华化学",
+  "pool": "inbox",
+  "is_etf": false,
+  "T": 4.0,
+  "M": 5.0,
+  "F": 22.0,
+  "V": 3.0,
+  "score": 34.0,
+  "denom": 48,
+  "pct": 70.8,
+  "div": 2.84,
+  "detail": "多头0 站上1 斜率False MACD金叉1",
+  "missing": [
+   "M-5日净流入",
+   "M-20日净流入"
+  ]
+ }
+]
