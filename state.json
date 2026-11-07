@@ -791,32 +791,50 @@
     {
       "code": "sz000651",
       "name": "格力电器",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 7.68,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     },
     {
       "code": "sh601009",
       "name": "南京银行",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 4.3,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     },
     {
       "code": "sh601988",
       "name": "中国银行",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 3.3,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     },
     {
       "code": "sh600900",
       "name": "长江电力",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 3.34,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     },
     {
       "code": "sh601088",
       "name": "中国神华",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 4.14,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     },
     {
       "code": "sh601919",
       "name": "中远海控",
-      "note": "收息候选"
+      "note": "收息候选",
+      "div_ttm": 4.99,
+      "div_below_25_days": 0,
+      "income_review_date": "2026-11-06"
     }
   ],
   "dca": [],
