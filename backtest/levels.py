@@ -128,15 +128,18 @@ def main():
 
     # ---------- 3. 持仓卖出 ----------
     print('【三、持仓 — 卖出价】')
-    open_cards = [c for c in cards.values() if c.get('status') in ('OPEN', 'PENDING_STOP')]
+    open_cards = [c for c in cards.values() if c.get('status') in ('OPEN', 'PENDING_STOP', 'PENDING_FILL')]
     if open_cards:
         for c in open_cards:
             r = rows.get(c['code'], {})
             fp = c.get('fill_price') or c.get('entry_ref_price')
-            print(f"  {c['code']} {c['name']:<8} 成本 {fmt(fp,3)}  现价 {fmt(r.get('close'),3)}")
+            tag = '' if c.get('status') == 'OPEN' else f"  [{c.get('status')}]"
+            print(f"  {c['code']} {c['name']:<8} 成本 {fmt(fp,3)}  现价 {fmt(r.get('close'),3)}{tag}")
             print(f"    止损 {fmt(c.get('stop_loss'),2)}（min(止损价,当日开盘价) 成交）  "
                   f"减1 {fmt(c.get('first_trim'),2)}  减2 {fmt(c.get('second_trim'),2)}")
             print(f"    复核日 {c.get('review_due')}  满40交易日清仓 | 破MA60三日清 | MA20下穿MA60清")
+            if c.get('status') == 'PENDING_FILL':
+                print(f"    待成交：{c.get('gap_rule')}")
     else:
         print('  OPEN 卡：0 张（还没有任何一笔成交，模拟盘 2026-11-09 起始）')
 
