@@ -11,16 +11,22 @@ settle.py — 交易卡到期结算（写 ledger/outcomes.jsonl，只追加）
     python3 backtest/settle.py --trades /tmp/x.jsonl --out /tmp/y.jsonl  # 测试用
 
 口径（写死，不许改）：
-1. 四个窗口 5 / 10 / 20 / 40 交易日，从成交日次一日起算。
+1. 窗口 5 / 10 / 20 / 40 / 60 / 80 / 100 / 120 交易日，从成交日次一日起算。
 2. 买入成本已在 fill_price 里（×1.0015）；卖出按 ×0.9985。
 3. 收益用 fill_price 算，不用 raw_fill_price。
 4. 止损：收盘价 ≤ 止损价 触发，成交价 = min(止损价, 当日开盘价)。止损后仓位清空，
    后续窗口沿用该结果并标 carried=true（仓位已不在了）。
 5. 减仓：收盘 ≥ first_trim 卖 1/3、≥ second_trim 再卖 1/3，按当日收盘 ×0.9985。
 6. 趋势出场：连续 3 日收盘 < MA60 → 清；MA20 下穿 MA60 → 清。
-7. 满 40 交易日无条件清仓。
+7. **满 40 交易日按浮盈分两类（§5.5 2026-11-09 修正）：**
+   - 浮盈 <+20% → 无条件清仓，exit_reason=TIME_40D
+   - 浮盈 ≥+20% → **豁免时间清算**，转移动止盈：自最高收盘回撤 10% → 清（TRAIL_10）；
+     最长延到第 120 交易日强制清算（TIME_120D）。这类卡 `time_exempt=true`，且未离场前
+     `still_open=true`，**不得当作已结算**。
 8. verdict 只在 20 日窗口给（以超额正负为准），其余窗口 null。
 9. 样本 < 30 笔只报笔数，不报胜率（§7）。
+10. **已知未实现（不是 bug，是待决策）：** §5.2「剩余仓位自最高点回撤 10% 清仓」在 0–40 日区间
+    仍未实现，目前只在 40 日豁免后生效。要不要在 0–40 日也启用，属 M5，等用户拍板。
 """
 
 import json
@@ -32,7 +38,10 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAILY = os.path.join(ROOT, 'backtest', 'daily')
 BENCH = 'sh510300'
-WINDOWS = (5, 10, 20, 40)
+WINDOWS = (5, 10, 20, 40, 60, 80, 100, 120)
+TIME_EXEMPT_YIELD = 0.20   # §5.5：满 40 日浮盈 ≥+20% 豁免时间清算
+TRAIL_FROM_PEAK = 0.10     # §5.5：豁免后自最高收盘回撤 10% 清仓
+MAX_HOLD_DAYS = 120        # §5.5：豁免仓位最长延到第 120 交易日
 BUY_COST = 1.0015
 SELL_COST = 0.9985
 MIN_SAMPLE = 30
@@ -141,6 +150,8 @@ def simulate(card, dates, stock, bench, max_window):
     results = {}
     peak = entry
     trough = entry
+    peak_close = entry
+    time_exempt = False
 
     last_idx = min(i0 + max_window, len(dates) - 1)
 
@@ -156,6 +167,7 @@ def simulate(card, dates, stock, bench, max_window):
 
         c, o, h, l = bar['close'], bar['open'], bar['high'], bar['low']
         peak = max(peak, h)
+        peak_close = max(peak_close, c)
         trough = min(trough, l)
 
         if not exited:
@@ -210,13 +222,34 @@ def simulate(card, dates, stock, bench, max_window):
                         exit_idx = idx
                         exit_px = c
 
+                # 4) 时间豁免期的移动止盈（§5.5：自最高收盘回撤 10% 清仓）
+                if remain > 0 and time_exempt and c <= peak_close * (1 - TRAIL_FROM_PEAK):
+                    proceeds += remain * c * SELL_COST
+                    remain = 0.0
+                    exited = True
+                    exit_reason = exit_reason or 'TRAIL_10'
+                    exit_idx = idx
+                    exit_px = c
+
         if k in WINDOWS:
-            # 满 40 日无条件清
+            # 满 40 日：按浮盈分两类（§5.5 2026-11-09 修正）
             if k == 40 and remain > 0:
+                if (c / entry - 1) >= 0.20:
+                    time_exempt = True          # 浮盈 ≥+20% → 豁免时间清算
+                    peak_close = max(peak_close, c)
+                else:
+                    proceeds += remain * c * SELL_COST
+                    remain = 0.0
+                    exited = True
+                    exit_reason = exit_reason or 'TIME_40D'
+                    exit_idx = idx
+                    exit_px = c
+            # 满 120 日：强制清算（豁免仓位的硬上限）
+            if k == 120 and remain > 0:
                 proceeds += remain * c * SELL_COST
                 remain = 0.0
                 exited = True
-                exit_reason = exit_reason or 'TIME_40D'
+                exit_reason = exit_reason or 'TIME_120D'
                 exit_idx = idx
                 exit_px = c
             realized = proceeds + remain * c * SELL_COST
@@ -240,6 +273,8 @@ def simulate(card, dates, stock, bench, max_window):
                 'exit_reason': exit_reason,
                 'carried': bool(exited and exit_idx and exit_idx < idx),
                 'trims_done': trims_done,
+                'time_exempt': time_exempt,
+                'still_open': remain > 0,
             }
     return results, None
 

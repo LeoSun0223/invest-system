@@ -137,7 +137,9 @@ def main():
             print(f"  {c['code']} {c['name']:<8} 成本 {fmt(fp,3)}  现价 {fmt(r.get('close'),3)}{tag}")
             print(f"    止损 {fmt(c.get('stop_loss'),2)}（min(止损价,当日开盘价) 成交）  "
                   f"减1 {fmt(c.get('first_trim'),2)}  减2 {fmt(c.get('second_trim'),2)}")
-            print(f"    复核日 {c.get('review_due')}  满40交易日清仓 | 破MA60三日清 | MA20下穿MA60清")
+            print(f"    复核日 {c.get('review_due')}")
+            print(f"    满40交易日：浮盈<+20% 清仓｜浮盈>=+20% 转移动止盈(高点回撤10%，最长120日)")
+            print(f"    破MA60三日清 | MA20下穿MA60清")
             if c.get('status') == 'PENDING_FILL':
                 print(f"    待成交：{c.get('gap_rule')}")
     else:
