@@ -1,8 +1,10 @@
 backups/
 *.tmp
+.tmp_*
 .DS_Store
 
-# .workbuddy 里只有 skills/ 需要进版本库（项目级 skill 是交付物）；
-# memory/（会话记忆）、其他运行态文件一律不上传。
+# .workbuddy 下只有 skills/（入口）与 memory/（决策依据）进版本库；
+# 其余运行态文件一律不上传。
 .workbuddy/*
 !.workbuddy/skills/
+!.workbuddy/memory/
