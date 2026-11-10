@@ -162,8 +162,10 @@ def main():
     pool = [x['code'] for x in json.load(open(HS300))['stocks']]
     try:
         st = json.load(open(STATE))
-        etfs = sorted({i['code'] for k in ('core', 'theme', 'inbox', 'holdings')
-                       for i in st.get(k, []) if i['code'][:5] in
+        # 2026-11-10：真实持仓已从 holdings 移到 real_account，取 ETF 池时两处都要读
+        items = [i for k in ('core', 'theme', 'inbox', 'holdings') for i in st.get(k, [])]
+        items += st.get('real_account', {}).get('positions', [])
+        etfs = sorted({i['code'] for i in items if i['code'][:5] in
                        ('sh510', 'sh511', 'sh512', 'sh513', 'sh515', 'sh516', 'sh518',
                         'sh560', 'sh561', 'sh562', 'sh563', 'sh588', 'sz159')})
     except Exception:

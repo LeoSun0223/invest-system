@@ -39,8 +39,10 @@ def load_cards():
         if st in ('READY', 'OPEN', 'PENDING_FILL', 'PENDING_STOP'):
             cards[c] = r
         elif st == 'CORRECTION' and c in cards:
-            cards[c]['position_pct'] = r.get('position_pct', cards[c].get('position_pct'))
-            cards[c]['amount'] = r.get('amount', cards[c].get('amount'))
+            # 2026-11-10：更正行可能补任何字段，不只 position_pct/amount
+            # status/action/id 不能覆盖，否则 OPEN 卡会被改成 CORRECTION
+            cards[c].update({k: v for k, v in r.items()
+                             if v is not None and k not in ('status', 'action', 'id')})
     return cards
 
 
@@ -80,7 +82,10 @@ def main():
     cards = load_cards()
     total = st['meta']['total_capital']
 
-    print(f'价位表 · 数据时点 {data_date} · 总资金 {total:,.0f} · 模式 {st["meta"].get("mode")}')
+    base = st['meta'].get('paper_capital') or total
+    cash = st['meta'].get('cash') or 0
+    print(f'价位表 · 数据时点 {data_date} · 模式 {st["meta"].get("mode")}')
+    print(f'模拟盘基准 {base:,.0f} ｜ 净值(总资金) {total:,.0f} ｜ 现金 {cash:,.0f}（{cash/total*100:.1f}%）')
     print(f'（买点价 = MA20；实际成交价 = 信号日次一交易日开盘价，不是这里的数字）\n')
 
     # ---------- 1. 核心池 ----------
@@ -145,9 +150,13 @@ def main():
     else:
         print('  OPEN 卡：0 张（还没有任何一笔成交，模拟盘 2026-11-09 起始）')
 
-    legacy = [h for h in st['holdings'] if not h.get('card_id')]
+    ra = st.get('real_account') or {}
+    legacy = ra.get('positions') or [h for h in st['holdings'] if not h.get('card_id')]
     n_hold = len(legacy)
-    print(f"\n  存量 {n_hold} 只 ETF（用户 2026-11-06 指令：先不动，复核日 2026-12-04，不建卡）：")
+    print(f"\n  真实账户（模拟盘外）{n_hold} 只 ETF — 成本 {ra.get('cost_total', 0):,.0f} "
+          f"市值 {ra.get('market_value', 0):,.0f} 浮亏 {(ra.get('unrealized_pnl_pct') or 0) * 100:+.1f}%")
+    print(f"    （用户 2026-11-06 指令：先不动，复核日 2026-12-04，不建卡；"
+          f"2026-11-10 起不计入模拟盘总资金与风控）")
     for h in legacy:
         ma = h.get('ma', {})
         ma60 = ma.get('ma60')

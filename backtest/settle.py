@@ -111,9 +111,16 @@ def load_cards(path):
         if not cid:
             continue
         if cid not in cards:
+            if not rec.get('code'):
+                continue          # 非交易卡记录（如 ACCOUNT_BASE_SET），不参与结算
             cards[cid] = dict(rec)
         else:
-            cards[cid].update({k: v for k, v in rec.items() if v is not None})
+            patch = {k: v for k, v in rec.items() if v is not None}
+            if rec.get('status') == 'CORRECTION':
+                # 更正行只补字段，不许把 OPEN 改写成 CORRECTION
+                for k in ('status', 'action', 'id'):
+                    patch.pop(k, None)
+            cards[cid].update(patch)
     return cards
 
 
