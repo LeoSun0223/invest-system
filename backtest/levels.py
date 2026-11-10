@@ -145,9 +145,10 @@ def main():
     else:
         print('  OPEN 卡：0 张（还没有任何一笔成交，模拟盘 2026-11-09 起始）')
 
-    n_hold = len(st['holdings'])
+    legacy = [h for h in st['holdings'] if not h.get('card_id')]
+    n_hold = len(legacy)
     print(f"\n  存量 {n_hold} 只 ETF（用户 2026-11-06 指令：先不动，复核日 2026-12-04，不建卡）：")
-    for h in st['holdings']:
+    for h in legacy:
         ma = h.get('ma', {})
         ma60 = ma.get('ma60')
         px = h.get('price')
