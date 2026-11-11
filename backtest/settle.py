@@ -325,6 +325,10 @@ def main():
 
     for cid, c in sorted(cards.items()):
         st = c.get('status')
+        # 2026-11-11：剔除「孤儿更正行」——更正时必须用原卡 id 追加，若误用了新 id，
+        # 该 id 折叠后只剩 status=CORRECTION，它不是一张卡，不能计入「待成交」。
+        if st == 'CORRECTION':
+            continue
         if st not in ('OPEN', 'CLOSED', 'PENDING_STOP'):
             pending.append(c)
             continue
@@ -382,8 +386,9 @@ def main():
 
     # ---- 输出 ----
     print('结算日期基准：%s（最后一个交易日）' % dates[-1])
+    n_cards = len([c for c in cards.values() if c.get('status') != 'CORRECTION'])
     print('卡总数 %d ｜ 本次新结算 %d 条 ｜ 未到期 %d 张 ｜ 待成交 %d 张 ｜ 错误 %d'
-          % (len(cards), len(written), len(not_due), len(pending), len(errors)))
+          % (n_cards, len(written), len(not_due), len(pending), len(errors)))
     print('')
 
     if written:

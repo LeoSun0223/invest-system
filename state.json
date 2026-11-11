@@ -1,7 +1,7 @@
 {
- "version": "1.8",
- "rule_version": "1.8",
- "updated": "2026-11-10",
+ "version": "1.8.1",
+ "rule_version": "1.8.1",
+ "updated": "2026-11-11",
  "meta": {
   "mode": "paper",
   "paper_start": "2026-11-09",
@@ -9,15 +9,15 @@
   "goal": "扣成本后跑赢 sh510300 前复权（滚动20交易日，>0 达标）",
   "benchmark": "sh510300 前复权（禁用指数、禁用300只等权）",
   "goal_note": "2026-11-07 用户拍板：保持「跑赢基准」+ 先跑账面模拟不投真钱。当前回测证据是未达标（策略 +6.4% vs 510300 +7.26%，差 0.86 个点）",
-  "total_capital": 99906.94,
+  "total_capital": 99802.94,
   "cash": 85312.94,
-  "market_value": 14594.0,
-  "position_ratio": 0.1461,
+  "market_value": 14490.0,
+  "position_ratio": 0.1452,
   "cost_total": 14687.06,
-  "unrealized_pnl": -93.06,
-  "unrealized_pnl_pct": -0.0063,
-  "snapshot_source": "data_kline 2026-11-10 收盘",
-  "capital_note": "模拟盘净值 99,906.94 = 现金 85,312.94 + 持仓市值 14,594.00；基准资金 100,000，已投 14,687.06，现金占比 85.39%",
+  "unrealized_pnl": -197.06,
+  "unrealized_pnl_pct": -0.0134,
+  "snapshot_source": "data_kline 2026-11-11 收盘",
+  "capital_note": "模拟盘净值 99802.94 = 现金 85312.94 + 持仓市值 14490.0",
   "risk_flags": {
    "consecutive_stops": 0,
    "trading_paused_until": null,
@@ -25,66 +25,60 @@
    "stop_loss_never_executed": true,
    "single_over_limit": [],
    "position_below_min": true,
-   "position_below_min_note": "持仓 2 只 < §6 下限 6 只，属建仓期；受「同日最多 2 新仓」约束，最快 2 个交易日补到 6 只"
+   "position_below_min_note": "持仓 2 只 < §6 下限 6 只，属建仓期（现金 85.5%>50% 且按每日≤2 只推进，§3.3.1 豁免）"
   },
   "cash_floor_note": "2026-11-10 基准改为 10 万纯现金后，现金 85.39%，现金红线不再构成约束",
   "paper_base_set_date": "2026-11-10",
   "paper_base_note": "2026-11-10 用户指令：模拟盘从 10 万元纯现金起算。原有 7 只存量 ETF 移入 real_account，不再计入模拟盘总资金、现金、仓位比例与风控上限。"
  },
  "income_review": {
-  "last_date": "2026-11-09",
-  "note": "收息池 §4.10 复核。按月份判定，不按星期几：本月无记录则复核一次并写回日期",
+  "last_date": "2026-11-11",
+  "data_date": "2026-11-11",
+  "note": "§4.10 每日刷新股息率，计数器 div_below_25_days 维护（≥2.5 归零）",
   "result": [
    {
-    "code": "sh600900",
-    "name": "长江电力",
-    "div_ttm": 3.34,
-    "years": "2022-2026",
+    "code": "sz000651",
+    "name": "格力电器",
+    "div_ttm": 7.75,
     "verdict": "达标",
-    "flag": "零缓冲(3.34 vs 3.3)"
+    "flag": ""
    },
    {
     "code": "sh601009",
     "name": "南京银行",
-    "div_ttm": 4.3,
-    "years": "2022-2026",
+    "div_ttm": 4.24,
     "verdict": "达标",
-    "flag": "2025年分红总额降33.8%(单次)"
-   },
-   {
-    "code": "sh601088",
-    "name": "中国神华",
-    "div_ttm": 4.14,
-    "years": "2022-2026",
-    "verdict": "达标",
-    "flag": "2024降11.4%(<15%)"
-   },
-   {
-    "code": "sh601919",
-    "name": "中远海控",
-    "div_ttm": 4.99,
-    "years": "2022-2026",
-    "verdict": "达标",
-    "flag": "2024年分红降61%，航运周期特征，股息陷阱高危"
+    "flag": ""
    },
    {
     "code": "sh601988",
     "name": "中国银行",
-    "div_ttm": 3.3,
-    "years": "2022-2026",
-    "verdict": "达标",
-    "flag": "刚好等于3.3%，零缓冲"
+    "div_ttm": 3.26,
+    "verdict": "低于3.3%准入线",
+    "flag": ""
    },
    {
-    "code": "sz000651",
-    "name": "格力电器",
-    "div_ttm": 7.68,
-    "years": "2022-2026",
+    "code": "sh600900",
+    "name": "长江电力",
+    "div_ttm": 3.39,
+    "verdict": "达标",
+    "flag": ""
+   },
+   {
+    "code": "sh601088",
+    "name": "中国神华",
+    "div_ttm": 4.1,
+    "verdict": "达标",
+    "flag": ""
+   },
+   {
+    "code": "sh601919",
+    "name": "中远海控",
+    "div_ttm": 5.12,
     "verdict": "达标",
     "flag": ""
    }
-  ],
-  "data_date": "2026-11-09"
+  ]
  },
  "holdings": [
   {
@@ -92,10 +86,10 @@
    "name": "保利发展",
    "cost": 5.4482,
    "shares": 1000,
-   "price": 5.45,
-   "market_value": 5450.0,
-   "pnl_pct": 0.0003,
-   "weight": 0.0546,
+   "price": 5.4,
+   "market_value": 5400.0,
+   "pnl_pct": -0.0088,
+   "weight": 0.0541,
    "entry_date": "2026-11-10",
    "theme": "地产",
    "bucket": "地产链",
@@ -103,13 +97,13 @@
    "stop_loss": 5.19,
    "stop_loss_basis": "max(买点5.454×0.92, MA60×0.97)",
    "target": 6.54,
-   "card_id": "T60004820261110",
+   "card_id": "T672c06f",
    "status": "持仓中",
-   "holding_days": 0,
+   "holding_days": 1,
    "ma": {
-    "ma20": 5.453,
-    "ma60": 5.3522,
-    "ma120": null
+    "ma20": 5.449,
+    "ma60": 5.3537,
+    "ma120": 5.2495
    }
   },
   {
@@ -117,10 +111,10 @@
    "name": "招商公路",
    "cost": 10.2654,
    "shares": 900,
-   "price": 10.16,
-   "market_value": 9144.0,
-   "pnl_pct": -0.0103,
-   "weight": 0.0915,
+   "price": 10.1,
+   "market_value": 9090.0,
+   "pnl_pct": -0.0161,
+   "weight": 0.0911,
    "entry_date": "2026-11-10",
    "theme": "交通运输",
    "bucket": "交运",
@@ -128,79 +122,62 @@
    "stop_loss": 9.61,
    "stop_loss_basis": "max(买点10.301×0.92, MA60×0.97)",
    "target": 12.36,
-   "card_id": "T00196520261110",
+   "card_id": "T8872e1c",
    "status": "持仓中",
-   "holding_days": 0,
+   "holding_days": 1,
    "ma": {
-    "ma20": 10.298,
-    "ma60": 9.9152,
-    "ma120": null
+    "ma20": 10.2805,
+    "ma60": 9.9272,
+    "ma120": 9.7122
    }
   }
  ],
  "universe": [],
- "theme": [
-  {
-   "code": "sh600233",
-   "name": "圆通速递",
-   "type": "个股",
-   "status": "贴近MA20",
-   "close": 18.3,
-   "ma20": 17.733,
-   "ma60": 17.6353,
-   "d20": 3.2,
-   "d60": 3.77,
-   "f19": 11,
-   "action": "等回落",
-   "inbox_first_seen_date": "2026-11-05",
-   "days_in_pool": 0,
-   "close_days": 2
-  }
- ],
+ "theme": [],
  "core": [
   {
    "code": "sh600406",
    "name": "国电南瑞",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 23.4,
-   "ma20": 23.2835,
-   "ma60": 22.8582,
-   "d20": 0.5,
-   "d60": 2.37,
+   "close": 23.1,
+   "ma20": 23.3295,
+   "ma60": 22.8458,
+   "d20": -0.98,
+   "d60": 1.11,
    "f19": 11,
    "action": "买点区",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sz000333",
    "name": "美的集团",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 88.53,
-   "ma20": 86.662,
-   "ma60": 85.3448,
-   "d20": 2.16,
-   "d60": 3.73,
+   "close": 87.68,
+   "ma20": 86.861,
+   "ma60": 85.3792,
+   "d20": 0.94,
+   "d60": 2.69,
    "f19": 19,
-   "action": "等回落",
+   "action": "买点区",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh600276",
    "name": "恒瑞医药",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 48.55,
-   "ma20": 47.8045,
-   "ma60": 47.264,
-   "d20": 1.56,
+   "close": 48.22,
+   "ma20": 47.941,
+   "ma60": 47.1515,
+   "d20": 0.58,
    "f19": 19,
-   "action": "等回踩（连续2日贴近MA20，11-09晋级主题池）",
+   "action": "A 信号成立",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 2,
    "f19_detail": {
@@ -210,8 +187,8 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+20.6 / 净利+88.9(上季-15.3,加速) / ROE13.3"
    },
-   "d60": 2.72,
-   "close_days": 2,
+   "d60": 2.27,
+   "close_days": 3,
    "upgraded_at": "2026-11-09"
   },
   {
@@ -219,16 +196,16 @@
    "name": "招商银行",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 43.01,
-   "ma20": 42.659,
-   "ma60": 41.151,
-   "d20": 0.82,
-   "d60": 4.52,
+   "close": 42.56,
+   "ma20": 42.6535,
+   "ma60": 41.2112,
+   "d20": -0.22,
+   "d60": 3.27,
    "f19": 19,
-   "action": "A 信号成立，受同日2张上限顺延",
+   "action": "买点区",
    "inbox_first_seen_date": "2026-11-09",
    "days_in_pool": 0,
-   "close_days": 1,
+   "close_days": 2,
    "f19_detail": {
     "rev": 6,
     "np": 8,
@@ -242,16 +219,16 @@
    "name": "农业银行",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 7.35,
-   "ma20": 7.328,
-   "ma60": 6.9205,
-   "d20": 0.3,
-   "d60": 6.21,
+   "close": 7.26,
+   "ma20": 7.3385,
+   "ma60": 6.9357,
+   "d20": -1.07,
+   "d60": 4.68,
    "f19": 19,
-   "action": "A 信号成立，受同日2张上限顺延",
+   "action": "买点区",
    "inbox_first_seen_date": "2026-11-09",
    "days_in_pool": 0,
-   "close_days": 1,
+   "close_days": 2,
    "f19_detail": {
     "rev": 6,
     "np": 8,
@@ -265,16 +242,16 @@
    "name": "交通银行",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 8.41,
-   "ma20": 8.2905,
-   "ma60": 7.674,
-   "d20": 1.44,
-   "d60": 9.59,
+   "close": 8.42,
+   "ma20": 8.3115,
+   "ma60": 7.699,
+   "d20": 1.31,
+   "d60": 9.36,
    "f19": 14,
-   "action": "A 信号成立，受同日2张上限顺延",
+   "action": "买点区",
    "inbox_first_seen_date": "2026-11-09",
    "days_in_pool": 0,
-   "close_days": 1,
+   "close_days": 2,
    "f19_detail": {
     "rev": 6,
     "np": 8,
@@ -288,16 +265,16 @@
    "name": "工商银行",
    "type": "个股",
    "status": "回踩MA20",
-   "close": 8.6,
-   "ma20": 8.51,
-   "ma60": 8.0735,
-   "d20": 1.06,
-   "d60": 6.52,
+   "close": 8.53,
+   "ma20": 8.5215,
+   "ma60": 8.0915,
+   "d20": 0.1,
+   "d60": 5.42,
    "f19": 19,
-   "action": "A 信号成立，受同日2张上限顺延",
+   "action": "买点区",
    "inbox_first_seen_date": "2026-11-09",
    "days_in_pool": 0,
-   "close_days": 1,
+   "close_days": 2,
    "f19_detail": {
     "rev": 6,
     "np": 8,
@@ -307,17 +284,90 @@
    }
   },
   {
+   "code": "sh600674",
+   "name": "川投能源",
+   "type": "个股",
+   "status": "回踩MA20",
+   "close": 17.49,
+   "ma20": 17.512,
+   "ma60": 16.4557,
+   "d20": -0.13,
+   "d60": 6.29,
+   "f19": 19,
+   "action": "买点区",
+   "inbox_first_seen_date": "2026-11-09",
+   "days_in_pool": 0,
+   "close_days": 2,
+   "f19_detail": {
+    "rev": 6,
+    "np": 8,
+    "roe": 5,
+    "basis": "2026Q3单季同比",
+    "note": "营收+3.7 / 净利+17.9(上季-10.7,加速) / ROE10.6"
+   }
+  },
+  {
+   "code": "sh600233",
+   "name": "圆通速递",
+   "type": "个股",
+   "status": "回踩MA20",
+   "close": 18.21,
+   "ma20": 17.762,
+   "ma60": 17.6245,
+   "d20": 2.52,
+   "d60": 3.32,
+   "f19": 11,
+   "action": "买点区",
+   "inbox_first_seen_date": "2026-11-05",
+   "days_in_pool": 0,
+   "close_days": 1
+  },
+  {
+   "code": "sh601077",
+   "name": "渝农商行",
+   "type": "个股",
+   "status": "回踩MA20",
+   "close": 7.24,
+   "ma20": 7.1355,
+   "ma60": 6.8737,
+   "d20": 1.46,
+   "d60": 5.33,
+   "f19": 19,
+   "action": "买点区",
+   "inbox_first_seen_date": "2026-11-10",
+   "days_in_pool": 0,
+   "close_days": 2
+  },
+  {
+   "code": "sh601658",
+   "name": "邮储银行",
+   "type": "个股",
+   "status": "回踩MA20",
+   "close": 5.63,
+   "ma20": 5.612,
+   "ma60": 5.3878,
+   "d20": 0.32,
+   "d60": 4.5,
+   "f19": 6,
+   "action": "A 信号成立",
+   "inbox_first_seen_date": "2026-11-10",
+   "days_in_pool": 0,
+   "close_days": 2
+  }
+ ],
+ "inbox": [
+  {
    "code": "sz002142",
    "name": "宁波银行",
    "type": "个股",
-   "status": "回踩MA20",
-   "close": 34.26,
-   "ma20": 34.103,
-   "ma60": 33.9532,
-   "d20": 0.46,
-   "d60": 0.9,
+   "status": "破MA60",
+   "close": 33.97,
+   "ma20": 34.067,
+   "ma60": 33.9903,
+   "d20": -0.28,
+   "d60": -0.06,
    "f19": 11,
-   "action": "A 信号成立，受同日2张上限顺延",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-09",
    "days_in_pool": 0,
    "close_days": 1,
@@ -330,249 +380,224 @@
    }
   },
   {
-   "code": "sh600674",
-   "name": "川投能源",
-   "type": "个股",
-   "status": "回踩MA20",
-   "close": 17.49,
-   "ma20": 17.513,
-   "ma60": 16.4178,
-   "d20": -0.13,
-   "d60": 6.53,
-   "f19": 19,
-   "action": "A 信号成立，受同日2张上限顺延",
-   "inbox_first_seen_date": "2026-11-09",
-   "days_in_pool": 0,
-   "close_days": 1,
-   "f19_detail": {
-    "rev": 6,
-    "np": 8,
-    "roe": 5,
-    "basis": "2026Q3单季同比",
-    "note": "营收+3.7 / 净利+17.9(上季-10.7,加速) / ROE10.6"
-   }
-  }
- ],
- "inbox": [
-  {
    "code": "sh605117",
    "name": "德业股份",
    "type": "个股",
    "status": "破MA60",
-   "close": 77.56,
-   "ma20": 72.4615,
-   "ma60": 80.6833,
-   "d20": 7.04,
-   "d60": -3.87,
+   "close": 76.08,
+   "ma20": 72.6115,
+   "ma60": 80.4547,
+   "d20": 4.78,
+   "d60": -5.44,
    "f19": 19,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh688036",
    "name": "传音控股",
    "type": "个股",
    "status": "偏离MA20",
-   "close": 64.8,
-   "ma20": 56.586,
-   "ma60": 55.1235,
-   "d20": 14.52,
-   "d60": 17.55,
+   "close": 62.63,
+   "ma20": 57.303,
+   "ma60": 55.2262,
+   "d20": 9.3,
+   "d60": 13.41,
    "f19": 11,
-   "action": "追高区",
+   "action": "追高区（等回落）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh603893",
    "name": "瑞芯微",
    "type": "个股",
    "status": "远离MA20",
-   "close": 233.2,
-   "ma20": 197.088,
-   "ma60": 195.5017,
-   "d20": 18.32,
-   "d60": 19.28,
+   "close": 235.01,
+   "ma20": 199.0635,
+   "ma60": 195.8825,
+   "d20": 18.06,
+   "d60": 19.97,
    "f19": 19,
-   "action": "禁买（买点在生命线下方）",
+   "action": "禁买（远离MA20）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sz300014",
    "name": "亿纬锂能",
    "type": "个股",
    "status": "破MA60",
-   "close": 48.45,
-   "ma20": 46.9985,
-   "ma60": 50.2638,
-   "d20": 3.09,
-   "d60": -3.61,
+   "close": 47.99,
+   "ma20": 47.0335,
+   "ma60": 50.1333,
+   "d20": 2.03,
+   "d60": -4.28,
    "f19": 11,
-   "action": "禁买（买点在生命线下方）",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh688072",
    "name": "拓荆科技",
    "type": "个股",
    "status": "破MA60",
-   "close": 496.44,
-   "ma20": 508.4475,
-   "ma60": 615.2228,
-   "d20": -2.36,
-   "d60": -19.31,
+   "close": 508.0,
+   "ma20": 502.404,
+   "ma60": 612.0287,
+   "d20": 1.11,
+   "d60": -17.0,
    "f19": 11,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh603259",
    "name": "药明康德",
    "type": "个股",
    "status": "破MA60",
-   "close": 150.3,
-   "ma20": 146.0045,
-   "ma60": 155.0755,
-   "d20": 2.94,
-   "d60": -3.08,
+   "close": 148.7,
+   "ma20": 145.7305,
+   "ma60": 154.8922,
+   "d20": 2.04,
+   "d60": -4.0,
    "f19": 19,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh510300",
    "name": "沪深300ETF华泰柏瑞",
    "type": "ETF",
    "status": "破MA60",
-   "close": 4.135,
-   "ma20": 4.1634,
-   "ma60": 4.4527,
-   "d20": -0.68,
-   "d60": -7.13,
+   "close": 4.15,
+   "ma20": 4.1562,
+   "ma60": 4.4431,
+   "d20": -0.15,
+   "d60": -6.6,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh510500",
    "name": "中证500ETF南方",
    "type": "ETF",
    "status": "破MA60",
-   "close": 6.67,
-   "ma20": 6.6844,
-   "ma60": 7.3884,
-   "d20": -0.22,
-   "d60": -9.72,
+   "close": 6.748,
+   "ma20": 6.6706,
+   "ma60": 7.3677,
+   "d20": 1.16,
+   "d60": -8.41,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh563360",
    "name": "A500ETF华泰柏瑞",
    "type": "ETF",
    "status": "破MA60",
-   "close": 1.115,
-   "ma20": 1.1237,
-   "ma60": 1.2177,
-   "d20": -0.77,
-   "d60": -8.43,
+   "close": 1.122,
+   "ma20": 1.1216,
+   "ma60": 1.2146,
+   "d20": 0.04,
+   "d60": -7.62,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh512880",
    "name": "证券ETF国泰",
    "type": "ETF",
    "status": "破MA60",
-   "close": 1.005,
-   "ma20": 1.0102,
-   "ma60": 1.0499,
-   "d20": -0.52,
-   "d60": -4.28,
+   "close": 0.997,
+   "ma20": 1.0084,
+   "ma60": 1.0483,
+   "d20": -1.13,
+   "d60": -4.89,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh513180",
    "name": "恒生科技ETF华夏",
    "type": "ETF",
    "status": "破MA60",
-   "close": 0.51,
-   "ma20": 0.4953,
-   "ma60": 0.5419,
-   "d20": 2.97,
-   "d60": -5.89,
+   "close": 0.505,
+   "ma20": 0.4942,
+   "ma60": 0.5401,
+   "d20": 2.18,
+   "d60": -6.5,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh513050",
    "name": "中概互联网ETF易方达",
    "type": "ETF",
    "status": "破MA60",
-   "close": 1.009,
-   "ma20": 0.9778,
-   "ma60": 1.0282,
-   "d20": 3.19,
-   "d60": -1.87,
+   "close": 0.994,
+   "ma20": 0.9762,
+   "ma60": 1.0254,
+   "d20": 1.82,
+   "d60": -3.06,
    "f19": null,
    "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 3
   },
   {
    "code": "sh600309",
    "name": "万华化学",
    "type": "个股",
-   "status": "均线未金叉",
-   "close": 71.74,
-   "ma20": 69.1635,
-   "ma60": 71.6197,
-   "d20": 3.73,
-   "d60": 0.17,
+   "status": "破MA60",
+   "close": 69.9,
+   "ma20": 69.3395,
+   "ma60": 71.5373,
+   "d20": 0.81,
+   "d60": -2.29,
    "f19": 19,
-   "action": "禁买（买点在生命线下方）",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-05",
    "days_in_pool": 0,
-   "close_days": 2
+   "close_days": 1
   },
   {
    "code": "sz002050",
    "name": "三花智控",
    "type": "个股",
    "status": "均线未金叉",
-   "close": 35.35,
-   "ma20": 33.5465,
-   "ma60": 35.1095,
-   "d20": 5.38,
+   "close": 36.35,
+   "ma20": 33.7995,
+   "ma60": 35.0557,
+   "d20": 7.55,
    "f19": 11,
-   "action": "等回踩",
+   "action": "禁买（MA20<MA60）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -582,19 +607,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+7.8 / 净利-9.6(未加速) / ROE11.9"
    },
-   "d60": 0.68
+   "d60": 3.69,
+   "close_days": 1
   },
   {
    "code": "sz002475",
    "name": "立讯精密",
    "type": "个股",
    "status": "破MA60",
-   "close": 51.68,
-   "ma20": 47.925,
-   "ma60": 51.891,
-   "d20": 7.84,
+   "close": 51.67,
+   "ma20": 48.267,
+   "ma60": 51.8268,
+   "d20": 7.05,
    "f19": 11,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -604,19 +630,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+14.6 / 净利+7.0(上季16.2,未加速) / ROE15.1"
    },
-   "d60": -0.41
+   "d60": -0.3,
+   "close_days": 1
   },
   {
    "code": "sh600089",
    "name": "特变电工",
    "type": "个股",
    "status": "破MA60",
-   "close": 18.45,
-   "ma20": 17.781,
-   "ma60": 18.567,
-   "d20": 3.76,
+   "close": 18.32,
+   "ma20": 17.8295,
+   "ma60": 18.516,
+   "d20": 2.75,
    "f19": 6,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -626,19 +653,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+18.2 / 净利-57.0 / ROE5.2(<8)← 刚好过线"
    },
-   "d60": -0.63
+   "d60": -1.06,
+   "close_days": 1
   },
   {
    "code": "sz002028",
    "name": "思源电气",
    "type": "个股",
    "status": "破MA60",
-   "close": 114.27,
-   "ma20": 111.662,
-   "ma60": 134.018,
-   "d20": 2.34,
+   "close": 112.3,
+   "ma20": 111.452,
+   "ma60": 133.1743,
+   "d20": 0.76,
    "f19": 11,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -648,19 +676,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+30.7 / 净利+4.5(上季8.0,未加速) / ROE19.1"
    },
-   "d60": -14.74
+   "d60": -15.67,
+   "close_days": 1
   },
   {
    "code": "sh601138",
    "name": "工业富联",
    "type": "个股",
    "status": "破MA60",
-   "close": 43.18,
-   "ma20": 46.0135,
-   "ma60": 56.7627,
-   "d20": -6.16,
+   "close": 45.56,
+   "ma20": 45.8515,
+   "ma60": 56.4218,
+   "d20": -0.64,
    "f19": 11,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -670,19 +699,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+57.7 / 净利+60.4(上季91.0,未加速) / ROE27.9"
    },
-   "d60": -23.93
+   "d60": -19.25,
+   "close_days": 1
   },
   {
    "code": "sz002463",
    "name": "沪电股份",
    "type": "个股",
    "status": "破MA60",
-   "close": 81.3,
-   "ma20": 97.159,
-   "ma60": 112.9705,
-   "d20": -16.32,
+   "close": 89.43,
+   "ma20": 95.8805,
+   "ma60": 112.4443,
+   "d20": -6.73,
    "f19": 19,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -692,19 +722,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+90.0 / 净利+160.8(上季82.7,加速) / ROE32.8"
    },
-   "d60": -28.03
+   "d60": -20.47,
+   "close_days": 1
   },
   {
    "code": "sh688041",
    "name": "海光信息",
    "type": "个股",
    "status": "破MA60",
-   "close": 190,
-   "ma20": 189.4615,
-   "ma60": 226.3855,
-   "d20": 0.28,
+   "close": 196.35,
+   "ma20": 189.206,
+   "ma60": 224.8745,
+   "d20": 3.78,
    "f19": 11,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -714,19 +745,20 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+45.5 / 净利+37.9(上季59.8,未加速) / ROE13.0"
    },
-   "d60": -16.07
+   "d60": -12.68,
+   "close_days": 1
   },
   {
    "code": "sz002371",
    "name": "北方华创",
    "type": "个股",
    "status": "破MA60",
-   "close": 538.68,
-   "ma20": 539.7275,
-   "ma60": 629.0563,
-   "d20": -0.19,
+   "close": 547.91,
+   "ma20": 537.7825,
+   "ma60": 625.7532,
+   "d20": 1.88,
    "f19": 11,
-   "action": "等回踩",
+   "action": "不可买（等站回）",
    "inbox_first_seen_date": "2026-11-06",
    "days_in_pool": 0,
    "f19_detail": {
@@ -736,38 +768,7 @@
     "basis": "2026Q3单季同比，净利需正且较上季加速",
     "note": "营收+1.3 / 净利+5.2(上季6.6,未加速) / ROE13.5"
    },
-   "d60": -14.37
-  },
-  {
-   "code": "sh601077",
-   "name": "渝农商行",
-   "type": "个股",
-   "status": "回踩MA20",
-   "close": 7.3,
-   "ma20": 7.127,
-   "ma60": 6.8615,
-   "d20": 2.43,
-   "d60": 6.38,
-   "f19": 19,
-   "action": "观察（新入池，停留≥2交易日）",
-   "inbox_first_seen_date": "2026-11-10",
-   "days_in_pool": 0,
-   "close_days": 1
-  },
-  {
-   "code": "sh601658",
-   "name": "邮储银行",
-   "type": "个股",
-   "status": "回踩MA20",
-   "close": 5.63,
-   "ma20": 5.608,
-   "ma60": 5.3767,
-   "d20": 0.39,
-   "d60": 4.7,
-   "f19": 6,
-   "action": "观察（新入池，停留≥2交易日）",
-   "inbox_first_seen_date": "2026-11-10",
-   "days_in_pool": 0,
+   "d60": -12.44,
    "close_days": 1
   }
  ],
@@ -776,49 +777,49 @@
    "code": "sz000651",
    "name": "格力电器",
    "note": "收息候选",
-   "div_ttm": 7.66,
+   "div_ttm": 7.75,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   },
   {
    "code": "sh601009",
    "name": "南京银行",
    "note": "收息候选",
-   "div_ttm": 4.23,
+   "div_ttm": 4.24,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   },
   {
    "code": "sh601988",
    "name": "中国银行",
    "note": "收息候选",
-   "div_ttm": 3.25,
+   "div_ttm": 3.26,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   },
   {
    "code": "sh600900",
    "name": "长江电力",
    "note": "收息候选",
-   "div_ttm": 3.37,
+   "div_ttm": 3.39,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   },
   {
    "code": "sh601088",
    "name": "中国神华",
    "note": "收息候选",
-   "div_ttm": 4.12,
+   "div_ttm": 4.1,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   },
   {
    "code": "sh601919",
    "name": "中远海控",
    "note": "收息候选",
-   "div_ttm": 5.15,
+   "div_ttm": 5.12,
    "div_below_25_days": 0,
-   "income_review_date": "2026-11-10"
+   "income_review_date": "2026-11-11"
   }
  ],
  "dca": [],
@@ -1087,9 +1088,9 @@
  "real_account": {
   "note": "真实持仓，2026-11-10 从模拟盘剥离。USER_HOLD_OVERRIDE 延后至 2026-12-04，不建卡、不参与模拟盘仓位/现金/风控",
   "cost_total": 100478.0,
-  "market_value": 65816.0,
-  "unrealized_pnl": -34662.0,
-  "unrealized_pnl_pct": -0.345,
+  "market_value": 67565.0,
+  "unrealized_pnl": -32913.0,
+  "unrealized_pnl_pct": -0.3276,
   "cash_withdrawable": 32119.63,
   "positions": [
    {
@@ -1097,10 +1098,10 @@
     "name": "科创50ETF华夏",
     "cost": 2.17,
     "shares": 8000,
-    "price": 1.337,
-    "market_value": 10696.0,
-    "pnl_pct": -0.3839,
-    "weight": 0.1065,
+    "price": 1.375,
+    "market_value": 11000.0,
+    "pnl_pct": -0.3664,
+    "weight": 0.1095,
     "entry_date": "2026-03-17",
     "theme": "科技成长",
     "bucket": "科技链",
@@ -1116,9 +1117,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 1.3552,
-     "ma60": 1.5896,
-     "ma120": 1.7726
+     "ma20": 1.3511,
+     "ma60": 1.5824,
+     "ma120": 1.7567
     },
     "status": "跌破全部均线，趋势破位",
     "holding_days": 235,
@@ -1126,17 +1127,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sh588200",
     "name": "科创芯片ETF嘉实",
     "cost": 1.256,
     "shares": 10000,
-    "price": 0.853,
-    "market_value": 8530.0,
-    "pnl_pct": -0.3209,
-    "weight": 0.0849,
+    "price": 0.888,
+    "market_value": 8880.0,
+    "pnl_pct": -0.293,
+    "weight": 0.0884,
     "entry_date": "2026-07-18",
     "theme": "半导体",
     "bucket": "科技链",
@@ -1152,9 +1154,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 0.8695,
-     "ma60": 1.0514,
-     "ma120": 1.1798
+     "ma20": 0.8659,
+     "ma60": 1.0463,
+     "ma120": 1.1696
     },
     "status": "跌破全部均线，20日主力净流出18亿",
     "holding_days": 112,
@@ -1162,17 +1164,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sz159516",
     "name": "半导体设备ETF国泰",
     "cost": 0.871,
     "shares": 15000,
-    "price": 0.518,
-    "market_value": 7770.0,
-    "pnl_pct": -0.4053,
-    "weight": 0.0773,
+    "price": 0.53,
+    "market_value": 7950.0,
+    "pnl_pct": -0.3915,
+    "weight": 0.0791,
     "entry_date": "2026-05-04",
     "theme": "半导体",
     "bucket": "科技链",
@@ -1188,9 +1191,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 0.5205,
-     "ma60": 0.6389,
-     "ma120": 0.6881
+     "ma20": 0.5171,
+     "ma60": 0.6354,
+     "ma120": 0.6859
     },
     "status": "今日+9.15%涨停附近，5日主力净流入2.26亿，但仍在MA20下方",
     "holding_days": 187,
@@ -1198,17 +1201,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sh515880",
     "name": "通信ETF国泰",
     "cost": 0.811,
     "shares": 23000,
-    "price": 0.425,
-    "market_value": 9775.0,
-    "pnl_pct": -0.476,
-    "weight": 0.0973,
+    "price": 0.459,
+    "market_value": 10557.0,
+    "pnl_pct": -0.434,
+    "weight": 0.1051,
     "entry_date": "2026-07-24",
     "theme": "通信/AI算力",
     "bucket": "科技链",
@@ -1224,9 +1228,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 0.4756,
-     "ma60": 0.5986,
-     "ma120": 0.6897
+     "ma20": 0.4711,
+     "ma60": 0.5954,
+     "ma120": 0.6785
     },
     "status": "全池最差：距52周高-55%，20日主力净流出22.2亿，换手17.2%恐慌盘",
     "holding_days": 106,
@@ -1234,17 +1238,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sz159326",
     "name": "电网设备ETF华夏",
     "cost": 2.154,
     "shares": 8000,
-    "price": 1.424,
-    "market_value": 11392.0,
-    "pnl_pct": -0.3389,
-    "weight": 0.1134,
+    "price": 1.433,
+    "market_value": 11464.0,
+    "pnl_pct": -0.3347,
+    "weight": 0.1141,
     "entry_date": "2026-07-06",
     "theme": "电力设备",
     "bucket": "科技链",
@@ -1260,9 +1265,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 1.4262,
-     "ma60": 1.573,
-     "ma120": 1.756
+     "ma20": 1.4244,
+     "ma60": 1.5687,
+     "ma120": 1.7332
     },
     "status": "唯一资金面双正（5日+595万/20日+4794万），刚站上MA20",
     "holding_days": 124,
@@ -1270,17 +1275,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sh518880",
     "name": "黄金ETF华安",
     "cost": 12.273,
     "shares": 1000,
-    "price": 8.398,
-    "market_value": 8398.0,
-    "pnl_pct": -0.3157,
-    "weight": 0.0836,
+    "price": 8.289,
+    "market_value": 8289.0,
+    "pnl_pct": -0.3246,
+    "weight": 0.0825,
     "entry_date": "2026-04-30",
     "theme": "贵金属/避险",
     "bucket": "避险",
@@ -1296,9 +1302,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 8.3015,
-     "ma60": 8.7652,
-     "ma120": 8.8027
+     "ma20": 8.2909,
+     "ma60": 8.7532,
+     "ma120": 8.7581
     },
     "status": "MACD底背离(DIF-0.154>DEA-0.170)，今日+2.32%站上MA20",
     "holding_days": 191,
@@ -1306,17 +1312,18 @@
     "station56": true,
     "section56_trigger": "收盘<MA20<MA60<MA120 完整空头排列",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": true
    },
    {
     "code": "sh513850",
     "name": "美国50ETF易方达",
     "cost": 1.867,
     "shares": 5000,
-    "price": 1.851,
-    "market_value": 9255.0,
-    "pnl_pct": -0.0086,
-    "weight": 0.0921,
+    "price": 1.885,
+    "market_value": 9425.0,
+    "pnl_pct": 0.0096,
+    "weight": 0.0938,
     "entry_date": "2026-07-23",
     "theme": "海外宽基",
     "bucket": "海外",
@@ -1332,9 +1339,9 @@
      "V": 10
     },
     "ma": {
-     "ma20": 1.8707,
-     "ma60": 1.8611,
-     "ma120": 1.8107
+     "ma20": 1.8674,
+     "ma60": 1.8616,
+     "ma120": 1.814
     },
     "status": "唯一接近成本的一只，MA60上行，距52周高-5.9%",
     "holding_days": 107,
@@ -1342,9 +1349,16 @@
     "station56": false,
     "section56_trigger": "收盘跌破全部均线，MA20>MA60>MA120（刚转空）",
     "exit_anchor": null,
-    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置"
+    "exit_anchor_note": "存量深亏仓位不适用交易卡；MA60×0.97 高于现价，无法设技术止损，按 §5.6 处置",
+    "broken_ma60": false
    }
   ]
  },
- "holding_count": 2
+ "holding_count": 2,
+ "pool_counts": {
+  "core": 11,
+  "theme": 0,
+  "inbox": 22,
+  "income": 6
+ }
 }
