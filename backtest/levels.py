@@ -36,6 +36,9 @@ def load_cards():
         if not c:
             continue
         st = r.get('status')
+        if st == 'VOID' or r.get('action') == 'CARD_VOID':
+            cards.pop(c, None)          # 2026-11-12：作废卡不进价位表
+            continue
         if st in ('READY', 'OPEN', 'PENDING_FILL', 'PENDING_STOP'):
             cards[c] = r
         elif st == 'CORRECTION' and c in cards:

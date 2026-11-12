@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-11-12 — 作废卡（CARD_VOID）在 settle/levels 里被当成有效卡（S3）
+
+- **问题**：今天首次出现 `action=CARD_VOID` 的作废卡（两张 v1.8.1 前遗留预备卡）。`settle.py` 把 `status=VOID` 归入「待成交」，报「卡总数 7 / 待成交 4」，实际有效卡 5 张、待成交 2 张；`levels.py` 的 `load_cards()` 不认 VOID，仍把作废卡留在价位表里。
+- **处理**：两个脚本都跳过 `status=VOID` 或 `action=CARD_VOID`；`settle.py` 的卡总数也不计入作废卡。
+- **验证**：`settle.py` → 卡总数 5 / 新结算 0 / 未到期 3 / 待成交 2 / 错误 0。
+- **新增脚本** `tmp/norm_snap.py`：把 MCP `data_kline` 的原始结果文件（超长时会落到 tool-results 目录）归一化为 `backtest/snap/{date}/kline.json`，只留当日 bar。作用是把 180KB 原始 JSON 挡在主会话之外（铁律：原始数据永不进主会话）。
+
+---
+
 ## 2026-11-10（晚间）— v1.8.1：模拟盘基准改为 10 万纯现金（M3）
 
 ### M3 新增 §3.3.1 账户基准：模拟盘与真实持仓隔离

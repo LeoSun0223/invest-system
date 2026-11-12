@@ -329,6 +329,9 @@ def main():
         # 该 id 折叠后只剩 status=CORRECTION，它不是一张卡，不能计入「待成交」。
         if st == 'CORRECTION':
             continue
+        # 2026-11-12：作废卡（CARD_VOID）不是「待成交」，不能计入待成交张数
+        if st == 'VOID' or c.get('action') == 'CARD_VOID':
+            continue
         if st not in ('OPEN', 'CLOSED', 'PENDING_STOP'):
             pending.append(c)
             continue
@@ -386,7 +389,8 @@ def main():
 
     # ---- 输出 ----
     print('结算日期基准：%s（最后一个交易日）' % dates[-1])
-    n_cards = len([c for c in cards.values() if c.get('status') != 'CORRECTION'])
+    n_cards = len([c for c in cards.values()
+                    if c.get('status') not in ('CORRECTION', 'VOID') and c.get('action') != 'CARD_VOID'])
     print('卡总数 %d ｜ 本次新结算 %d 条 ｜ 未到期 %d 张 ｜ 待成交 %d 张 ｜ 错误 %d'
           % (n_cards, len(written), len(not_due), len(pending), len(errors)))
     print('')
