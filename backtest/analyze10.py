@@ -5,17 +5,17 @@
 这一轮换一批**学界和业界公认**的经典异象来测，仍然沿用同一套纪律（23 个独立窗口、Bonferroni）。
 
 四个异象（全部只用已有价格数据，0 次接口调用）：
-  1. REV1    过去 1 个月收益 —— A股最著名的短期反转效应，预期符号为负
+  1. REV1    过去 1 个月收益的负值 —— 分数越高代表过去越弱，预期 IC 为正
   2. MOM6    过去 6 个月收益 —— 动量效应，预期符号为正
   3. LOWVOL  过去 6 个月月度收益波动率（取负号，即低波动好）—— 低波动异象
-  4. NEARHI  当前价 / 过去 12 个月最高收盘价 - 1 —— 距 52 周高点距离
+  4. NEARHI  当前价 / 过去6个月7个月末收盘最高值 - 1 —— 非52周日线高点
 
 口径与前几轮完全一致：
   - 价格用 _adj（|close/MA5-1|>25% 时用 MA5，规避不复权/前复权混用）
   - 前向收益 = 下一时点 _adj / 本时点 _adj - 1，剔除 |ret|>150%
   - 超额 = 减当窗口横截面等权均值
   - IC 用 Spearman，t 值按**逐窗口序列**算（n=窗口数，不是观测数）
-  - 4 异象 × 2 层 = 8 次检验 → Bonferroni 临界 t ≈ 2.73
+  - 4 异象 × 2 层 = 8 次检验 → df=22、双侧 Bonferroni 临界 t=3.0231
 """
 import importlib.util, os, statistics as st, math
 
@@ -23,6 +23,11 @@ spec = importlib.util.spec_from_file_location("a7", os.path.join(os.path.dirname
 a7 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a7)
 
+
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
 
 def tstat(v):
     if len(v) < 3:
@@ -92,10 +97,10 @@ def build(layer):
 
 
 FACTORS = [
-    (1, "REV1 短期反转(-过去1月)", "预期负号"),
+    (1, "REV1 短期反转(-过去1月)", "预期正号"),
     (2, "MOM6 中期动量(+过去6月)", "预期正号"),
     (3, "LOWVOL 低波动(-6月波动)", "预期正号"),
-    (4, "NEARHI 距年内高点距离", "预期正号"),
+    (4, "NEARHI 距6个月月末高点", "预期正号"),
 ]
 
 
@@ -139,6 +144,7 @@ def run(layer, nm):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     run("L1", "L1 沪深300（大盘 300 只）")
     run("L3", "L3 中证1000（小盘 100 只）")
-    print("\n注：8 次检验，Bonferroni 临界 t≈2.73。不到线的一律当噪音，不许挑解释。")
+    print("\n注：8 次检验，n=23、8个主检验双侧Bonf临界t=3.0231；若同时把IC和组合各作主检验则16次，t=3.3181。不到线的一律当噪音，不许挑解释。")

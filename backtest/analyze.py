@@ -6,6 +6,11 @@ from collections import defaultdict
 
 RAW = os.path.dirname(os.path.abspath(__file__)) + "/raw"
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def load():
     snap = defaultdict(dict)   # date -> code -> rec
     idx = {}                   # date -> index price

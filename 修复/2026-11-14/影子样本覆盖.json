@@ -1,0 +1,76 @@
+{
+  "asof": "2026-11-13",
+  "new_rows": 0,
+  "existing_rows": 0,
+  "shadow_unresolved": [
+    {
+      "signal_id": "formal-A-5e9c78a5e161df40985d",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-15d93c94ad84cc51447a",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-ea7c816107cffa1e6ecb",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-cfe6de3dd156ea2b038f",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-6f8d4ac1ab571c9c1c32",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-90b3dfcdb91a74d92e05",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-9c1843e3e03e3b33e203",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-c9745a7cdb50de1b9d40",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-ad061c1fad62515daf33",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-fec681c8f7b8322a4209",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-0f0872777339e6ba12e1",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-62ad2afa08477721db15",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-c51c4e5c4f7c371cc818",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    },
+    {
+      "signal_id": "formal-A-3dcf88c03bf447536649",
+      "reason": "missing_next_open_or_precommitted_stop_or_signal_close"
+    }
+  ],
+  "shadow_coverage": {
+    "formal_A_signals": 32,
+    "raw_A_rows": 32,
+    "reconstructed_entries": 17,
+    "entry_gaps": 14,
+    "awaiting_next_session": 1
+  },
+  "summary": {
+    "groups": [],
+    "duplicate_business_keys": 0,
+    "total_effective_rows": 0
+  },
+  "rows": []
+}

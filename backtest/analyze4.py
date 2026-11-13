@@ -20,6 +20,11 @@ for i, d in enumerate(dates):
         cl, m5 = r.get("closePrice"), ma.get("MA_5")
         r["_adj"] = m5 if (cl and m5 and abs(cl/m5-1) > 0.25) else cl
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def comps(code, i):
     r = snap[dates[i]].get(code) or {}
     ma, macd, cl = r.get("ma") or {}, r.get("macd") or {}, r.get("_adj")

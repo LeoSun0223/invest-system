@@ -20,6 +20,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def load_price():
     snap = defaultdict(dict)
     for f in glob.glob(RAW + "/*-a.json") + glob.glob(RAW + "/*-b.json"):
@@ -233,4 +238,5 @@ def main():
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     main()

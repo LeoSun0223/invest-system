@@ -8,3 +8,12 @@ backups/
 .workbuddy/*
 !.workbuddy/skills/
 !.workbuddy/memory/
+
+# Local Python/runtime locks and generated experiment bulk data
+__pycache__/
+*.pyc
+*.lock
+runs/
+staging/
+# Journals/outbox are durable operational data; selected repair evidence is versioned separately.
+outbox/

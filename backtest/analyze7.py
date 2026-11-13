@@ -14,6 +14,11 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def num(x):
     try:
         return float(x)
@@ -148,23 +153,8 @@ def load_flow_L3():
 
 # ---------------- 评分 ----------------
 def f_score(rows, D):
-    usable = [r for r in rows if (r.get("InfoPublDate") or "")[:10] <= D]
-    if not usable:
-        return None, None
-    usable.sort(key=lambda r: r["InfoPublDate"])
-    cur = usable[-1]
-    rev, npg, roe = num(cur.get("TORGrowRate")), num(cur.get("NPParentCompanyYOY")), num(cur.get("ROETTM"))
-    if rev is None or npg is None or roe is None:
-        return None, None
-    prev = num(usable[-2].get("NPParentCompanyYOY")) if len(usable) > 1 else None
-    s = 0
-    if rev > 0:
-        s += 6
-    if npg > 0 and prev is not None and npg > prev:
-        s += 8
-    if roe > 8:
-        s += 5
-    return s, npg
+    from invest.fundamentals import f19
+    return f19(rows, D, basis='cumulative')
 
 
 def v_score(vrow, npg):
@@ -336,12 +326,12 @@ def report(name, data, idx, label, cut=0.2, minn=40):
         ic = spearman([x[idx] for x in g], [x[7] for x in g])
         if ic is not None:
             ics.append(ic)
-        g2 = sorted(g, key=lambda x: x[idx])
-        k = max(5, int(len(g2) * cut))
-        lo = [x[7] for x in g2[:k]]
-        hi = [x[7] for x in g2[-k:]]
-        diffs.append(st.mean(hi) - st.mean(lo))
-        ups.append(1 if st.mean(hi) > st.mean(lo) else 0)
+        from invest.stats import extreme_weights
+        scores={x[0]:x[idx] for x in g};returns={x[0]:x[7] for x in g}
+        low=sum(w*returns[c] for c,w in extreme_weights(scores,cut,False).items())
+        high=sum(w*returns[c] for c,w in extreme_weights(scores,cut,True).items())
+        diffs.append(high-low)
+        ups.append(1 if high>low else 0)
 
     # 分档（按取值合并）
     print(f"  {'档':<10}{'n':>6}{'月超额':>9}{'胜率':>7}")
@@ -387,6 +377,7 @@ def report_flow(data):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     for layer in ("L1", "L3"):
         data = build(layer)
         nm = {"L1": "L1 沪深300", "L3": "L3 中证1000"}[layer]

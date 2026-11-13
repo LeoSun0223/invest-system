@@ -23,6 +23,11 @@ a7 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a7)
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def tstat(v):
     if len(v) < 3:
         return float("nan")
@@ -125,6 +130,7 @@ def run(layer, nm):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     run("L1", "L1 沪深300（大盘 300 只）")
     run("L3", "L3 中证1000（小盘 100 只）")
     print("""

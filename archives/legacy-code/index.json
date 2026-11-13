@@ -1,0 +1,102 @@
+{
+  "backtest/L3_collect.py": {
+    "archived": "archives/legacy-code/backtest/L3_collect.py.source",
+    "sha256": "f1ce8c4d2c8ed56e1f72fd918679095307df84fd0b2717a7649248bf67f5be4f"
+  },
+  "backtest/analyze3.py": {
+    "archived": "archives/legacy-code/backtest/analyze3.py.source",
+    "sha256": "7a3d5497165d98e4c2e56809e8dd910f354fb2adbb3821ef513ca7b5b5b4acb9"
+  },
+  "backtest/analyze7.py": {
+    "archived": "archives/legacy-code/backtest/analyze7.py.source",
+    "sha256": "5ad7d305b1b5578e8b7c7f197997daa46b6e064e63e8a65d07094e604a24afb4"
+  },
+  "backtest/analyze6.py": {
+    "archived": "archives/legacy-code/backtest/analyze6.py.source",
+    "sha256": "54ad7ee76adc40c13d39bafc7733a7e0f486449b234565265b01e91d5ee1b24e"
+  },
+  "backtest/analyze2.py": {
+    "archived": "archives/legacy-code/backtest/analyze2.py.source",
+    "sha256": "3e062744bb551223a60d5a98577c09cf42ac80bf9636ff862de979b1372637ee"
+  },
+  "backtest/analyze9.py": {
+    "archived": "archives/legacy-code/backtest/analyze9.py.source",
+    "sha256": "26ee5646a3a2a01baf0865074d133fc506eca27778d8c2b7e2ff1a2f132cef89"
+  },
+  "backtest/fv_collect.py": {
+    "archived": "archives/legacy-code/backtest/fv_collect.py.source",
+    "sha256": "ee528cc5ac7abb6e4f43cf6ef1f7b73b21f980bcb2821ea745748564d11a7766"
+  },
+  "backtest/analyze12.py": {
+    "archived": "archives/legacy-code/backtest/analyze12.py.source",
+    "sha256": "4b297eb75d8f2e4393c6aacf8167d7d7cee8a48579257e132d4f0f046363e4c5"
+  },
+  "backtest/settle.py": {
+    "archived": "archives/legacy-code/backtest/settle.py.source",
+    "sha256": "02963a817b58069e3f0f33b15941be0515f67d2bdeb03bfa731865189a833091"
+  },
+  "backtest/analyze13.py": {
+    "archived": "archives/legacy-code/backtest/analyze13.py.source",
+    "sha256": "b09f6b09ee8668c21a55397e2b18b62fbaf62deb90f809b9bf1be62fcbbdffe0"
+  },
+  "backtest/analyze8.py": {
+    "archived": "archives/legacy-code/backtest/analyze8.py.source",
+    "sha256": "00d9c2b48c54b0f11029d8c6285615922adfd5b5c3679bacb80612a39e5f17a1"
+  },
+  "backtest/analyze10.py": {
+    "archived": "archives/legacy-code/backtest/analyze10.py.source",
+    "sha256": "69b499f9331840b5c863c8d2f8349b59c69b3e62713124ae8a5675be39d35d78"
+  },
+  "backtest/analyze14.py": {
+    "archived": "archives/legacy-code/backtest/analyze14.py.source",
+    "sha256": "9a0cf9b90ff694dfdacca8ce769245ae70ae6933281de791314d0d45c865ffbb"
+  },
+  "backtest/check_fg.py": {
+    "archived": "archives/legacy-code/backtest/check_fg.py.source",
+    "sha256": "4e058d008582d3ba54d7656939063b12a5d38012e029942db2717f4377cf66e6"
+  },
+  "backtest/analyze15.py": {
+    "archived": "archives/legacy-code/backtest/analyze15.py.source",
+    "sha256": "0bfcffb5b45ea8f28257c3c5d6af0196ad6b2b65c6e482bf093336d913bc3e35"
+  },
+  "backtest/analyze11.py": {
+    "archived": "archives/legacy-code/backtest/analyze11.py.source",
+    "sha256": "da3c5f6d313777b52acf8b2c2d81c875ea0b601e975c38bb140b6b7539e55c5d"
+  },
+  "backtest/analyze5.py": {
+    "archived": "archives/legacy-code/backtest/analyze5.py.source",
+    "sha256": "bdb73e36dce750609d8954e764670af2db7ee82f677e162de2481d734cab44ef"
+  },
+  "backtest/levels.py": {
+    "archived": "archives/legacy-code/backtest/levels.py.source",
+    "sha256": "808fcf77552f965d1544d88ebcd9b5126cc6b0e5b50cf68b4113a33bd2af563b"
+  },
+  "backtest/scan_daily.py": {
+    "archived": "archives/legacy-code/backtest/scan_daily.py.source",
+    "sha256": "16d0a9d40f2e9f810fc9733b4f98868cbaa89f5674057dd4995f3ea73ac015d9"
+  },
+  "backtest/analyze.py": {
+    "archived": "archives/legacy-code/backtest/analyze.py.source",
+    "sha256": "59b2bb8a61ea78f0dd180cf46c0bfd3cc33f5a6eb2b201d496da710092effe0a"
+  },
+  "backtest/analyze4.py": {
+    "archived": "archives/legacy-code/backtest/analyze4.py.source",
+    "sha256": "38a11e0025c47fa2a49c650233ca815d2a1dc1c1a30420f1e54f6ceaa5dc121f"
+  },
+  "tmp/apply_20261112.py": {
+    "archived": "archives/legacy-code/tmp/apply_20261112.py.source",
+    "sha256": "db21e51205bbc7f52c7002f135cec385f15ff6a967df743f64388228491827e4"
+  },
+  "tmp/norm_snap.py": {
+    "archived": "archives/legacy-code/tmp/norm_snap.py.source",
+    "sha256": "648e053ba9eb18ef10ddab0ffcb800f370317579b8c47ea487e8bb9fa8b217e9"
+  },
+  "tmp/ledger_20261112.py": {
+    "archived": "archives/legacy-code/tmp/ledger_20261112.py.source",
+    "sha256": "1564ca2f6a20fbcc3367e9c61734871503c9e1ef369b69851f90df35484452c7"
+  },
+  "tmp/flow_1106.py": {
+    "archived": "archives/legacy-code/tmp/flow_1106.py.source",
+    "sha256": "3d49adb5fdd07c2efe60a5ab85e2d06834979787a9e9b90526d1ee01f8a92057"
+  }
+}

@@ -8,6 +8,11 @@ DAILY = os.path.join(BASE, "daily")
 MAXHOLD = 20
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def load():
     out = {}
     for f in glob.glob(os.path.join(DAILY, "*.json")):
@@ -148,6 +153,7 @@ def mstat(v):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     data = load()
     print(f"载入 {len(data)} 只（L1 {sum(1 for d in data.values() if d['layer']=='L1')} / "
           f"L3 {sum(1 for d in data.values() if d['layer']=='L3')}）")
@@ -174,4 +180,5 @@ if __name__ == "__main__":
         print(f"     信号 {dict(Counter(t['sig'] for t in ts_s))} | 出场 {dict(Counter(t['exit'] for t in ts_s).most_common())}")
         allv[layer] = vv
     print("\n口径：次日开盘买入；止损跳空时按开盘价成交；最多持有 20 个交易日；未计交易成本。")
-    print("4 组比较（2 层 × 有/无止损），Bonferroni 临界 t≈2.5。超额基准 = 同层全部标的每日等权。")
+    from invest.stats import bonferroni
+    print(f"探索比较至少6项（2层×有/无止损及止损差），有效月窗口{len(ex)}，双侧Bonf临界t={bonferroni(len(ex),6):.4f}；旧基准为同层等权，非现行ETF基准。")

@@ -1,0 +1,46 @@
+from .calendar import elapsed
+
+def classify(item, row, day, calendar, eligibility, history=()):
+    """Price tier and admissibility are separate. Core may wait for today's A."""
+    first=item.get('first_seen') or item.get('inbox_first_seen_date')
+    age=elapsed(first,day,calendar)
+    if age is None:age=0
+    state=row['price_state'];old=item.get('bucket','inbox')
+    if eligibility['state']=='FAIL':tier='rejected'
+    elif age<2:tier='inbox'
+    elif state=='回踩MA20':tier='core'
+    elif state=='贴近MA20':
+        previous=[r for r in history if r.get('date')<day]
+        yesterday=max((d for d in calendar if d<day),default=None)
+        consecutive=bool(previous and previous[-1].get('date')==yesterday and previous[-1].get('price_state',previous[-1].get('status'))=='贴近MA20')
+        tier='theme' if old=='core' or consecutive else 'inbox'
+    else:tier='inbox'
+    entered=item.get('phase_entered') if tier==old else day
+    return {**item,'bucket':tier,'first_seen':first or day,'days_in_pool':age,'phase_entered':entered,
+            'phase_days':elapsed(entered,day,calendar) if entered else None,
+            'price_state':state,'eligibility_state':eligibility['state'],
+            'can_create_card':tier=='core' and eligibility['state']=='PASS' and 'A' in row['official_signals'],
+            'action':'等待A信号' if tier=='core' and 'A' not in row['official_signals'] else '观察'}
+
+def income_check(facts, yields, day, calendar, first_fill=None, low_days=0, second_fill=None):
+    """Independent income branch. Yield is annual dividend / current price."""
+    required=('years_dividend','dividend_totals','yield_ttm','three_year_yield_median','not_st','liquidity_pass','is_hs300','industry')
+    missing=[k for k in required if facts.get(k) is None]
+    if missing:return {'state':'UNKNOWN','missing':missing,'action':'WAIT_DATA'}
+    totals=facts['dividend_totals'];cut=len(totals)>=3 and totals[-2]<totals[-3]*.85 and totals[-1]<totals[-2]*.85
+    if not facts['not_st'] or facts['years_dividend']<5 or cut or not facts['liquidity_pass'] or not facts['is_hs300']:
+        return {'state':'FAIL','action':'EXIT_OR_REJECT'}
+    history=[x for x in yields if x['date']<=day]
+    streak=0
+    # Consecutive observed sessions only. Gaps make the counter uncertain.
+    for d in reversed([d for d in calendar if d<=day]):
+        match=next((x for x in reversed(history) if x['date']==d),None)
+        if match is None:return {'state':'UNKNOWN','action':'WAIT_YIELD_HISTORY','confirmed_low_days':streak}
+        if match['yield_ttm']>=2.5:break
+        streak+=1
+    if streak>=40:return {'state':'PASS','action':'EXIT','low_days':streak}
+    if streak>=20:return {'state':'PASS','action':'HALVE','low_days':streak}
+    passes=facts['yield_ttm']>=3.3 and facts['yield_ttm']>=facts['three_year_yield_median']
+    action='WAIT'
+    if passes:action='HOLD_FULL' if second_fill else 'SECOND_5_PERCENT' if first_fill and elapsed(first_fill,day,calendar)>=20 else 'FIRST_5_PERCENT' if not first_fill else 'WAIT_SECOND'
+    return {'state':'PASS','action':action,'low_days':streak}

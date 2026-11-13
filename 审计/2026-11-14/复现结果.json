@@ -1,0 +1,603 @@
+{
+  "asof": "2026-11-14",
+  "market_data_asof": "2026-11-13",
+  "git_head": "244cadafe40410a7ddc697abcbe7ce8283d178c8",
+  "counts_by_priority": {
+    "P0": 11,
+    "P1": 27,
+    "P2": 9,
+    "P3": 1
+  },
+  "counts_by_kind": {
+    "已复现": 10,
+    "已确认": 24,
+    "规则冲突": 4,
+    "待确认": 1,
+    "设计缺口": 3,
+    "优化建议": 2,
+    "退役建议": 3,
+    "未验证": 1
+  },
+  "evidence": {
+    "inventory": {
+      "files": 1736,
+      "extensions": {
+        ".md": 60,
+        "<none>": 2,
+        ".json": 1579,
+        ".jsonl": 8,
+        ".txt": 61,
+        ".py": 25,
+        ".tsv": 1
+      }
+    },
+    "parse_errors": [],
+    "duplicates": {
+      "groups": 5,
+      "redundant_bytes": 3415,
+      "examples": [
+        [
+          "backtest/codes_f15.txt",
+          "backtest/codes_fy5.txt"
+        ],
+        [
+          "backtest/codes_f14.txt",
+          "backtest/codes_fy4.txt"
+        ],
+        [
+          "backtest/codes_f13.txt",
+          "backtest/codes_fy3.txt"
+        ],
+        [
+          "backtest/codes_f12.txt",
+          "backtest/codes_fy2.txt"
+        ],
+        [
+          "backtest/codes_f_all.txt",
+          "backtest/采集清单-L1-300.txt"
+        ]
+      ]
+    },
+    "daily": {
+      "files": 614,
+      "min_end": "2026-10-30",
+      "max_end": "2026-11-13",
+      "end_dates": {
+        "2026-11-13": 313,
+        "2026-10-30": 300,
+        "2026-11-06": 1
+      },
+      "schemas": [
+        [
+          [
+            "amount",
+            "date",
+            "exchange",
+            "high",
+            "last",
+            "low",
+            "open",
+            "volume"
+          ],
+          298613
+        ]
+      ],
+      "invalid_ohlc_count": 0,
+      "invalid_ohlc_examples": [],
+      "duplicate_dates": [],
+      "recent_fields": {
+        "2026-10-29": {
+          "rows": 614,
+          "exchange_missing": 14
+        },
+        "2026-10-30": {
+          "rows": 614,
+          "exchange_missing": 14
+        },
+        "2026-11-02": {
+          "rows": 314,
+          "exchange_missing": 314,
+          "amount_missing": 300
+        },
+        "2026-11-03": {
+          "rows": 314,
+          "exchange_missing": 314,
+          "amount_missing": 300
+        },
+        "2026-11-04": {
+          "rows": 314,
+          "exchange_missing": 314,
+          "amount_missing": 300
+        },
+        "2026-11-05": {
+          "rows": 314,
+          "exchange_missing": 314,
+          "amount_missing": 300
+        },
+        "2026-11-06": {
+          "rows": 314,
+          "exchange_missing": 314,
+          "amount_missing": 300
+        },
+        "2026-11-09": {
+          "rows": 313,
+          "amount_missing": 313,
+          "exchange_missing": 313
+        },
+        "2026-11-10": {
+          "rows": 313,
+          "amount_missing": 313,
+          "exchange_missing": 313
+        },
+        "2026-11-11": {
+          "rows": 313,
+          "amount_missing": 313,
+          "exchange_missing": 313
+        },
+        "2026-11-12": {
+          "rows": 313,
+          "amount_missing": 313,
+          "exchange_missing": 313
+        },
+        "2026-11-13": {
+          "rows": 313,
+          "amount_missing": 313,
+          "exchange_missing": 313
+        }
+      },
+      "metadata_examples": []
+    },
+    "snapshots": [
+      {
+        "folder_date": "2026-10-30",
+        "claimed_date": "2026-10-30",
+        "rows": 300,
+        "row_dates": {
+          "2026-10-30": 300
+        },
+        "missing": 14
+      },
+      {
+        "folder_date": "2026-11-06",
+        "claimed_date": "2026-11-06",
+        "rows": 314,
+        "row_dates": {
+          "2026-11-06": 314
+        },
+        "missing": 0
+      },
+      {
+        "folder_date": "2026-11-09",
+        "claimed_date": "2026-11-09",
+        "rows": 313,
+        "row_dates": {
+          "2026-11-09": 313
+        },
+        "missing": 0
+      },
+      {
+        "folder_date": "2026-11-10",
+        "claimed_date": "2026-11-10",
+        "rows": 313,
+        "row_dates": {
+          "2026-11-10": 313
+        },
+        "missing": 0
+      },
+      {
+        "folder_date": "2026-11-11",
+        "claimed_date": "2026-11-11",
+        "rows": 313,
+        "row_dates": {
+          "2026-11-11": 313
+        },
+        "missing": 0
+      },
+      {
+        "folder_date": "2026-11-12",
+        "claimed_date": "2026-11-12",
+        "rows": 313,
+        "row_dates": {
+          "2026-11-12": 313
+        },
+        "missing": 0
+      },
+      {
+        "folder_date": "2026-11-13",
+        "claimed_date": "2026-11-13",
+        "rows": 313,
+        "row_dates": {
+          "2026-11-13": 313
+        },
+        "missing": 0
+      }
+    ],
+    "state": {
+      "updated": "2026-11-13",
+      "meta_updated": "2026-11-13",
+      "rule_version": "1.8.1",
+      "counts": {
+        "core": 6,
+        "theme": 2,
+        "inbox": 26,
+        "income": 6,
+        "holdings": 5
+      },
+      "positions_sum": 37859.0,
+      "meta_market_value": 37859.0,
+      "cash_plus_positions": 100060.32,
+      "meta_total": 100060.32,
+      "risk_flags": {
+        "consecutive_stops": 0,
+        "trading_paused_until": null,
+        "theme_over_limit": null,
+        "stop_loss_never_executed": true,
+        "single_over_limit": [],
+        "position_below_min": true,
+        "position_below_min_note": "持仓 5 只 < §6 下限 6 只，建仓期豁免（现金 62.2%>50% 且每日≤2 只推进，§3.3.1）"
+      },
+      "phase_age": {
+        "core": {
+          "days_in_pool": {
+            "0": 6
+          },
+          "close_days": {
+            "3": 1,
+            "2": 4,
+            "1": 1
+          },
+          "holding_days": {
+            "None": 6
+          }
+        },
+        "theme": {
+          "days_in_pool": {
+            "0": 2
+          },
+          "close_days": {
+            "3": 1,
+            "2": 1
+          },
+          "holding_days": {
+            "None": 2
+          }
+        },
+        "inbox": {
+          "days_in_pool": {
+            "0": 22,
+            "1": 4
+          },
+          "close_days": {
+            "1": 14,
+            "3": 12
+          },
+          "holding_days": {
+            "None": 26
+          }
+        },
+        "income": {
+          "days_in_pool": {
+            "None": 6
+          },
+          "close_days": {
+            "None": 6
+          },
+          "holding_days": {
+            "None": 6
+          }
+        },
+        "holdings": {
+          "days_in_pool": {
+            "None": 5
+          },
+          "close_days": {
+            "None": 5
+          },
+          "holding_days": {
+            "3": 2,
+            "1": 1,
+            "0": 2
+          }
+        }
+      },
+      "missing_theme_in_pools": 34
+    },
+    "ledgers": {
+      "outcomes": {
+        "rows": 0,
+        "parse_errors": [],
+        "exact_duplicate_lines": [],
+        "versions": {}
+      },
+      "scores": {
+        "rows": 115,
+        "parse_errors": [],
+        "exact_duplicate_lines": [],
+        "versions": {
+          "1.1": 7,
+          "1.3": 67,
+          "1.6": 10,
+          "1.8": 31
+        },
+        "duplicate_business_keys": [
+          {
+            "key": [
+              "2026-11-05",
+              "sz002315",
+              "1.3"
+            ],
+            "lines": [
+              8,
+              44
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "rows": 60,
+        "parse_errors": [],
+        "exact_duplicate_lines": [],
+        "versions": {
+          "1.1": 7,
+          "1.3": 2,
+          "1.5": 10,
+          "1.8": 24,
+          "1.8.1": 17
+        }
+      },
+      "trades": {
+        "rows": 21,
+        "parse_errors": [],
+        "exact_duplicate_lines": [],
+        "versions": {
+          "1.8": 8,
+          "1.8.1": 13
+        }
+      }
+    },
+    "cards": {
+      "folded_by_id": 9,
+      "active_by_id": 5,
+      "by_code_collisions": {},
+      "levels_count": 5,
+      "active_statuses": {
+        "OPEN": 5
+      },
+      "orphan_corrections": [
+        "T034f1eec",
+        "T91f3a625"
+      ],
+      "levels_open_codes": [
+        "sh600048",
+        "sh600276",
+        "sh600674",
+        "sh601658",
+        "sz001965"
+      ],
+      "state_holding_codes": [
+        "sh600048",
+        "sh600276",
+        "sh600674",
+        "sh601658",
+        "sz001965"
+      ]
+    },
+    "account_check": {
+      "cash_by_open_card_amounts": 62201.31,
+      "state_cash": 62201.32,
+      "open_amount_sum": 37798.69,
+      "holding_days_expected": [
+        {
+          "code": "sh600048",
+          "stored": 3,
+          "expected_after_fill": 3
+        },
+        {
+          "code": "sz001965",
+          "stored": 3,
+          "expected_after_fill": 3
+        },
+        {
+          "code": "sh600276",
+          "stored": 1,
+          "expected_after_fill": 1
+        },
+        {
+          "code": "sh600674",
+          "stored": 0,
+          "expected_after_fill": 0
+        },
+        {
+          "code": "sh601658",
+          "stored": 0,
+          "expected_after_fill": 0
+        }
+      ]
+    },
+    "synthetic_reproductions": {
+      "same_date_merge_close": 10.0,
+      "scan_2026-01-30": {
+        "out_date": "2026-01-30",
+        "actual_row_date": "2026-03-11",
+        "scanned": 1
+      },
+      "scan_2026-04-01": {
+        "out_date": "2026-04-01",
+        "actual_row_date": "2026-03-11",
+        "scanned": 1
+      },
+      "closed_card_retained_by_levels": "OPEN",
+      "intraday_stop_ignored": {
+        "hit_stop": false,
+        "exit_reason": null
+      },
+      "time_20_flat": {
+        "trims_done": 0,
+        "still_open": true,
+        "ret_pct": -0.15
+      },
+      "post_exit_excursion": {
+        "ret_pct": -5.14,
+        "max_gain_pct": 400.0,
+        "max_dd_pct": -99.0,
+        "exit_reason": "STOP",
+        "carried": true
+      },
+      "retroactive_stop_patch_hit": true,
+      "same_day_funding": {
+        "taken": 2,
+        "skipped": 0,
+        "expected_taken_with_close_sale": 1
+      }
+    },
+    "earnings_blackout_2025": {
+      "trading_days": 243,
+      "individual_fallback_blocked": 100,
+      "fraction": 0.41152,
+      "market_last5_is_subset": true
+    }
+  },
+  "extra-evidence": {
+    "snap_recoverability": {
+      "2026-11-06": {
+        "bars": 2512,
+        "amount_nonnull": 0,
+        "exchange_nonnull": 0
+      },
+      "2026-11-09": {
+        "bars": 313,
+        "amount_nonnull": 0,
+        "exchange_nonnull": 0
+      },
+      "2026-11-10": {
+        "bars": 2191,
+        "amount_nonnull": 0,
+        "exchange_nonnull": 0
+      },
+      "2026-11-11": {
+        "bars": 313,
+        "amount_nonnull": 0,
+        "exchange_nonnull": 0
+      },
+      "2026-11-12": {
+        "bars": 313,
+        "amount_nonnull": 313,
+        "exchange_nonnull": 313
+      },
+      "2026-11-13": {
+        "bars": 315,
+        "amount_nonnull": 0,
+        "exchange_nonnull": 0
+      }
+    },
+    "missing_volume_zero_A": [
+      "A"
+    ],
+    "suspended_on_day40": {
+      "available_windows": [
+        5,
+        10,
+        20,
+        60
+      ],
+      "still_open_day60": true,
+      "time_exempt_day60": false,
+      "exit_reason": null
+    },
+    "collector_empty_source_replaces_existing": {
+      "existing_file_after": {},
+      "generated_file_count": 120
+    },
+    "F_current_audit": {
+      "layers": {
+        "L1": {
+          "score_changes": 689,
+          "F_gt5_flips": 170,
+          "compared": 6855,
+          "original_top20_sharpe": 0.83775,
+          "reversed_input_top20_sharpe": 0.93484,
+          "fair_ties_top20_sharpe": 0.87258
+        },
+        "L3": {
+          "score_changes": 341,
+          "F_gt5_flips": 163,
+          "compared": 2247,
+          "original_top20_sharpe": 1.06209,
+          "reversed_input_top20_sharpe": 0.6867,
+          "fair_ties_top20_sharpe": 0.85406
+        }
+      },
+      "cross_layer_spread_correlation": 0.82647
+    },
+    "account_lots": {
+      "unexecutable_exact_thirds": [
+        "sh600048",
+        "sh600276",
+        "sh600674",
+        "sh601658"
+      ]
+    },
+    "finance_field_names": [
+      "BasicEPS",
+      "DilutedEPS",
+      "DividendTTM",
+      "EBIT",
+      "EPSTTM",
+      "EndDate",
+      "GrossIncomeRatio",
+      "GrossProfitTTM",
+      "InfoPublDate",
+      "NPDeductNonRecurringPL",
+      "NPPCCGrowRate3Y",
+      "NPParentCompanyCutYOY_Q",
+      "NPParentCompanyOwners",
+      "NPParentCompanyOwnersTTM",
+      "NPParentCompanyYOY",
+      "NPParentCompanyYOY_Q",
+      "NetProfitRatio",
+      "ORComGrowRate3Y",
+      "OperatingCost",
+      "OperatingProfit",
+      "OperatingProfitTTM",
+      "OperatingRevenue",
+      "OperatingRevenueGrowRate_Q",
+      "OperatingRevenueTTM",
+      "RAndD",
+      "ROA",
+      "ROATTM",
+      "ROE",
+      "ROECut",
+      "ROETTM",
+      "ROEWeighted",
+      "ROIC",
+      "SecuCode",
+      "TORGrowRate",
+      "TORGrowRate_Q",
+      "TotalOperatingRevenue",
+      "TotalProfit",
+      "_date",
+      "date"
+    ],
+    "policy_literals": {
+      "rule_header": "# 投资系统运行规则 v1.8.1",
+      "ledger_version_counts": {
+        "1.8": 8,
+        "1.8.1": 13
+      }
+    }
+  },
+  "stat-evidence": {
+    "30:20": 0.09873714670538902,
+    "100:57": 0.19334790449564246,
+    "100:62": 0.020978735677851718
+  },
+  "read_only_verification": {
+    "settle_dry_run": "5有效卡 / 新结算0 / 未到期5 / 待成交0 / 错误0",
+    "github_visibility": "PRIVATE",
+    "possible_credential_pattern_hits": 0,
+    "existing_dirty_files": [
+      ".workbuddy/memory/automations/4feff1e7-d2a3-46cd-bc11-6e0ce3a04950/memory.md",
+      ".workbuddy/memory/2026-11-13.md"
+    ]
+  }
+}

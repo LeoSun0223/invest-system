@@ -26,6 +26,11 @@ a7 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a7)
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def tstat(v):
     if len(v) < 3:
         return float("nan")
@@ -96,16 +101,12 @@ def run(layer, nm, q5=True):
             if codes is None:
                 prev = None
                 continue
-            # 换手：与上一有效窗口比
-            if prev is None:
-                t = 1.0          # 建仓，一次全买
-            else:
-                pa, pb = prev, codes
-                sa, sb = set(pa), set(pb)
-                sold = len(sa - sb) / len(pa)
-                bought = len(sb - sa) / len(pb)
-                t = (sold + bought) / 2.0
-            prev = codes
+            # Actual pre-rebalance weights drift with prior returns; initial entry is one side.
+            from invest.stats import rebalance_turnover,drift_weights
+            target={c:1/len(codes) for c in codes}
+            t=rebalance_turnover(prev or {},target)/2
+            return_map={x[0]:x[5] for x in data[i][1]}
+            prev=drift_weights(target,return_map)
             turn.append(t)
             ex = r - bench[i]
             gross_ex.append(ex)
@@ -130,5 +131,6 @@ def run(layer, nm, q5=True):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     run("L1", "L1 沪深300")
     run("L3", "L3 中证1000")

@@ -42,6 +42,11 @@ print("零、清洗")
 print("=" * 78)
 print(f"  脏数据置空（MA250 跳变）{dup} 条；收盘/均线口径不一致 {basis} 条已用 MA5 替代")
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def T(code, i):
     r = snap[dates[i]].get(code) or {}
     ma, macd = r.get("ma"), r.get("macd")

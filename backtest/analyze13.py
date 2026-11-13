@@ -34,6 +34,11 @@ DAILY = os.path.join(BASE, "daily")
 MAXHOLD = 20
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def load():
     out = {}
     for f in glob.glob(os.path.join(DAILY, "*.json")):
@@ -211,6 +216,7 @@ def report(data, layer, nm):
 
 
 if __name__ == "__main__":
+    print("历史研究口径，不能作为现行策略证据；请先读复盘/口径勘误-2026-11-14.md",file=_sys.stderr)
     print("加载日线数据…")
     data = load()
     print(f"载入 {len(data)} 只（L1 {sum(1 for d in data.values() if d['layer']=='L1')} / L3 {sum(1 for d in data.values() if d['layer']=='L3')}）")

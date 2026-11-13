@@ -1,0 +1,65 @@
+{
+  "ledger_prefixes": {
+    "trades.jsonl": true,
+    "scores.jsonl": true,
+    "outcomes.jsonl": true,
+    "signals.jsonl": true
+  },
+  "daily_files_checked": 614,
+  "daily_bars_checked": 298613,
+  "changed_fields": {
+    "amount": 2752,
+    "exchange": 9598
+  },
+  "errors": [],
+  "existing_holdings_unchanged": true,
+  "real_account_unchanged": true,
+  "money_unchanged": true,
+  "restore_rehearsal": {
+    "files": 625,
+    "sha256_match": true
+  },
+  "integrity": {
+    "ok": true,
+    "ready_for_business_writes": false,
+    "errors": [],
+    "warnings": [
+      "missing fields block qualification; see data coverage",
+      "32 pool names lack complete current qualification",
+      "maintenance: business writes disabled"
+    ],
+    "active_symbols": 313,
+    "active_bars": 153963,
+    "open_cards": 5,
+    "legacy_fold_issues": [],
+    "missing_recent_fields": {
+      "amount": 313,
+      "exchange": 313
+    },
+    "qualification_states": {
+      "UNKNOWN": 32,
+      "FAIL": 2
+    },
+    "risk": {
+      "single": {
+        "sh600048": 0.05226847165789596,
+        "sz001965": 0.0922843340896771,
+        "sh600276": 0.04804102165573726,
+        "sh600674": 0.08909625713769453,
+        "sh601658": 0.09667168763801674
+      },
+      "themes": {
+        "地产": 0.05226847165789596,
+        "交通运输": 0.0922843340896771,
+        "医药": 0.04804102165573726,
+        "公用事业": 0.08909625713769453,
+        "银行": 0.09667168763801674
+      },
+      "planned_stop_loss_pct": 2.4212285149597763,
+      "max_single_planned_loss_pct": 0.7076981164961302,
+      "current_to_stop_drawdown_pct": 2.4815031572955193
+    },
+    "policy_version": "1.9.0",
+    "state_hash": "4e7480ecde3649e3a6a43c01b0b61b18680df15f16279700dd862c23d5e81822"
+  }
+}

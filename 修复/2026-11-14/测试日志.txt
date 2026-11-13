@@ -1,0 +1,56 @@
+test_actual_close_is_authoritative (test_invariants.ExecutionTests) ... ok
+test_benchmark_entry_uses_same_open (test_invariants.ExecutionTests) ... ok
+test_close_mode_cannot_backfill_open (test_invariants.ExecutionTests) ... ok
+test_documented_logic_decides_at_close_then_next_open (test_invariants.ExecutionTests) ... ok
+test_excursions_freeze_after_exit (test_invariants.ExecutionTests) ... ok
+test_gap_stop_uses_open (test_invariants.ExecutionTests) ... ok
+test_intraday_stop_even_recovered_close (test_invariants.ExecutionTests) ... ok
+test_locked_limit_stop_pending (test_invariants.ExecutionTests) ... ok
+test_missing_day_forty_does_not_skip_exit (test_invariants.ExecutionTests) ... ok
+test_open_above_target_precedes_later_intraday_stop (test_invariants.ExecutionTests) ... ok
+test_profitable_forty_day_exemption_and_120_close_decision (test_invariants.ExecutionTests) ... ok
+test_stock_t_plus_one_no_entry_day_sell (test_invariants.ExecutionTests) ... ok
+test_stop_change_not_retroactive (test_invariants.ExecutionTests) ... ok
+test_true_nav_drawdown_not_entry_trough (test_invariants.ExecutionTests) ... ok
+test_twenty_day_half_next_open (test_invariants.ExecutionTests) ... ok
+test_correction_replaces_prior_outcome (test_invariants.LedgerTests) ... ok
+test_crash_rollforward_and_maintenance (test_invariants.LedgerTests) ... ok
+test_id_not_code_and_closed (test_invariants.LedgerTests) ... ok
+test_journal_retry_and_stale_plan (test_invariants.LedgerTests) ... ok
+test_partial_sale_keeps_card_open (test_invariants.LedgerTests) ... ok
+test_ref_patch_and_stop_event (test_invariants.LedgerTests) ... ok
+test_strict_parse_and_idempotence (test_invariants.LedgerTests) ... ok
+test_bad_ohlc_nonfinite_duplicate (test_invariants.MarketTests) ... ok
+test_date_isolation_and_stale_failure (test_invariants.MarketTests) ... ok
+test_liquidity_requires_twenty_values (test_invariants.MarketTests) ... ok
+test_missing_volume_never_signal (test_invariants.MarketTests) ... ok
+test_qfq_splice_blocked (test_invariants.MarketTests) ... ok
+test_same_date_revision_and_null_preservation (test_invariants.MarketTests) ... ok
+test_stage_empty_never_overwrites (test_invariants.MarketTests) ... ok
+test_daily_mdd_cagr_and_cost_turnover (test_invariants.ResearchTests) ... ok
+test_exact_student_and_binomial (test_invariants.ResearchTests) ... ok
+test_latest_report_period_not_publish_row_order (test_invariants.ResearchTests) ... ok
+test_tied_extremes_order_invariant (test_invariants.ResearchTests) ... ok
+test_age_not_calendar_days (test_invariants.RiskAndPolicyTests) ... ok
+test_core_wait_signal_and_direct_path (test_invariants.RiskAndPolicyTests) ... ok
+test_income_unknown_and_two_tranches (test_invariants.RiskAndPolicyTests) ... ok
+test_legal_lots_and_small_trims (test_invariants.RiskAndPolicyTests) ... ok
+test_no_real_account_exposure_leak (test_invariants.RiskAndPolicyTests) ... ok
+test_posttrade_cash_theme_and_reservations (test_invariants.RiskAndPolicyTests) ... ok
+test_sync_exact_sets_not_equal_counts (test_invariants.RiskAndPolicyTests) ... ok
+test_unknown_eligibility_does_not_confuse_price_tier_with_permission (test_invariants.RiskAndPolicyTests) ... ok
+test_unknown_facts_and_basis_never_pass (test_invariants.RiskAndPolicyTests) ... ok
+test_daily_partial_sale_then_next_run_does_not_duplicate_or_drop_holding (test_workflow.WorkflowTests) ... ok
+test_explicit_missing_snapshot_and_malformed_ledger_fail (test_workflow.WorkflowTests) ... ok
+test_intraday_sale_cannot_fund_same_open_and_refused_symbol_can_return (test_workflow.WorkflowTests) ... ok
+test_legacy_deferred_A_is_in_shadow_and_B_is_not (test_workflow.WorkflowTests) ... ok
+test_pending_fill_checks_actual_open_lots_cost_and_gap (test_workflow.WorkflowTests) ... ok
+test_retired_collectors_and_dated_scripts_have_no_import_side_effects (test_workflow.WorkflowTests) ... ok
+test_scanner_missing_date_writes_nothing (test_workflow.WorkflowTests) ... ok
+test_settlement_reads_all_rows_and_appends_correction_on_price_revision (test_workflow.WorkflowTests) ... ok
+test_torn_append_completes_only_matching_journal_prefix (test_workflow.WorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.198s
+
+OK

@@ -1,0 +1,14 @@
+from .io import ROOT, read_json, digest
+
+def load_policy(version=None, root=ROOT):
+    index=read_json(root/'policies/index.json')
+    version=version or index['active']
+    p=read_json(root/'policies'/f'v{version}.json')
+    if digest(p)!=index['snapshots'][version]: raise ValueError('policy hash mismatch: '+version)
+    return p
+
+def for_card(card, root=ROOT):
+    version=card.get('policy_version')
+    if not version: version='1.8.1-frozen' if str(card.get('rule_version','')).startswith('1.8') else None
+    if not version: raise ValueError('card policy binding required')
+    return load_policy(version,root)

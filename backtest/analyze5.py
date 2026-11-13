@@ -105,6 +105,11 @@ print("窗口:", ", ".join(d for d, _, _, _ in data))
 print("=" * 78)
 
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def spear(x, y):
     def rk(v):
         o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v); i = 0

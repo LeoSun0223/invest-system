@@ -1,0 +1,14 @@
+{
+  "asof": "2026-11-13",
+  "api_calls": 0,
+  "quarterly_f19_symbols": 346,
+  "not_st_symbols": 300,
+  "unknown_fields": [
+    "not_delisting",
+    "pledge_pct",
+    "unlock_pct",
+    "goodwill_pct",
+    "income_dividend_and_yield_history"
+  ],
+  "note": "Financial facts recovered from archived report rows; eligibility still UNKNOWN until all required sources and freshness pass."
+}

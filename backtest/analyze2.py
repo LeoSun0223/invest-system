@@ -20,6 +20,11 @@ for f in glob.glob(RAW + "/*-idx.json"):
         idx[date] = v.get("price")
 dates = sorted(snap.keys())
 
+# Historical research only. See 复盘/口径勘误-2026-11-14.md.
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0,str(_Path(__file__).resolve().parents[1]))
+
 def T(code, i):
     r = snap[dates[i]].get(code) or {}
     ma, macd, cl = r.get("ma"), r.get("macd"), r.get("closePrice")
