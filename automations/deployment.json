@@ -16,5 +16,6 @@
       "preserve_existing_schedule_status_model_and_notification_policy": true,
       "remote_prompt_sha256": null
     }
-  ]
+  ],
+  "latest_ui_blocker": "Mac locked; automatic unlock unavailable; user must unlock manually"
 }
