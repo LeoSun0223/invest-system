@@ -2,7 +2,7 @@
 name: 股票投资
 description: 本地A股/ETF纸面决策、行情、交易卡、结算与研究入口。
 ---
-# 股票投资系统入口 · 软件2.0.0
+# 股票投资系统入口 · 软件2.0.1
 
 先读AGENTS.md、交接.md、系统规则.md、README。机器政策policies/index.json；执行细则docs/runtime.md。原规则、旧回测与历史数字在archives/与复盘/，不能当现行策略证据。
 

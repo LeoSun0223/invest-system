@@ -50,7 +50,17 @@
       "max_single_planned_loss_pct": 0.7076981164961302,
       "current_to_stop_drawdown_pct": 2.4815031572955193
     },
-    "score_pipeline": "paused_record_only_no_decisions"
+    "score_pipeline": "paused_record_only_no_decisions",
+    "income_concentration": {
+      "state": "NOT_EFFECTIVE",
+      "waiver_eligible": false,
+      "build_start": null,
+      "elapsed_sessions": null,
+      "expires_on": null,
+      "industry_weights": {},
+      "breaches": {},
+      "requires_rebalance": false
+    }
   },
   "income_review": {
     "last_date": "2026-11-12",
@@ -2345,7 +2355,7 @@
     "inbox": 26,
     "income": 6
   },
-  "policy_version": "1.9.0",
+  "policy_version": "1.9.1",
   "policy_effective_from": "2026-11-16",
-  "calculator_version": "2.0.0"
+  "calculator_version": "2.0.1"
 }

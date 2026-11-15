@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-15",
+  "user_instruction": "允许暂时豁免",
+  "policy_version": "1.9.1",
+  "policy_hash": "895acde7a1c1f790d9003e4ccaeebb03849a2303057f2d547066de0c6f41ea56",
+  "effective_from": "2026-11-16",
+  "selected_duration_sessions": 20,
+  "duration_rationale": "沿用第二批买入20交易日复核节奏，属于执行约定，不是回测优化。",
+  "scope": "paper收息首建；只有同业50%限制的临时例外，其余约束不变；不执行真实交易。"
+}

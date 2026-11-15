@@ -1,4 +1,5 @@
 from pathlib import Path
+from . import CALCULATOR_VERSION
 from .io import ROOT,read_json,atomic_json,digest,assert_writable,lock
 from .market import load,merge,provider_batches,require_fresh,save
 from .signals import judge
@@ -33,7 +34,7 @@ def _scan(day, root=ROOT, snap=None, write_daily=False, out=None):
         rows.append(judge(code,bars,day));staged[code]=allbars
     # A missing holding or candidate cannot be hidden by a coverage percentage.
     if missing:raise ValueError(f'{len(missing)} stale/missing symbols; no valid snapshot written: '+','.join(missing[:8]))
-    result={'date':day,'scanned':len(rows),'no_data':[],'universe_hash':digest(manifest),'calculator_version':'2.0.0',
+    result={'date':day,'scanned':len(rows),'no_data':[],'universe_hash':digest(manifest),'calculator_version':CALCULATOR_VERSION,
             'data_hash':digest({c:[b for b in bs if b['date']<=day] for c,bs in staged.items()}),'rows':rows}
     if write_daily:
         assert_writable(root)

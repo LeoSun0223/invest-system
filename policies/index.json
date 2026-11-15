@@ -1,7 +1,8 @@
 {
-  "active": "1.9.0",
+  "active": "1.9.1",
   "snapshots": {
     "1.9.0": "75ea13f3d4c1f52a6b60d3d45ba69cc1d74e12150c6f7159da422e9ab2b66821",
-    "1.8.1-frozen": "ef88554380272a4189a32a12d7fb66916a337010d06cfc242d3e079a87eea384"
+    "1.8.1-frozen": "ef88554380272a4189a32a12d7fb66916a337010d06cfc242d3e079a87eea384",
+    "1.9.1": "895acde7a1c1f790d9003e4ccaeebb03849a2303057f2d547066de0c6f41ea56"
   }
 }

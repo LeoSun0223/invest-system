@@ -5,17 +5,18 @@
     {
       "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
       "local_prompt": "automations/daily.md",
-      "local_sha256": "d7631cdb19de4da7d1292f32bcdd91837b1195e07eb323454525e3ba0f81d778",
+      "local_sha256": "729009749a6b32527a8048ef366478ffa9e05fad09937946d71da7cf6adde934",
       "preserve_existing_schedule_status_model_and_notification_policy": true,
       "remote_prompt_sha256": null
     },
     {
       "id": "e2dc5680-e14b-46af-ba3e-929d0d725436",
       "local_prompt": "automations/weekly.md",
-      "local_sha256": "06619824cc1763bc5a9096de499eeeb9fe7fe16ce17c1ca75e09181aa7c124f8",
+      "local_sha256": "804abbdf0e82b3df121c5d1bc86310ca1434cee71c0f78071900c2c10c836f18",
       "preserve_existing_schedule_status_model_and_notification_policy": true,
       "remote_prompt_sha256": null
     }
   ],
-  "latest_ui_blocker": "Mac locked; automatic unlock unavailable; user must unlock manually"
+  "latest_ui_blocker": "Mac locked; automatic unlock unavailable; user must unlock manually",
+  "local_policy_version": "1.9.1"
 }

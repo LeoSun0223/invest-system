@@ -73,6 +73,8 @@ def make_plan(day, root=ROOT):
             h={**original,'code':c['code'],'name':c.get('name'),'card_id':c['id'],'shares':pos.remaining,'cost':c['fill_price'],
                'price':prices[c['code']],'market_value':round(pos.remaining*prices[c['code']],2),'stop_loss':pos.stop,
                'theme':reg[c['code']]['theme'],'holding_days':elapsed(c['fill_date'],day,calendar),'status':'PENDING_STOP' if pos.pending and pos.pending[0]=='STOP' else 'OPEN'}
+            if c.get('strategy')=='income' or c.get('bucket')=='income':
+                h.update(strategy='income',first_fill_date=c.get('first_fill_date') or c['fill_date'])
             holdings.append(h)
     open_positions=[h for h in open_positions if h['shares']>0]
     # Pending cards use only opening cash. Today's intraday/closing proceeds cannot fund them.
@@ -115,6 +117,8 @@ def make_plan(day, root=ROOT):
                       first_trim=fill_price*1.2,second_trim=fill_price*1.4,review_due=after(day,20,calendar),stop_loss=c['stop_loss'])
             h={'code':code,'name':c.get('name'),'card_id':c['id'],'shares':q,'cost':fill_price,'price':bar['close'],
                'market_value':round(q*bar['close'],2),'theme':reg[code]['theme'],'stop_loss':c['stop_loss'],'holding_days':0,'status':'OPEN','entry_date':day}
+            if c.get('strategy')=='income' or c.get('bucket')=='income':
+                h.update(strategy='income',first_fill_date=c.get('first_fill_date') or day)
             holdings.append(h);open_positions.append({**h,'price':bar['open'],'market_value':q*bar['open']})
         events['ledger/trades.jsonl'].append(ev)
     updated['holdings']=holdings
@@ -182,17 +186,37 @@ def make_plan(day, root=ROOT):
               'theme':spec['theme'],'buffer_factor':levels['coef'],'rule_version':p['rule_version'],'policy_version':p['rule_version'],'policy_hash':digest(p),
               'account_id':'paper','calculator_version':CALCULATOR_VERSION,'schema_version':2}
         events['ledger/trades.jsonl'].append(card);reservations.append(card);new_count+=1
+    # The income grace clock follows actual account history, not candidate rows.
+    from .ledger import fold
+    confirmed,_=fold(read_jsonl(root/'ledger/trades.jsonl')+events['ledger/trades.jsonl'],day)
+    from .risk import income_build_origin
+    build_start=income_build_origin(holdings,confirmed.values(),state['meta'].get('income_build_start_date'))
+    if build_start and build_start<=day and build_start in calendar:
+        updated['meta']['income_build_start_date']=build_start
+    from .risk import income_concentration
+    updated['meta']['income_concentration']=income_concentration(holdings,p,day,calendar,build_start)
     # Income branch stays independent and never silently buys from an unverified old yield.
     yield_history=read_jsonl(root/'ledger/income.jsonl')
     for item in updated.get('income',[]):
         code=item['code'];source=facts.get(code,{}).get('income')
+        actual=[c for c in confirmed.values() if c.get('code')==code
+                and (c.get('strategy')=='income' or c.get('bucket')=='income')
+                and c.get('account_id','paper')=='paper'
+                and c.get('status') in ('OPEN','PENDING_STOP','CLOSED') and c.get('fill_date')]
+        fill_dates=sorted({c['fill_date'] for c in actual})
+        code_start=income_build_origin([h for h in holdings if h['code']==code],actual)
+        if code_start and code_start not in fill_dates:fill_dates=sorted(fill_dates+[code_start])
+        first_fill=fill_dates[0] if fill_dates else None
+        second_fill=fill_dates[1] if len(fill_dates)>1 else None
+        if first_fill:item['first_fill_date']=first_fill
+        if second_fill:item['second_fill_date']=second_fill
         if not source or not source.get('source') or not source.get('asof') or source['asof']>day or elapsed(source['asof'],day,calendar)>p['fact_expiry_sessions']:
             item['income_eligibility']={'state':'UNKNOWN','action':'WAIT_DATA'};continue
         income_facts=source['facts'];history=[r for r in yield_history if r.get('code')==code]
-        action=income_check(income_facts,history,day,calendar,item.get('first_fill_date'),second_fill=item.get('second_fill_date'))
+        action=income_check(income_facts,history,day,calendar,first_fill,second_fill=second_fill)
         if action['action'] in ('FIRST_5_PERCENT','SECOND_5_PERCENT'):
             from .risk import income_size
-            action['order_preview']=income_size(code,income_facts['industry'],rows[code]['close']*(1+p['cost_buy']),holdings,cash,nav,p,instrument(code,reg))
+            action['order_preview']=income_size(code,income_facts['industry'],rows[code]['close']*(1+p['cost_buy']),holdings,cash,nav,p,instrument(code,reg),day=day,calendar=calendar,build_start=build_start)
         item['income_eligibility']=action;item['div_below_25_days']=action.get('low_days')
     updated['meta'].update(cash=cash,market_value=round(nav-cash,2),total_capital=nav,position_ratio=(nav-cash)/nav)
     for h in holdings:h['weight']=h['market_value']/nav;h['pnl_pct']=h['price']/h['cost']-1

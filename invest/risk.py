@@ -115,14 +115,87 @@ def logic_exit(facts,day):
     if npg is not None and roe is not None and npg<0 and roe<8:return 'FUNDAMENTAL_BREAK'
     return None
 
-def income_size(code,industry,price,holdings,cash,nav,p,spec):
+def income_build_origin(holdings,cards=(),recorded=None):
+    """Earliest confirmed paper-income fill, including positions already closed."""
+    dates=[recorded] if recorded else []
+    for c in cards:
+        if ((c.get('strategy')=='income' or c.get('bucket')=='income')
+                and c.get('account_id','paper')=='paper'
+                and c.get('status') in ('OPEN','PENDING_STOP','CLOSED') and c.get('fill_date')):
+            dates.append(c['fill_date'])
+    for h in holdings:
+        if h.get('account_id','paper')=='paper' and (h.get('strategy')=='income' or h.get('bucket')=='income'):
+            d=h.get('first_fill_date') or h.get('entry_date') or h.get('fill_date')
+            if d:dates.append(d)
+    return min(dates) if dates else None
+
+def income_concentration(holdings,p,day=None,calendar=None,build_start=None):
+    """Account-level grace starts at a confirmed fill, never at a preview/retry.
+
+    build_start is persisted by the caller from the earliest confirmed income
+    card, including CLOSED cards. Emptying the current book does not renew it.
+    """
     income=[h for h in holdings if h.get('strategy')=='income' or h.get('bucket')=='income']
+    values={}
+    for h in income:
+        name=h.get('theme') or 'UNKNOWN'
+        values[name]=values.get(name,0)+h['market_value']
+    total=sum(values.values());cap=p['income_industry_cap']
+    weights={k:v/total for k,v in values.items()} if total else {}
+    breaches={k:w for k,w in weights.items() if w>cap+1e-12}
+    result={'state':'DISABLED','waiver_eligible':False,'build_start':build_start,
+            'elapsed_sessions':None,'expires_on':None,'industry_weights':weights,
+            'breaches':breaches,'requires_rebalance':bool(breaches)}
+    limit=p.get('income_industry_grace_sessions',0)
+    if not limit:return result
+    if not day or not calendar or day not in calendar:
+        return {**result,'state':'UNKNOWN','reason':'INCOME_WAIVER_CALENDAR_UNKNOWN'}
+    if day<p['effective_from']:return {**result,'state':'NOT_EFFECTIVE'}
+    dates=[build_start] if build_start else []
+    for h in income:
+        date=h.get('first_fill_date') or h.get('entry_date') or h.get('fill_date')
+        if date:dates.append(date)
+        elif not build_start:
+            return {**result,'state':'UNKNOWN','reason':'INCOME_BUILD_START_UNKNOWN'}
+    if 'UNKNOWN' in values:
+        return {**result,'state':'UNKNOWN','reason':'UNKNOWN_INCOME_INDUSTRY'}
+    if any(d>day or d not in calendar for d in dates):
+        return {**result,'state':'UNKNOWN','reason':'INCOME_BUILD_START_INVALID'}
+    start=min(dates) if dates else None
+    from .calendar import after
+    try:expiry=after(start or day,limit,calendar)
+    except ValueError:return {**result,'state':'UNKNOWN','reason':'INCOME_WAIVER_CALENDAR_UNKNOWN'}
+    if start is None:
+        # Permission for the proposed first tranche, not a recorded start date.
+        return {**result,'state':'NOT_STARTED','waiver_eligible':True,'build_start':None,
+                'projected_expires_on':expiry,'requires_rebalance':False}
+    age=elapsed(start,day,calendar)
+    active=start>=p['effective_from'] and age<limit
+    return {**result,'state':'ACTIVE' if active else 'EXPIRED' if age>=limit else 'BEFORE_POLICY',
+            'waiver_eligible':active,'build_start':start,'elapsed_sessions':age,
+            'expires_on':expiry,'requires_rebalance':bool(breaches) and not active}
+
+def income_size(code,industry,price,holdings,cash,nav,p,spec,*,day=None,calendar=None,build_start=None):
+    income=[h for h in holdings if h.get('strategy')=='income' or h.get('bucket')=='income']
+    guard=income_concentration(holdings,p,day,calendar,build_start)
     total=sum(h['market_value'] for h in income);same=sum(h['market_value'] for h in income if h.get('theme')==industry)
     # 50% concentration applies after this tranche, not to a hypothetical full 30% bucket.
     room_industry=max(0,(p['income_industry_cap']*total-same)/(1-p['income_industry_cap']))
+    if not income and guard['waiver_eligible']:
+        room_industry=nav*p['income_first_weight']
     room=min(nav*p['income_first_weight'],max(0,nav*p['income_cap']-total),room_industry)
     cand={'code':code,'theme':industry,'price':price,'stop_loss':price*.92,'buffer_factor':1,'allow_add':True}
     result=size_order(cand,holdings,cash,nav,p,spec)
     q=buy_quantity(min(room,result.get('amount',0)),price,spec)
-    return {**result,'shares':q,'amount':round(q*price,2),
-            'reasons':result['reasons']+([] if q else ['INCOME_REQUIRES_DIVERSIFIED_BATCH' if not income else 'INCOME_CAP_OR_INDUSTRY_LIMIT'])}
+    reasons=list(result['reasons'])
+    if guard.get('reason')=='UNKNOWN_INCOME_INDUSTRY':
+        q=0;reasons.append('UNKNOWN_INCOME_INDUSTRY')
+    if guard['breaches'] and same and industry in guard['breaches']:
+        q=0;reasons.append('INCOME_OVERWEIGHT_INDUSTRY_NO_ADDS')
+    if not q:
+        reasons.append(guard.get('reason') or ('INCOME_REQUIRES_DIVERSIFIED_BATCH' if not income else 'INCOME_CAP_OR_INDUSTRY_LIMIT'))
+    amount=round(q*price,2)
+    return {**result,'shares':q,'amount':amount,'position_pct':amount/nav*100,
+            'planned_loss_pct':None,'concentration':guard,
+            'waiver_applied':bool(q and not income and guard['waiver_eligible']),
+            'reasons':reasons}

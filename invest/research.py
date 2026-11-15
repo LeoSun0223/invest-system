@@ -1,5 +1,6 @@
 """Frozen current-policy replay with opening-cash constraints and coverage gates."""
 from copy import deepcopy
+from . import CALCULATOR_VERSION
 from collections import Counter
 from pathlib import Path
 from .io import ROOT,read_json,atomic_json,digest
@@ -97,7 +98,7 @@ def run(start,end,out,root=ROOT,codes=None,diagnostic=False):
     fact_path=root/'data/fact-history.json';facts=read_json(fact_path) if fact_path.exists() else {}
     manifest={'start':start,'end':end,'codes':codes,'universe_asof':read_json(root/'data/universe.json')['asof'],
               'survivorship_warning':'现成分股回溯；无历史退市/指数成员变更，不能声称全市场无偏',
-              'policy':p,'policy_hash':digest(p),'data_hashes':hashes,'facts_hash':digest(facts),'calculator_version':'2.0.0','diagnostic':diagnostic}
+              'policy':p,'policy_hash':digest(p),'data_hashes':hashes,'facts_hash':digest(facts),'calculator_version':CALCULATOR_VERSION,'diagnostic':diagnostic}
     manifest['source_hashes']={str(f.relative_to(root)):digest(f.read_bytes()) for f in sorted((root/'invest').glob('*.py'))}
     result=replay(evaluation,calendar,p,registry,facts,diagnostic)
     result['warmup_note']='区间前60个可用bar仅热身；无持仓。需要更长热身可把start向前移，报告必须披露实际首个信号日期。'

@@ -74,4 +74,15 @@ def levels(day=None,root=ROOT):
     risk=exposure(state['holdings'],state['meta']['total_capital'])
     lines.append(f'组合计划止损损失 {risk["planned_stop_loss_pct"]:.3f}%（跳空/跌停可能扩大实际损失）；真实7只ETF独立，12-04复核约定保留。')
     lines.append('小仓位减仓按最接近合法手数且至少一手，余量不足一手一次卖出；100股的第一档会全部卖出。')
+    guard=state['meta'].get('income_concentration')
+    if guard:
+        labels={'NOT_STARTED':'尚未成交，豁免计时未启动','ACTIVE':'临时豁免期内',
+                'EXPIRED':'临时豁免期已结束','NOT_EFFECTIVE':'新规则尚未生效',
+                'BEFORE_POLICY':'原建仓不适用新豁免','UNKNOWN':'起点、行业或日历待核验',
+                'DISABLED':'按同业50%上限检查'}
+        lines.append('收息行业检查：'+labels.get(guard['state'],guard['state']))
+        if guard.get('expires_on'):lines.append(f'  首次成交 {guard["build_start"]}；恢复50%上限日期 {guard["expires_on"]}。')
+        if guard.get('requires_rebalance'):
+            names='、'.join(f'{k} {w*100:.1f}%' for k,w in guard['breaches'].items())
+            lines.append(f'  收息同业超限待调仓：{names}；禁止继续增加超额行业。')
     return '\n'.join(lines)

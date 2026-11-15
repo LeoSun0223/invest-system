@@ -1,0 +1,11 @@
+{
+  "holdings_unchanged": true,
+  "real_account_unchanged": true,
+  "money_unchanged": true,
+  "ledger_bytes_unchanged": true,
+  "no_waiver_clock_started": true,
+  "maintenance_preserved": true,
+  "legacy_snapshots_unchanged": true,
+  "rule_version": "1.9.1",
+  "calculator_version": "2.0.1"
+}
