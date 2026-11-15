@@ -27,6 +27,14 @@
     "replaced_on": "2026-11-15",
     "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
   },
+  "last_readback": {
+    "at": "2026-11-15T20:10:00+08:00",
+    "run": "weekly-2026-11-13",
+    "method": "automation_update view 读取实际部署正文后逐字符比对",
+    "weekly_remote_equals_local": true,
+    "daily_remote_equals_local": true,
+    "evidence": "outbox/weekly-20261113-sync.json"
+  },
   "local_policy_version": "1.9.1",
   "calculator_version": "2.0.1"
 }
