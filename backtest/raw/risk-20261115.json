@@ -1,0 +1,77 @@
+{
+  "captured": "2026-11-15",
+  "provider": "westock-mcp",
+  "labels": {
+    "st": {
+      "endpoint": "tool_label names=risk_st asset=stock date=2026-11-13",
+      "date": "2026-11-13",
+      "total": 196,
+      "hit": []
+    },
+    "delisting": {
+      "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-13",
+      "date": "2026-11-12",
+      "total": 1,
+      "hit": [],
+      "list": ["sz002731"]
+    }
+  },
+  "checked_labels": [
+    "sh600406", "sh600036", "sh601288", "sh601328", "sh600233", "sh601077",
+    "sz000333", "sh601398", "sz000651", "sh601009", "sh601988", "sh600900",
+    "sh601088", "sh601919", "sh600048", "sz001965", "sh600276", "sh600674", "sh601658"
+  ],
+  "pledge": {
+    "sh600406": {"value": 0.03, "asof": "2026-11-15"},
+    "sh600036": {"value": 0.58, "asof": "2026-11-15"},
+    "sh601288": {"value": 0.05, "asof": "2026-11-15"},
+    "sh601328": {"value": 0.42, "asof": "2026-11-15"},
+    "sh600233": {"value": 0.05, "asof": "2026-11-15"},
+    "sh601077": {"value": 4.56, "asof": "2026-11-15"},
+    "sz000333": {"value": 0.84, "asof": "2026-11-15"},
+    "sh601398": {"value": 0.15, "asof": "2026-11-15"},
+    "sz000651": {"value": 17.64, "asof": "2026-11-15"},
+    "sh601009": {"value": 0.39, "asof": "2026-11-15"},
+    "sh601988": {"value": 0.04, "asof": "2026-11-15"},
+    "sh600900": {"value": 1.84, "asof": "2026-11-15"},
+    "sh601088": {"value": 0.25, "asof": "2026-11-15"},
+    "sh601919": {"value": 0.51, "asof": "2026-11-15"}
+  },
+  "unlock": {
+    "sh600406": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh600036": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601288": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601328": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh600233": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601077": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601398": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sz000333": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sz000651": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601009": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601988": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh600900": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601088": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"},
+    "sh601919": {"value": 0, "asof": "2026-11-15", "note": "no_unlock_record_within_90d"}
+  },
+  "goodwill": {
+    "sh600406": {"value": 0.00275, "asof": "2026-10-29"},
+    "sh600036": {"value": 0.7203, "asof": "2026-10-31"},
+    "sh600048": {"value": 0.0342, "asof": "2026-10-29"},
+    "sh600276": {"value": 0, "asof": "2026-10-28", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh600674": {"value": 0, "asof": "2026-10-14", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh601658": {"value": 0, "asof": "2026-10-31", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz001965": {"value": 0, "asof": "2026-10-27", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz000651": {"value": 0.8799, "asof": "2026-10-27"},
+    "sh600233": {"value": 0.8549, "asof": "2026-10-21"},
+    "sh601077": {"value": 0, "asof": "2026-10-30", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh601288": {"value": 0.3225, "asof": "2026-10-31"},
+    "sh601328": {"value": 0, "asof": "2026-10-31", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh601398": {"value": 0, "asof": "2026-10-31", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz000333": {"value": 13.9347, "asof": "2026-10-30"},
+    "sh600900": {"value": 0.4699, "asof": "2026-10-31"},
+    "sh601009": {"value": 0.0964, "asof": "2026-10-29"},
+    "sh601088": {"value": 0, "asof": "2026-10-24", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh601919": {"value": 2.5048, "asof": "2026-10-30"},
+    "sh601988": {"value": 0.0832, "asof": "2026-10-31"}
+  }
+}

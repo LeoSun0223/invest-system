@@ -1,0 +1,51 @@
+{
+  "captured": "2026-11-15",
+  "provider": "westock-mcp data_finance type=income fields=core",
+  "note": "quarterly revenue growth arrives as OperatingRevenueGrowRate_Q; fact_f19 maps it to TORGrowRate_Q",
+  "data": {
+    "sh600036": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "OperatingRevenueGrowRate_Q": 6.41, "NPParentCompanyYOY_Q": 3.06, "ROETTM": 11.0627, "TORGrowRate": 5.3425, "NPParentCompanyYOY": 2.3767},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "OperatingRevenueGrowRate_Q": 5.8259, "NPParentCompanyYOY_Q": 2.521, "ROETTM": 11.2782, "TORGrowRate": 4.8315, "NPParentCompanyYOY": 2.0219}
+    ],
+    "sh601288": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "OperatingRevenueGrowRate_Q": 14.92, "NPParentCompanyYOY_Q": 10.84, "ROETTM": 9.057, "TORGrowRate": 12.3324, "NPParentCompanyYOY": 7.1027},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "OperatingRevenueGrowRate_Q": 11.6516, "NPParentCompanyYOY_Q": 5.3523, "ROETTM": 8.9516, "TORGrowRate": 11.0651, "NPParentCompanyYOY": 4.9251}
+    ],
+    "sh601077": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-30", "OperatingRevenueGrowRate_Q": 9.89, "NPParentCompanyYOY_Q": 12.38, "ROETTM": 8.8833, "TORGrowRate": 8.4725, "NPParentCompanyYOY": 7.8555},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-31", "OperatingRevenueGrowRate_Q": 7.2428, "NPParentCompanyYOY_Q": 7.0607, "ROETTM": 8.6312, "TORGrowRate": 7.8071, "NPParentCompanyYOY": 6.0933}
+    ],
+    "sh601328": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "OperatingRevenueGrowRate_Q": 10.61, "NPParentCompanyYOY_Q": 10.05, "ROETTM": 7.6111, "TORGrowRate": 8.0182, "NPParentCompanyYOY": 6.0977},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "OperatingRevenueGrowRate_Q": 8.5545, "NPParentCompanyYOY_Q": 5.1734, "ROETTM": 7.5403, "TORGrowRate": 6.7295, "NPParentCompanyYOY": 4.0377}
+    ],
+    "sh601398": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "OperatingRevenueGrowRate_Q": 8.06, "NPParentCompanyYOY_Q": 9.97, "ROETTM": 8.7924, "TORGrowRate": 8.737, "NPParentCompanyYOY": 5.8287},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "OperatingRevenueGrowRate_Q": 9.8783, "NPParentCompanyYOY_Q": 3.3283, "ROETTM": 8.6467, "TORGrowRate": 9.077, "NPParentCompanyYOY": 3.3188}
+    ],
+    "sz000651": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-27", "TORGrowRate_Q": -7.8999, "OperatingRevenueGrowRate_Q": -7.97, "NPParentCompanyYOY_Q": -43.31, "ROETTM": 16.4904, "TORGrowRate": -8.0703, "NPParentCompanyYOY": -19.5119},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-27", "TORGrowRate_Q": -16.7698, "OperatingRevenueGrowRate_Q": -16.8165, "NPParentCompanyYOY_Q": -15.4269, "ROETTM": 18.7655, "TORGrowRate": -8.1402, "NPParentCompanyYOY": -7.8739}
+    ],
+    "sh601009": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-29", "OperatingRevenueGrowRate_Q": 15.78, "NPParentCompanyYOY_Q": 7.70, "ROETTM": 10.6721, "TORGrowRate": 12.4943, "NPParentCompanyYOY": 8.0302},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-19", "OperatingRevenueGrowRate_Q": 8.3569, "NPParentCompanyYOY_Q": 8.2858, "ROETTM": 10.4688, "TORGrowRate": 10.9393, "NPParentCompanyYOY": 8.17}
+    ],
+    "sh601988": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "OperatingRevenueGrowRate_Q": 4.48, "NPParentCompanyYOY_Q": 6.36, "ROETTM": 7.9241, "TORGrowRate": 7.1581, "NPParentCompanyYOY": 5.5285},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "OperatingRevenueGrowRate_Q": 8.5224, "NPParentCompanyYOY_Q": 5.9089, "ROETTM": 8.0313, "TORGrowRate": 8.4802, "NPParentCompanyYOY": 5.105}
+    ],
+    "sh600900": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-31", "TORGrowRate_Q": -13.4856, "OperatingRevenueGrowRate_Q": -13.49, "NPParentCompanyYOY_Q": -23.44, "ROETTM": 14.2972, "TORGrowRate": -4.0843, "NPParentCompanyYOY": -6.5586},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-31", "TORGrowRate_Q": 0.6879, "OperatingRevenueGrowRate_Q": 0.6879, "NPParentCompanyYOY_Q": 1.5125, "ROETTM": 16.7501, "TORGrowRate": 3.3562, "NPParentCompanyYOY": 13.0154}
+    ],
+    "sh601088": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-24", "TORGrowRate_Q": 10.8752, "OperatingRevenueGrowRate_Q": 10.90, "NPParentCompanyYOY_Q": 3.20, "ROETTM": 12.2528, "TORGrowRate": 8.9748, "NPParentCompanyYOY": 3.7938},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "TORGrowRate_Q": 12.3802, "OperatingRevenueGrowRate_Q": 12.3802, "NPParentCompanyYOY_Q": 15.4407, "ROETTM": 11.971, "TORGrowRate": 7.9323, "NPParentCompanyYOY": 4.104}
+    ],
+    "sh601919": [
+      {"EndDate": "2026-09-30", "InfoPublDate": "2026-10-30", "TORGrowRate_Q": 29.389, "OperatingRevenueGrowRate_Q": 29.39, "NPParentCompanyYOY_Q": 80.73, "ROETTM": 14.2112, "TORGrowRate": 11.9421, "NPParentCompanyYOY": 13.2227},
+      {"EndDate": "2026-06-30", "InfoPublDate": "2026-08-29", "TORGrowRate_Q": 17.5716, "OperatingRevenueGrowRate_Q": 17.5716, "NPParentCompanyYOY_Q": 29.1092, "ROETTM": 11.4437, "TORGrowRate": 2.587, "NPParentCompanyYOY": -23.4783}
+    ]
+  }
+}

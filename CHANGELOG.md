@@ -6,6 +6,37 @@
 
 ---
 
+## 2026-11-15 · 资格解锁与维护锁解除（软件 2.0.2）
+
+**触发**：用户指出 westock 连接可用，要求「让系统跑起来，而不是停摆」。
+
+### 查清停摆真因（推翻上一轮验收结论）
+- 上一轮验收报告写「补 11-13 的 amount/exchange 即可解锁 32 只资格」。实测不成立：`market.liquidity()` 用 `bars[:-1]`（不含当日），11-09~11-13 的 amount 缺失从未进入流动性闸门，core 6 只一直是 `PASS 20/20`。
+- 真实缺口是四类硬风险事实全空：`not_delisting` 40/40、`not_st` 34 只过期、`pledge_pct`/`unlock_pct`/`goodwill_pct` 各 34 只。
+- F19 算不出的原因是**字段名不一致**，不是缺数据：本地 `fin-f1~f13.json` 已有最多 12 个报告期，但旧通道写 `TORGrowRate_Q`，`data_finance` 利润表返回 `OperatingRevenueGrowRate_Q`，`fundamentals.f19()` 因此返回 None。
+
+### 新增
+- `invest/fact_risk.py`：合并标签/质押/解禁/商誉事实。缺字段不写零，只写带 `source`+`sha256`+`asof` 的值；已存在的更新事实不被旧值覆盖。
+- `invest/fact_f19.py`：`OperatingRevenueGrowRate_Q`→`TORGrowRate_Q` 映射后复用 point-in-time 两期比较，不改变 F19 定义。
+- `修复/2026-11-15/资格解锁验收.md`：来源、条数、F19 明细与剩余缺口。
+
+### 修复
+- `invest/settlement.py`：`settle --dry-run` 增加 `tracked_cards`、`awaiting_window`、每卡 `sessions_held`/`next_window`/`sessions_to_next`。此前输出恒为 `new_rows=0 / groups=[]`，无法区分「卡在等窗口」和「一张卡都没读到」。实测 5 张卡、距 5 日窗口 2~4 个交易日。
+
+### 数据（原始落本地，仅摘要进主会话）
+- 补采 19 只的 `not_st`/`not_delisting`（`tool_label` 快照 11-13，ST 196 只、退市整理 1 只，候选均不在名单）、`pledge_pct` 14 只（最高 `sz000651` 17.64%）、`unlock_pct` 14 只（90 日内无解禁）、`goodwill_pct` 19 只（5 只报表无商誉科目，记 0 并注明）；`f19` 11 只；11-13 单日 `amount`/`exchange` 45 只，价格 vintage 冲突 0。
+- 快照位置：`backtest/raw/risk-20261115.json`、`backtest/raw/fin-income-20261115.json`、`backtest/snap/2026-11-13-fields/kline.json`。改前备份 `backups/facts-20261115/`、`backups/daily-20261115/`。
+
+### 结果（asof 2026-11-16）
+- core PASS 6/6、theme PASS 2/2、income PASS 4/6；FAIL 2 只是 `sz000651` f19=5、`sh600900` f19=5，营收负增长且净利大幅下滑，属策略真实排除，未放宽门槛。
+- 流动性全部 `PASS 20/20`，日均 3.4~39.9 亿。
+- 63 项 unittest 通过；`invest check` ok。
+
+### 维护锁解除
+`maintenance.json` 归档为 `archives/maintenance-lock-20261115.json`，业务写入恢复。残留：268 只池外标的 11-13 的 amount/exchange 未补（不影响候选）；全部事实按 20 交易日约 2026-12-12 过期需再采；D07 自动化部署读回与 D11 云端分组对账仍未核验，二者属展示/同步层，不再作为解锁条件。
+
+---
+
 ## 2026-11-12 — 作废卡（CARD_VOID）在 settle/levels 里被当成有效卡（S3）
 
 - **问题**：今天首次出现 `action=CARD_VOID` 的作废卡（两张 v1.8.1 前遗留预备卡）。`settle.py` 把 `status=VOID` 归入「待成交」，报「卡总数 7 / 待成交 4」，实际有效卡 5 张、待成交 2 张；`levels.py` 的 `load_cards()` 不认 VOID，仍把作废卡留在价位表里。

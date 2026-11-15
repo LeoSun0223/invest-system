@@ -68,7 +68,7 @@ def settle(asof, root=ROOT, trades=None, out=None, write=False, cohort='paper'):
     else:cards=load_cards(trades,asof)
     old=read_jsonl(out);active,_=effective_rows(old,('card_id','window','account_id','cohort','rule_version','calculator_version'))
     prior={tuple(r.get(k) for k in ('card_id','window','account_id','cohort','rule_version','calculator_version')):r for r in active}
-    new=[]
+    new=[];tracked=[]
     for cid,card in cards.items():
         if card.get('status') not in ('OPEN','CLOSED','PENDING_STOP') or not card.get('fill_date'):continue
         if cohort=='paper' and card.get('account_id','paper')!='paper':continue
@@ -76,6 +76,11 @@ def settle(asof, root=ROOT, trades=None, out=None, write=False, cohort='paper'):
         p=for_card(card,root);stock=bars(card['code'])
         data_hash=digest({'stock':stock,'benchmark':bench})
         results=simulate(card,calendar,stock,bench,p,spec=instrument(card['code'],registry))
+        held=sum(1 for d in calendar if d>card['fill_date'])
+        upcoming=[w for w in sorted(p['windows']) if w>held]
+        tracked.append({'card_id':cid,'code':card['code'],'status':card.get('status'),'fill_date':card['fill_date'],
+                        'sessions_held':held,'windows_done':sorted(results),'next_window':upcoming[0] if upcoming else None,
+                        'sessions_to_next':(upcoming[0]-held) if upcoming else None})
         for window,result in results.items():
             key=(cid,window,card.get('account_id','paper'),cohort,card.get('rule_version'),CALCULATOR_VERSION)
             row={**result,'card_id':cid,'code':card['code'],'account_id':key[2],'cohort':cohort,'rule_version':card.get('rule_version'),
@@ -92,4 +97,6 @@ def settle(asof, root=ROOT, trades=None, out=None, write=False, cohort='paper'):
     if write:
         assert_writable(root);append_events(out,new)
     stats=summarize(old+new)
-    return {'asof':asof,'new_rows':len(new),'existing_rows':len(old),'shadow_unresolved':missing,'shadow_coverage':shadow_meta,'summary':stats,'rows':new}
+    return {'asof':asof,'new_rows':len(new),'existing_rows':len(old),'shadow_unresolved':missing,'shadow_coverage':shadow_meta,
+            'tracked_cards':len(tracked),'awaiting_window':[t for t in tracked if t['next_window']],'tracked':tracked,
+            'summary':stats,'rows':new}
