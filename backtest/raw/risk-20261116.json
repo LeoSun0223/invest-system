@@ -1,0 +1,336 @@
+{
+  "captured": "2026-11-16",
+  "provider": "westock-mcp",
+  "labels": {
+    "st": {
+      "endpoint": "tool_label names=risk_st asset=stock date=2026-11-15",
+      "date": "2026-11-15",
+      "total": 196,
+      "hit": []
+    },
+    "delisting": {
+      "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-12",
+      "date": "2026-11-12",
+      "total": 1,
+      "hit": []
+    }
+  },
+  "checked_labels": [
+    "sz002142",
+    "sh605117",
+    "sh688036",
+    "sh603893",
+    "sz300014",
+    "sh688072",
+    "sh603259",
+    "sh510300",
+    "sh510500",
+    "sh563360",
+    "sh512880",
+    "sh513180",
+    "sh513050",
+    "sh600309",
+    "sz002050",
+    "sz002475",
+    "sh600089",
+    "sz002028",
+    "sh601138",
+    "sz002463",
+    "sh688041",
+    "sz002371",
+    "sh600803",
+    "sh601998",
+    "sz300760",
+    "sz300832",
+    "sh600048",
+    "sz001965",
+    "sh600276",
+    "sh600674",
+    "sh601658"
+  ],
+  "pledge": {
+    "sz002142": {
+      "value": 0.0005,
+      "asof": "2026-11-16"
+    },
+    "sz300014": {
+      "value": 0.1478,
+      "asof": "2026-11-16"
+    },
+    "sh603259": {
+      "value": 0.0001,
+      "asof": "2026-11-16"
+    },
+    "sh600309": {
+      "value": 0.0394,
+      "asof": "2026-11-16"
+    },
+    "sz002475": {
+      "value": 0.1406,
+      "asof": "2026-11-16"
+    },
+    "sh600089": {
+      "value": 0.0001,
+      "asof": "2026-11-16"
+    },
+    "sz002028": {
+      "value": 0.0002,
+      "asof": "2026-11-16"
+    },
+    "sh601138": {
+      "value": 0.0029,
+      "asof": "2026-11-16"
+    },
+    "sh688041": {
+      "value": 0.0,
+      "asof": "2026-11-16"
+    },
+    "sh600803": {
+      "value": 0.1973,
+      "asof": "2026-11-16"
+    },
+    "sh601998": {
+      "value": 0.0017,
+      "asof": "2026-11-16"
+    },
+    "sz300760": {
+      "value": 0.0508,
+      "asof": "2026-11-16"
+    },
+    "sz300832": {
+      "value": 0.1356,
+      "asof": "2026-11-16"
+    },
+    "sh600048": {
+      "value": 0.0008,
+      "asof": "2026-11-16"
+    },
+    "sz001965": {
+      "value": 0.0324,
+      "asof": "2026-11-16"
+    },
+    "sh600276": {
+      "value": 0.0091,
+      "asof": "2026-11-16"
+    },
+    "sh600674": {
+      "value": 0.04,
+      "asof": "2026-11-16"
+    },
+    "sh601658": {
+      "value": 0.0022,
+      "asof": "2026-11-16"
+    }
+  },
+  "unlock": {
+    "sz002142": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh605117": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh688036": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh603893": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz300014": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh688072": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh603259": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh510300": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh510500": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh563360": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh512880": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh513180": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh513050": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600309": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz002050": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz002475": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600089": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz002028": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601138": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz002463": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh688041": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz002371": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600803": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601998": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz300760": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz300832": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600048": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz001965": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600276": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh600674": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601658": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "note": "no_unlock_record_within_90d"
+    }
+  },
+  "goodwill": {
+    "sh600048": {
+      "value": 0.000342,
+      "asof": "2026-10-29"
+    },
+    "sh600803": {
+      "value": 0.023199,
+      "asof": "2026-10-31"
+    },
+    "sh601998": {
+      "value": 0.000987,
+      "asof": "2026-10-30"
+    },
+    "sz002371": {
+      "value": 0.055745,
+      "asof": "2026-10-30"
+    },
+    "sz300760": {
+      "value": 0.267709,
+      "asof": "2026-10-30"
+    },
+    "sh600089": {
+      "value": 0.008419,
+      "asof": "2026-10-30"
+    },
+    "sh601138": {
+      "value": 0.001723,
+      "asof": "2026-10-30"
+    },
+    "sz002028": {
+      "value": 0.030796,
+      "asof": "2026-10-24"
+    },
+    "sh600309": {
+      "value": 0.018995,
+      "asof": "2026-10-27"
+    },
+    "sh603259": {
+      "value": 0.008902,
+      "asof": "2026-10-27"
+    },
+    "sz002475": {
+      "value": 0.019018,
+      "asof": "2026-10-30"
+    },
+    "sz002142": {
+      "value": 0.001025,
+      "asof": "2026-10-30"
+    },
+    "sz300014": {
+      "value": 0.001282,
+      "asof": "2026-10-24"
+    }
+  }
+}

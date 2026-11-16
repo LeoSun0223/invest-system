@@ -6,6 +6,31 @@
 
 ---
 
+## 2026-11-16 · 每日纸面流程首次跑通（v1.9.1 生效，软件 2.0.2）
+
+**类型**：S（实现与数据修复，未改买什么/买多少/何时卖）
+
+### 数据
+- 313 只（300 股 + 13 ETF）按 4 批 ≤80 只逐批 `stage`→`publish`，窗口 `limit=25`（最近 20 个交易日 + 当日），原始响应落 `staging/raw/`。**amount/exchange 窗口内 0 缺失**，`check` 的 `missing_recent_fields` 从 `amount 268 / exchange 268` 归零，11-13 遗留缺口自动消解。
+- `sh601881` 中国银河触发 `QFQ_REBASE`（24 个重叠日普遍缩放 0.9865~0.9874），按「整体版本替换、不拼接」处理：分两段（2024-10-25~2025-11-04、2025-11-05~2026-11-16）取回 500 根完整历史，整文件替换。**只有这一只；其余 312 只增量合并无缩放冲突。**
+  - 说明：provider 单次返回上限实测 250 根，`limit>250` 无效，完整 vintage 需分段。
+- 资格事实刷新（全部带 `source`+`sha256`+`asof`）：`not_st`/`not_delisting` 31 只（`tool_label` 快照 ST 196 只 / 退市整理 1 只，池内命中 0）、`pledge_pct` 18 只、`unlock_pct` 31 只（90 日内无解禁记录）、`goodwill_pct` 13 只、`f19` 4 只（`sh600674`=19、`sh601658`=6、`sh601998`=19、`sz002142`=11）。
+- 新增落盘：`backtest/raw/risk-20261116.json`、`backtest/raw/fin-income-20261116.json`。
+
+### 结果（asof 2026-11-16）
+- 扫描 313/313，`no_data` 空，流动性 313/313 `PASS 20/20`；A 信号 1 只、B 诊断 9 只。
+- 池内资格：`PASS 24 / UNKNOWN 8`（原 `UNKNOWN 32 / FAIL 2`）。剩余 8 只 UNKNOWN 全部是**事实确实取不到**，未写零：`pledge_pct` 6 只（`sh603893/sh688072/sh605117/sz002050/sz002371/sz002463`，provider 返回 null）、`goodwill_pct` 7 只（`sh603893/sh688072/sh605117/sz002050/sz002463/sh688041/sz300832`，`data_finance` 含 `fields=all` 均不返回 `GoodWill` 字段）。两者并集即 8 只；`holdings` 另有 `sh600674` 因 F19 asof 2026-10-14 已过 20 交易日窗口判 `stale`。
+- 纸面：`sh600048` 保利发展低点 5.17 ≤ 止损 5.19，日内 STOP 成交 5.182215（1000 股），CLOSED；净现金 67,383.54，净值 100,727.54。持仓 4 只。
+- `sz001965` 招商公路触发 `KNOWN_LOGIC_BREAK`（Q3 净利同比 -6.65%、ROETTM 5.96%），收盘决定、11-17 开盘执行清仓。
+- 云端：8 次 `move` 后逐组代码集合 `sync-ack` = `verified`（core 4 / theme 6 / inbox 22 / income 6 / 持仓 11 / 待删除 33）。
+
+### 未解决
+- `state.json.meta.snapshot_source` 仍写「data_kline 2026-11-13 收盘」，为 `apply` 未覆盖的元数据字段，未手改（避免破坏 state 与计划哈希链），待统一修。
+- 收息股息率仍停在 `income_review.last_date=2026-11-12`。`data_dividend` 的 `cashDiviRMB` 是「每 10 股派现」，与历史 `div_ttm` 口径对不上（中行：TTM 累计 2.26/10 股 ÷ 5.80 = 3.90%，历史记 3.21%），口径未核实前不覆盖旧值。
+- `signal_shadow` cohort：33 条正式 A 中 15 条 `entry_gaps`（缺 next_open/stop/signal_close），历史无法重建，保留缺口不补假数据。
+
+---
+
 ## 2026-11-15 · 资格解锁与维护锁解除（软件 2.0.2）
 
 **触发**：用户指出 westock 连接可用，要求「让系统跑起来，而不是停摆」。

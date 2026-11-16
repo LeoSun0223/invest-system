@@ -3261,10 +3261,10 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-13",
+      "asof": "2026-11-15",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_st"
     },
@@ -3282,10 +3282,29 @@
       "value": true,
       "asof": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0091,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
     }
   },
   "sh600570": {
@@ -3369,8 +3388,8 @@
       "asof": "2026-10-14",
       "report_period": "2026-09-30",
       "source": {
-        "path": "backtest/raw/fin-f10.json",
-        "sha256": "81a4b304674102561b06e3c5c4e3d90814409ffff66dc06c68489e42f8aa0e63"
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
       },
       "components": {
         "revenue_growth_q": 3.7119,
@@ -3385,16 +3404,16 @@
       "roe_ttm": 10.572,
       "asof": "2026-10-14",
       "source": {
-        "path": "backtest/raw/fin-f10.json",
-        "sha256": "81a4b304674102561b06e3c5c4e3d90814409ffff66dc06c68489e42f8aa0e63"
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
       }
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-13",
+      "asof": "2026-11-15",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_st"
     },
@@ -3412,10 +3431,29 @@
       "value": true,
       "asof": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.04,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
     }
   },
   "sh600690": {
@@ -3484,12 +3522,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.1973,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.023199,
+      "asof": "2026-10-31",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600809": {
@@ -4706,12 +4781,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh605117": {
@@ -4743,12 +4837,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh688008": {
@@ -4891,12 +5004,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh688041": {
@@ -4928,12 +5060,40 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh688082": {
@@ -5742,10 +5902,10 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-13",
+      "asof": "2026-11-15",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5763,10 +5923,29 @@
       "value": true,
       "asof": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0324,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
     }
   },
   "sz002001": {
@@ -5835,12 +6014,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz002236": {
@@ -6057,12 +6255,40 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.055745,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz002415": {
@@ -6427,12 +6653,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.1478,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.001282,
+      "asof": "2026-10-24",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz300015": {
@@ -6908,12 +7171,40 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.1356,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz300866": {
@@ -8166,12 +8457,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0029,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.001723,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh601186": {
@@ -8647,12 +8975,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0001,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.008902,
+      "asof": "2026-10-27",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh603392": {
@@ -8906,12 +9271,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh688111": {
@@ -9979,12 +10363,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0002,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.030796,
+      "asof": "2026-10-24",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz002049": {
@@ -10349,12 +10770,31 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz002466": {
@@ -10423,12 +10863,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.1406,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.019018,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz002493": {
@@ -11163,12 +11640,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0508,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.267709,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz300896": {
@@ -11422,19 +11936,19 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-13",
+      "asof": "2026-11-15",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_st"
     },
     "goodwill_pct": {
-      "value": 0.0342,
+      "value": 0.000342,
       "asof": "2026-10-29",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_goodwill"
     },
@@ -11442,10 +11956,29 @@
       "value": true,
       "asof": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0008,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
     }
   },
   "sh600050": {
@@ -11625,12 +12158,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0001,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.008419,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600104": {
@@ -11921,12 +12491,49 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0394,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.018995,
+      "asof": "2026-10-27",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600346": {
@@ -12991,10 +13598,10 @@
   "sh601658": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-13",
+      "asof": "2026-11-15",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_st"
     },
@@ -13012,10 +13619,55 @@
       "value": true,
       "asof": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261115.json",
-        "sha256": "11654e05633da01125cde3fc4ec1ed67a432e2a2cad9c44808bd827dc5106380"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0022,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "f19": {
+      "value": 6,
+      "basis": "quarterly",
+      "asof": "2026-10-31",
+      "report_period": "2026-09-30",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      },
+      "components": {
+        "revenue_growth_q": 4.08,
+        "net_profit_growth_q": 4.46,
+        "previous_net_profit_growth_q": 7.4848,
+        "roe_ttm": 7.4277,
+        "previous_report_period": "2026-06-30"
+      }
+    },
+    "logic": {
+      "npg": 4.46,
+      "roe_ttm": 7.4277,
+      "asof": "2026-10-31",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      }
     }
   },
   "sh601688": {
@@ -13216,12 +13868,75 @@
   "sh601998": {
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0017,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.000987,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    },
+    "f19": {
+      "value": 19,
+      "basis": "quarterly",
+      "asof": "2026-10-30",
+      "report_period": "2026-09-30",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      },
+      "components": {
+        "revenue_growth_q": 3.9,
+        "net_profit_growth_q": 4.6,
+        "previous_net_profit_growth_q": 3.1528,
+        "roe_ttm": 8.2082,
+        "previous_report_period": "2026-06-30"
+      }
+    },
+    "logic": {
+      "npg": 4.6,
+      "roe_ttm": 8.2082,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      }
     }
   },
   "sz000001": {
@@ -13260,12 +13975,75 @@
   "sz002142": {
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-15",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
       },
-      "basis": "provider_security_name"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.0005,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.001025,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_goodwill"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    },
+    "f19": {
+      "value": 11,
+      "basis": "quarterly",
+      "asof": "2026-10-30",
+      "report_period": "2026-09-30",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      },
+      "components": {
+        "revenue_growth_q": 10.92,
+        "net_profit_growth_q": 11.91,
+        "previous_net_profit_growth_q": 13.9497,
+        "roe_ttm": 11.2033,
+        "previous_report_period": "2026-06-30"
+      }
+    },
+    "logic": {
+      "npg": 11.91,
+      "roe_ttm": 11.2033,
+      "asof": "2026-10-30",
+      "source": {
+        "path": "backtest/raw/fin-income-20261116.json",
+        "sha256": "f8066592e30f498eca3acd2bb42a21f37b25af3ba90b74a8422e75608cc70f85"
+      }
     }
   },
   "sz002736": {
@@ -13277,6 +14055,186 @@
         "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
       },
       "basis": "provider_security_name"
+    }
+  },
+  "sh510300": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh510500": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh563360": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh512880": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh513180": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh513050": {
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-16",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-15",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "source": {
+        "path": "backtest/raw/risk-20261116.json",
+        "sha256": "0f0cd75b2a80f326c5fe316429e2978d81ec202bce8af37d39c656487f1b8c16"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   }
 }
