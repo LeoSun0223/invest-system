@@ -71,3 +71,12 @@
 
 ## 待用户拍板
 - §4.1（纯价格分档，今日应为 56 只核心池）与 §4.5（升池需停留期/A 成立，实为 6 只）冲突第三次出现，本次按 §4.5 执行。
+
+## 2026-11-16（周一）——v1.9.1 生效首日，流程完整跑通
+- 无维护锁。取数 8 个子代理×40 只、每次 8 只 limit=25，4 批 stage→publish，313/313 有当日 bar，流动性 20/20 全 PASS，`missing_recent_fields` 归零（268 只 amount/exchange 缺口自动补齐）。
+- `sh601881` QFQ_REBASE → 分两段取 500 根完整历史整文件替换（provider 单次上限 250 根）。仅此一只。
+- 资格事实刷新 31 只：池内 UNKNOWN 32/FAIL 2 → PASS 24/UNKNOWN 8。剩余 UNKNOWN 是 provider 真不返回（pledge 6、goodwill 7）。
+- A 1（片仔癀 F19=5 拒）、B 9。保利发展日内止损平仓 5.182215；净值 100,727.54。招商公路 logic break → 11-17 开盘清仓（今日计划无事件，明日必须核）。
+- 云端 8 次 move，读回 sync-ack verified（core 4/theme 6/inbox 22/income 6/持仓 11/待删除 33）。
+- 遗留：state.meta.snapshot_source 与 risk_flags 过期；收息 yield 停在 11-12（口径对不上）；shadow 15 条 entry_gaps。
+- 提交 b09b138、3770b47（含 CHANGELOG 与当日记忆）。

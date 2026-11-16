@@ -20,3 +20,18 @@
 4. 第一张 OPEN 卡要等 11-09 起模拟成交后 5 个交易日才有 outcomes，约 11-16 出第一条。
 
 **交付**：`signals/weekly-2026-11-06.md`（补记）、`ledger/scores.jsonl` +9 行、`backtest/snap/2026-11-06/scores_9.json` 新建。git 提交 `weekly: 2026-11-06`。
+
+## 2026-11-15 20:00（数据时点 2026-11-13 收盘，新正文 v1.9.1 首次运行）
+
+维护锁已解除（原锁归档 archives/maintenance-lock-20261115.json）。新建 `signals/weekly-2026-11-13.md`，无重复周报。
+
+- **结算两账户 0 笔**：paper 5 卡（最早 11-10 成交、持仓 3 日、差 2 日到 5 日窗口）、shadow 17 卡均未到期，`--write` 均 `new_rows=0`，outcomes 仍 0 行。**11-18 收盘后出第一条 outcome。** 不报胜率。
+- **shadow 覆盖**：正式 A 32 / 可重建 17 / 缺口 14 / 待次日 1。缺口单列不补猜。
+- **NAV 100,060.32**，共同起点 11-09，累计 +0.060% vs 510300 qfq −1.138% = 超额 +1.198pp；仅 3 个交易日，20 日滚动窗口未成立，不判达标。
+- **容量 0 事件**：6/10、2/20、26/30。未 apply。
+- **口径更正（本轮核心）**：asof 11-13 时池内 PASS=0/40（pledge/unlock 事实 asof=11-15 被判未来数据，属正确时序保护）；asof 11-16 才恢复 core 6/6、theme 2/2、income 4/6。**交接.md 的 PASS 只能用 11-16 口径引用。**
+- **未决**：收件箱 24 只 UNKNOWN（18 只个股缺硬风险事实、6 只 ETF 零事实）；收息 6 只全 UNKNOWN（缺 3 年 yield 中位数等）；eligibility 对 income 强套 f19 与「收息不套 F」冲突；theme 池 d20 单位是百分数与 core/inbox 不一致；云端持仓单组 12 只 vs 本地两组。
+- **云端**：四池逐代码 0 差异已读回；持仓组结构不匹配未操作，记 `outbox/weekly-20261113-sync.json`。
+- **部署正文**：weekly 795 字、daily 1295 字均 view 读回逐字一致，写入 `automations/deployment.json` 的 `last_readback`。
+
+git：`d798fe7`（周报+部署读回）、`da340a4`（记忆）。
