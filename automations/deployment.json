@@ -7,7 +7,7 @@
       "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
       "name": "每日收盘：增量日线 + 本地判形态 + 三问",
       "local_prompt": "automations/daily.md",
-      "local_sha256": "561f3459b41c8e8b853dd7b657ae99f63327e710375bee5d9f744760c5c241a3",
+      "local_sha256": "cab0e565cf9c3cc59ac3311269f809f6e64a76c3784ccfd8cab3440d0c8a5fb7",
       "remote_readback": "verified_identical",
       "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30",
       "next_run": "2026-11-16T15:30+08:00"
@@ -28,12 +28,11 @@
     "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
   },
   "last_readback": {
-    "at": "2026-11-15T20:10:00+08:00",
-    "run": "weekly-2026-11-13",
+    "at": "2026-11-17T09:52:00+08:00",
+    "run": "manual-2026-11-17",
     "method": "automation_update view 读取实际部署正文后逐字符比对",
-    "weekly_remote_equals_local": true,
     "daily_remote_equals_local": true,
-    "evidence": "outbox/weekly-20261113-sync.json"
+    "change": "新增「每次运行必须把完整日报落盘 signals/YYYY-MM-DD.md（14 节结构）」与「state 元数据过期只点名不手改」两句；对话三段摘要不变。交易规则未改，周日任务无需同步。"
   },
   "local_policy_version": "1.9.1",
   "calculator_version": "2.0.1"
