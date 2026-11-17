@@ -301,13 +301,33 @@ def repair_meta(day=None, root=ROOT, dry_run=False):
     ex=exposure(holdings,nav)
     new=derived_meta(state,day,calendar,p,holdings,nav,cash,ex,root)
     changed={k:[state['meta'].get(k),v] for k,v in new.items() if state['meta'].get(k)!=v}
+    # The real account is never traded here, but its marks must still be today's closes.
+    # Stale marks silently understate the loss and the 12-04 review reads them.
+    real=state.get('real_account') or {}
+    positions=real.get('positions') or []
+    if positions:
+        cost_real=0.0;mv_real=0.0;mark=[]
+        for pos in positions:
+            bars=load(root/'backtest/daily'/f"{pos['code']}.json",day)
+            if not bars or bars[-1]['date']!=day:raise ValueError('real position mark unavailable: '+pos['code'])
+            px=bars[-1]['close']
+            if pos.get('price')!=px:mark.append([pos['code'],pos.get('price'),px])
+            pos['price']=px;pos['market_value']=round(pos['shares']*px,2);pos['pnl_pct']=px/pos['cost']-1
+            cost_real+=pos['shares']*pos['cost'];mv_real+=pos['market_value']
+        cash_real=real.get('cash_withdrawable') or 0.0;total_real=mv_real+cash_real
+        for pos in positions:pos['weight']=pos['market_value']/total_real if total_real else 0.0
+        real.update(cost_total=round(cost_real,2),market_value=round(mv_real,2),unrealized_pnl=round(mv_real-cost_real,2),
+                    unrealized_pnl_pct=(mv_real/cost_real-1) if cost_real else 0.0,
+                    snapshot_source=f'data_kline {day} 收盘',total_assets=round(total_real,2))
+        state['real_account']=real
+        if mark:changed['real_account.marks']=[len(mark),mark[:8]]
     if changed and not dry_run:
         assert_writable(root)
         state['meta'].update(new);state['meta']['risk']=ex
         atomic_json(root/'state.json',state)
         atomic_json(root/'runs'/f'repair-meta-{day}.json',
                     {'run_id':f'repair-meta-{day}','asof':day,'changed':sorted(changed),'before_after':changed,
-                     'nav':nav,'note':'仅重算派生元数据；未追加账本事件、未改持仓与现金','calculator_version':CALCULATOR_VERSION})
+                     'nav':nav,'note':'仅重算派生元数据与真实账户盯市；未追加账本事件、未改持仓数量与现金','calculator_version':CALCULATOR_VERSION})
     return {'date':day,'changed':sorted(changed),'before_after':changed,'nav':nav,'dry_run':dry_run}
 
 def weekly_plan(day,root=ROOT):

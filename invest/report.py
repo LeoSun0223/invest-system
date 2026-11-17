@@ -40,6 +40,14 @@ def check(root=ROOT):
                           ('meta.updated',str(meta.get('updated',''))[:10]==state['updated'][:10]),
                           ('snapshot_source',state['updated'][:10] in str(meta.get('snapshot_source','')))) if not ok]
     if stale:warnings.append('derived meta stale ('+', '.join(stale)+'); run python3 -m invest repair-meta')
+    real_positions=(state.get('real_account') or {}).get('positions') or []
+    if real_positions:
+        stale_marks=[]
+        for x in real_positions:
+            rb=load(root/'backtest/daily'/f"{x['code']}.json")
+            if not rb or rb[-1]['date']!=state['updated'][:10] or rb[-1]['close']!=x.get('price'):
+                stale_marks.append(x['code'])
+        if stale_marks:warnings.append(f'real_account marks not at {state["updated"][:10]} close ({len(stale_marks)}): '+','.join(stale_marks[:6])+'; run python3 -m invest repair-meta')
     nav=state['meta']['cash']+sum(x['market_value'] for x in state['holdings'])
     if abs(nav-state['meta']['total_capital'])>.015:errors.append('NAV arithmetic mismatch')
     risk=exposure(state['holdings'],nav)

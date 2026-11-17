@@ -211,8 +211,11 @@ class RiskAndPolicyTests(unittest.TestCase):
         self.assertEqual(income_check(facts,y,ds[20],ds,first_fill=ds[0])['action'],'SECOND_5_PERCENT')
         self.assertEqual(income_check(facts,y,ds[20],ds,first_fill=ds[0],second_fill=ds[20])['action'],'HOLD_FULL')
     def test_unknown_eligibility_does_not_confuse_price_tier_with_permission(self):
+        # runtime.md §19：资格 UNKNOWN 只在收件箱观察，不占核心/主题位；价格档位不等于可建卡。
         ds=days();r=classify({'first_seen':ds[0],'bucket':'core','phase_entered':None},{'price_state':'回踩MA20','official_signals':['A']},ds[5],ds,{'state':'UNKNOWN'})
-        self.assertEqual(r['bucket'],'core');self.assertFalse(r['can_create_card']);self.assertIsNone(r['phase_days'])
+        self.assertEqual(r['bucket'],'inbox');self.assertFalse(r['can_create_card']);self.assertEqual(r['action'],'等待资格事实')
+        ok=classify({'first_seen':ds[0],'bucket':'inbox','phase_entered':None},{'price_state':'回踩MA20','official_signals':[]},ds[5],ds,{'state':'PASS'})
+        self.assertEqual(ok['bucket'],'core');self.assertFalse(ok['can_create_card']);self.assertEqual(ok['action'],'等待A信号')
 
 class ResearchTests(unittest.TestCase):
     def test_exact_student_and_binomial(self):
