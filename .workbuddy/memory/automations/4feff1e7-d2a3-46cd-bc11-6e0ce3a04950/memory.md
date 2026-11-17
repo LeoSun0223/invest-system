@@ -72,6 +72,16 @@
 ## 待用户拍板
 - §4.1（纯价格分档，今日应为 56 只核心池）与 §4.5（升池需停留期/A 成立，实为 6 只）冲突第三次出现，本次按 §4.5 执行。
 
+## 2026-11-17（周二）——两处实现缺陷当日修复，招商公路清仓落地
+- 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-17）。取数 313/313，4 批 80/80/80/73，25 根窗口，当日 amount/exchange 零缺口，流动性 313 PASS，无 QFQ_REBASE。
+- **重要**：agent 分工取数时各子代理文件名不统一（batch1_gK / batchK.json / gK.json），且 gK.json 有跨批次撞名风险；本次靠 symbol 全集比对确认 313 覆盖后才 stage。下次直接规定 `batchN_gK.json` 前缀。
+- 修 runner：`logic_exit` 队列只活在单次 replay，跨运行丢失 → 给「上一交易日」bar 补注入。sz001965 900 股 11-17 开盘 10.55 成交，净价 10.534175，+2.62%，5 日窗口已结算。
+- 修 settlement：shadow 卡缺 policy_version → `settle --cohort signal_shadow` 一直报错。修后写入 2 行，entry_gaps 仍 15。
+- A 1（sz002241 歌尔股份 F19=5 拒，formal_A）、B 4（仅诊断）；0 建卡；三池 4/9/19，收息 6，rejected 19。
+- 云端 6 次 move + 逐组代码集合 ack verified（4/9/19/6/10/34）；持仓 10 = paper 3 + real 7，ack 前仍在 outbox 里取并集。
+- 遗留：income 分支停摆（yield 停 11-12、无 ledger/income.jsonl、income 事实空）；state.pending_delete_note 仍写 30/15 实际 34/19；真实 ETF 盯市 -37.59%（较 11-13 再降 4.8pp）。
+- 提交 5ffc77c，日报 signals/2026-11-17.md 14 节完整落盘。
+
 ## 2026-11-16（周一）——v1.9.1 生效首日，流程完整跑通
 - 无维护锁。取数 8 个子代理×40 只、每次 8 只 limit=25，4 批 stage→publish，313/313 有当日 bar，流动性 20/20 全 PASS，`missing_recent_fields` 归零（268 只 amount/exchange 缺口自动补齐）。
 - `sh601881` QFQ_REBASE → 分两段取 500 根完整历史整文件替换（provider 单次上限 250 根）。仅此一只。
