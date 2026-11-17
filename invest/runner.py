@@ -85,6 +85,13 @@ def make_plan(day, root=ROOT):
         from .risk import logic_exit
         logic=logic_exit(facts.get(c['code'],{}),day)
         if logic:bm[day]={**bm[day],'logic_exit':logic}
+        # A logic break is a closing decision: it must fill at the *next* open. The queue
+        # lives only inside this replay, so the decision taken at the last session's close
+        # is reconstructed here; otherwise it is re-queued every day and never fills.
+        prev_session=next((d for d in reversed(calendar) if d<day),None)
+        if prev_session and prev_session==str(state['updated'])[:10] and prev_session in bm:
+            prev_logic=logic_exit(facts.get(c['code'],{}),prev_session)
+            if prev_logic:bm[prev_session]={**bm[prev_session],'logic_exit':prev_logic}
         for d in calendar:
             if not c['fill_date']<d<=day:continue
             if d in bm:hist.append(bm[d])

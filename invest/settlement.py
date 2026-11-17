@@ -48,10 +48,14 @@ def shadow_cards(signals, daily, calendar, registry=None):
             missing.append({'signal_id':sid,'reason':'shadow_entry_not_tradable'});continue
         if bar['open']>close*1.03 or stop>=bar['open']:
             missing.append({'signal_id':sid,'reason':'shadow_gap_or_invalid_stop'});continue
+        version=str(r.get('rule_version') or '1.8.1')
+        # Shadow cards are reconstructed from signals, which carry no policy binding;
+        # without it for_card() refuses and the whole shadow cohort cannot settle.
+        policy_version='1.8.1-frozen' if version.startswith('1.8') else version
         cards[sid]={'id':sid,'code':code,'fill_date':nextday,'fill_price':bar['open']*1.0015,'raw_fill_price':bar['open'],
                     'shares':1,'stop_loss':stop,'first_trim':r.get('first_trim') or bar['open']*1.0015*1.2,
                     'second_trim':r.get('second_trim') or bar['open']*1.0015*1.4,
-                    'rule_version':r.get('rule_version','1.8.1'),'account_id':'shadow','cohort':'signal_shadow','status':'OPEN'}
+                    'rule_version':version,'policy_version':policy_version,'account_id':'shadow','cohort':'signal_shadow','status':'OPEN'}
     return cards,missing,{'formal_A_signals':len(groups),'raw_A_rows':sum(len(v) for v in groups.values()),'reconstructed_entries':len(cards),'entry_gaps':len(missing),'awaiting_next_session':awaiting}
 
 def settle(asof, root=ROOT, trades=None, out=None, write=False, cohort='paper'):

@@ -6,6 +6,29 @@
 
 ---
 
+## 2026-11-17 收盘 · 逻辑破位清仓跨运行丢失 + 影子结算无法运行（软件 2.0.3 增补）
+
+**类型**：S（两处实现缺陷修复；不改止损/目标/仓位/资格任何阈值）
+
+### 1. `logic_exit` 排出的清仓队列跨运行丢失，永远不成交
+- **症状**：`sz001965` 招商公路在 11-16 收盘已命中 §5.5（净利同比 -6.65%、ROETTM 5.96%），11-16 日报写明「11-17 开盘必须核到 900 股清仓」，但 11-17 的 `plan` 里 `trades` 事件为 0，持仓仍是 900 股。
+- **根因**：`Position.queue()` 的挂单只存在于一次 replay 进程内；`make_plan` 每天只给**当日** bar 注入 `logic_exit`，于是 11-16 排出的队列在 11-17 的 replay 中根本不存在，只会在 11-17 收盘重新排队，等 11-18 又重排——**每天滑一天，永不成交**。
+- **修复**（`invest/runner.py`）：额外给**上一个交易日**（`== state['updated'][:10]`）的 bar 注入当时的事实判定，使「昨日收盘决定 → 今日开盘成交」可复现。只回溯 1 个交易日，不向前推更多天，避免用 hindsight 倒填更早的破位。
+- **效果**：11-17 成交 900 股 @ 开盘 10.55，净价 10.534175，金额 9,480.76，`trigger_date=2026-11-16`、`delay_sessions=1`、`phase=OPEN`，5 日窗口结算 `ret_pct +2.618%`。
+
+### 2. `settle --cohort signal_shadow` 直接报错，影子组合无法结算
+- **症状**：`ERROR: card policy binding required`，11-16 记的「shadow 15 条 entry_gaps」实际是连跑都跑不起来。
+- **根因**：`shadow_cards()` 从 `signals.jsonl` 重建卡片时只写 `rule_version`，不写 `policy_version`；`for_card()` 对非 1.8.x 规则找不到绑定就抛错。
+- **修复**（`invest/settlement.py`）：重建卡片时按 `1.8.* → 1.8.1-frozen`、其余取自身版本补 `policy_version`，与 `for_card()` 的映射一致。今日写入 2 条 shadow 结算，仍保留 15 条 entry_gaps（旧 1.8 期 A 信号缺 `signal_close`/`stop_loss`，不倒填）。
+
+### 验收
+- `python3 -m unittest discover -s tests` → 63 tests OK。
+- `python3 -m invest check` → `ready_for_business_writes=true`、`errors=[]`、`qualification_states={PASS:32}`。
+- `settle --asof 2026-11-17 --write` → 2 行；`--cohort signal_shadow --write` → 2 行、`shadow_coverage.entry_gaps=15`。
+- 日报 `signals/2026-11-17.md` 第 ⑬ 节记录这两处缺陷与仍在的 4 项缺口。
+
+---
+
 ## 2026-11-17 · 财务事实按披露日历过期，不再每季停摆五个月（软件 2.0.3 增补）
 
 **类型**：S（实现缺陷修复；不改 `fact_expiry_sessions=20`，不改任何买卖阈值）
