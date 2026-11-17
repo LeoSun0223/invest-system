@@ -13,6 +13,51 @@ from .risk import eligibility,exposure,size_order,instrument,price_plan,lifecycl
 from .engine import Position
 from .sync import outbox
 
+MIN_HOLDINGS=6  # 系统规则 §6「同时持仓 6–10 只」；§3.3.1 建仓期豁免（现金>50% 且每日≤2 只推进）
+
+def stop_history(root):
+    """Closed exits in date order: trailing consecutive-stop streak and whether a stop ever filled."""
+    rows=[r for r in read_jsonl(root/'ledger/trades.jsonl')
+          if r.get('status')=='CLOSED' and (r.get('action') in ('SELL','PARTIAL_SELL','STOP_FILLED') or r.get('exit_reason'))]
+    rows.sort(key=lambda r:(str(r.get('exit_date') or r.get('date') or ''),str(r.get('event_id') or '')))
+    streak=0;last=None;ever=False
+    for r in rows:
+        if r.get('exit_reason')=='STOP':
+            streak+=1;ever=True;last=str(r.get('exit_date') or r.get('date') or '')[:10]
+        else:streak=0
+    return streak,last,ever
+
+def derived_meta(state, day, calendar, p, holdings, nav, cash, exposure_now, root=ROOT):
+    """Account metadata is derived, never hand-maintained. Stale copies are a bug, not a note."""
+    cost=round(sum(h['shares']*h['cost'] for h in holdings),2)
+    market=round(sum(h['market_value'] for h in holdings),2)
+    pnl=round(market-cost,2)
+    cash_ratio=cash/nav if nav else 0.0
+    streak,last_stop,ever_stop=stop_history(root)
+    flags=dict(state['meta'].get('risk_flags') or {})
+    flags['consecutive_stops']=streak
+    flags['trading_paused_until']=after(last_stop,p['pause_sessions'],calendar) if streak>=p['consecutive_stop_pause'] and last_stop else None
+    flags['stop_loss_never_executed']=not ever_stop
+    flags['single_over_limit']=sorted(c for c,w in exposure_now['single'].items() if w>p['position_cap'])
+    over={t:round(w,4) for t,w in sorted(exposure_now['themes'].items()) if w>p['theme_cap']}
+    flags['theme_over_limit']=over or None
+    below=len(holdings)<MIN_HOLDINGS
+    flags['position_below_min']=below
+    sessions=elapsed(state['meta'].get('paper_start'),day,calendar) or 0
+    if not below:
+        note=f'持仓 {len(holdings)} 只，达到 §6 下限 {MIN_HOLDINGS} 只'
+    elif cash_ratio>0.5:
+        note=f'持仓 {len(holdings)} 只 < §6 下限 {MIN_HOLDINGS} 只；建仓第 {sessions} 个交易日，现金 {cash_ratio:.1%}>50%，建仓期豁免（每日≤2 只推进，超 10 个交易日未补足才报）'
+    else:
+        note=f'持仓 {len(holdings)} 只 < §6 下限 {MIN_HOLDINGS} 只；现金 {cash_ratio:.1%}≤50%，建仓第 {sessions} 个交易日'+(f'，已超 10 个交易日仍未补足 → 违规' if (sessions or 0)>10 else '，未超 10 个交易日')
+    flags['position_below_min_note']=note
+    return {'updated':day,'cost_total':cost,'unrealized_pnl':pnl,
+            'unrealized_pnl_pct':(pnl/cost if cost else 0.0),
+            'snapshot_source':f'data_kline {day} 收盘',
+            'capital_note':f'模拟盘净值 {nav} = 现金 {cash} + 持仓市值 {market}',
+            'cash_floor_note':f'2026-11-10 基准改为 10 万纯现金；当前现金 {cash_ratio:.2%}，红线 {p["cash_floor"]:.0%}',
+            'risk_flags':flags}
+
 def make_plan(day, root=ROOT):
     state=read_json(root/'state.json');p=load_policy(root=root);calendar=sessions(root)
     if day<str(state['updated'])[:10]:raise ValueError('cannot mutate present state from historical replay')
@@ -219,10 +264,12 @@ def make_plan(day, root=ROOT):
             action['order_preview']=income_size(code,income_facts['industry'],rows[code]['close']*(1+p['cost_buy']),holdings,cash,nav,p,instrument(code,reg),day=day,calendar=calendar,build_start=build_start)
         item['income_eligibility']=action;item['div_below_25_days']=action.get('low_days')
     updated['meta'].update(cash=cash,market_value=round(nav-cash,2),total_capital=nav,position_ratio=(nav-cash)/nav)
+    ex=exposure(holdings,nav,reservations)
+    updated['meta'].update(derived_meta(state,day,calendar,p,holdings,nav,cash,ex,root))
     for h in holdings:h['weight']=h['market_value']/nav;h['pnl_pct']=h['price']/h['cost']-1
     updated['holding_count']=len(holdings);updated['pool_counts']={k:len(updated[k]) for k in ('core','theme','inbox','income')}
     updated['updated']=day;updated['rule_version']=p['rule_version']
-    updated['meta']['risk']=exposure(holdings,nav,reservations)
+    updated['meta']['risk']=ex
     input_paths=list((root/'backtest/daily').glob('*.json'))+list((root/'policies').glob('*.json'))+list((root/'data').glob('*.json'))+[root/'ledger/trades.jsonl',root/'ledger/income.jsonl']
     input_files={str(path.relative_to(root)):digest(path.read_bytes()) if path.exists() else None for path in input_paths}
     plan={'run_id':f'daily-{day}-{CALCULATOR_VERSION.replace(".","-")}','asof':day,'read_only_replay':day<p['effective_from'],'input_state_hash':digest(state),'policy_hash':digest(p),'input_files':input_files,
@@ -240,6 +287,28 @@ def apply_plan(plan,root=ROOT):
         actual=digest((root/rel).read_bytes()) if (root/rel).exists() else None
         if actual!=sha:raise ValueError('input file changed after planning: '+rel)
     return transact(root,plan)
+
+def repair_meta(day=None, root=ROOT, dry_run=False):
+    """Rewrite derived account metadata on the current state only. No events, no ledger bytes."""
+    from .io import assert_writable
+    state=read_json(root/'state.json');today=str(state['updated'])[:10]
+    day=day or today
+    if day!=today:raise ValueError('repair touches only the current state date')
+    p=load_policy(root=root);calendar=sessions(root)
+    if day not in calendar:raise ValueError('closed or unverified date')
+    holdings=state['holdings'];cash=state['meta']['cash']
+    nav=round(cash+sum(h['market_value'] for h in holdings),2)
+    ex=exposure(holdings,nav)
+    new=derived_meta(state,day,calendar,p,holdings,nav,cash,ex,root)
+    changed={k:[state['meta'].get(k),v] for k,v in new.items() if state['meta'].get(k)!=v}
+    if changed and not dry_run:
+        assert_writable(root)
+        state['meta'].update(new);state['meta']['risk']=ex
+        atomic_json(root/'state.json',state)
+        atomic_json(root/'runs'/f'repair-meta-{day}.json',
+                    {'run_id':f'repair-meta-{day}','asof':day,'changed':sorted(changed),'before_after':changed,
+                     'nav':nav,'note':'仅重算派生元数据；未追加账本事件、未改持仓与现金','calculator_version':CALCULATOR_VERSION})
+    return {'date':day,'changed':sorted(changed),'before_after':changed,'nav':nav,'dry_run':dry_run}
 
 def weekly_plan(day,root=ROOT):
     state=read_json(root/'state.json');updated=deepcopy(state);events=[]

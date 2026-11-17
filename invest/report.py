@@ -29,6 +29,17 @@ def check(root=ROOT):
         for_card(c,root)
     p=load_policy(root=root)
     for name in ('signals','scores','outcomes','adjudications','pools'):read_jsonl(root/'ledger'/f'{name}.jsonl')
+    signals=read_jsonl(root/'ledger/signals.jsonl')
+    by_version=Counter(str(r.get('rule_version') or 'unknown') for r in signals)
+    legacy=[r for r in signals if not r.get('cohort')]
+    if legacy:warnings.append(f'signal ledger mixes {len(legacy)} pre-1.9.1 rows without cohort; compare A counts only inside one rule_version')
+    meta=state['meta'];cost=round(sum(x['shares']*x['cost'] for x in state['holdings']),2)
+    held=round(sum(x['market_value'] for x in state['holdings']),2)
+    stale=[k for k,ok in (('cost_total',abs(meta.get('cost_total',0)-cost)<=0.02),
+                          ('unrealized_pnl',abs(meta.get('unrealized_pnl',0)-(held-cost))<=0.02),
+                          ('meta.updated',str(meta.get('updated',''))[:10]==state['updated'][:10]),
+                          ('snapshot_source',state['updated'][:10] in str(meta.get('snapshot_source','')))) if not ok]
+    if stale:warnings.append('derived meta stale ('+', '.join(stale)+'); run python3 -m invest repair-meta')
     nav=state['meta']['cash']+sum(x['market_value'] for x in state['holdings'])
     if abs(nav-state['meta']['total_capital'])>.015:errors.append('NAV arithmetic mismatch')
     risk=exposure(state['holdings'],nav)
@@ -46,6 +57,7 @@ def check(root=ROOT):
     return {'ok':not errors,'ready_for_business_writes':not errors and not gates['UNKNOWN'] and not missing and not (root/'maintenance.json').exists(),
             'errors':errors,'warnings':warnings,'active_symbols':len(manifest['active_codes']),
             'active_bars':bars_count,'open_cards':len(active),'legacy_fold_issues':issues,'missing_recent_fields':dict(missing),
+            'signal_rows_by_version':dict(sorted(by_version.items())),
             'qualification_states':dict(gates),'risk':risk,'policy_version':p['rule_version'],'state_hash':digest(state)}
 
 def levels(day=None,root=ROOT):

@@ -7,6 +7,8 @@ def classify(item, row, day, calendar, eligibility, history=()):
     if age is None:age=0
     state=row['price_state'];old=item.get('bucket','inbox')
     if eligibility['state']=='FAIL':tier='rejected'
+    # runtime.md §19：资格 UNKNOWN 只能观察 —— 不占核心/主题位，事实补齐后重走 2 个交易日
+    elif eligibility['state']!='PASS':tier='inbox'
     elif age<2:tier='inbox'
     elif state=='回踩MA20':tier='core'
     elif state=='贴近MA20':
@@ -16,11 +18,14 @@ def classify(item, row, day, calendar, eligibility, history=()):
         tier='theme' if old=='core' or consecutive else 'inbox'
     else:tier='inbox'
     entered=item.get('phase_entered') if tier==old else day
+    if eligibility['state']=='UNKNOWN':action='等待资格事实'
+    elif tier=='core' and 'A' not in row['official_signals']:action='等待A信号'
+    else:action='观察'
     return {**item,'bucket':tier,'first_seen':first or day,'days_in_pool':age,'phase_entered':entered,
             'phase_days':elapsed(entered,day,calendar) if entered else None,
             'price_state':state,'eligibility_state':eligibility['state'],
             'can_create_card':tier=='core' and eligibility['state']=='PASS' and 'A' in row['official_signals'],
-            'action':'等待A信号' if tier=='core' and 'A' not in row['official_signals'] else '观察'}
+            'action':action}
 
 def income_check(facts, yields, day, calendar, first_fill=None, low_days=0, second_fill=None):
     """Independent income branch. Yield is annual dividend / current price."""

@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-11-17 · 三处实现缺陷修复（不动交易规则，软件 2.0.3）
+
+**类型**：S（实现与元数据修复；`can_create_card` 早已要求 `PASS`，本次不改变任何「能不能买」，只修正池位归属与账务元数据）
+
+### 1. 资格 UNKNOWN 仍能晋核心/主题（代码与文本冲突）
+- `invest/pools.py:classify` 原来只挡 `FAIL`，`UNKNOWN` 可以按价格形态升进 core/theme —— 与 `docs/runtime.md` L19「资格UNKNOWN只能观察」直接冲突。11-16 的 `sh603893`（→核心）、`sz300832`（→主题）就是这么进去的。
+- 改为：`FAIL → rejected`，`UNKNOWN → inbox`（不进 core/theme），事实补齐后重走 2 个完整交易日；`action` 标 `等待资格事实`。已在 core/theme 的标的遇事实过期同样回落 inbox，不享"存量豁免"。
+- **11-16 已落账的池位不改写**（账本只追加）。新判定从 11-17 那次 plan 起生效，届时 `sh603893`、`sz300832` 回落收件箱。
+
+### 2. `state.meta` 派生字段长期不更新
+- 根因：`make_plan` 只写 `cash/market_value/total_capital/position_ratio`，`cost_total`、`unrealized_pnl(_pct)`、`snapshot_source`、`capital_note`、`cash_floor_note`、`meta.updated`、`risk_flags` 全靠手写，于是停在 11-13。
+- 新增 `runner.derived_meta()`：由持仓与账本推导上述全部字段（`consecutive_stops` 从 CLOSED 行的 `exit_reason` 尾部连击算，`stop_loss_never_executed` 由是否出现过 STOP 成交判定，`single/theme_over_limit` 由 `exposure()` 比 `position_cap/theme_cap`，`position_below_min` 按 §6 下限 6 只 + §3.3.1 建仓期豁免生成说明）。`make_plan` 直接调用，元数据不再有手写窗口。
+- 新增 `python3 -m invest repair-meta [--date] [--dry-run]`：只重算派生元数据并原子写 `state.json`，**不追加任何账本事件、不改持仓与现金**，记录到 `runs/repair-meta-<date>.json`。已在 11-16 状态上执行：`cost_total 37,798.68 → 32,350.49`、`unrealized_pnl 60.32 → 993.51 (+3.071%)`、`snapshot_source → data_kline 2026-11-16 收盘`、`consecutive_stops 0 → 1`、`stop_loss_never_executed true → false`。
+- `check` 新增派生值核验：`cost_total`/`unrealized_pnl`/`meta.updated`/`snapshot_source` 与持仓或 `updated` 不一致即报 `derived meta stale`。
+
+### 3. 信号台账跨版本口径无法自证
+- `ledger/signals.jsonl` 有 6 代 schema（1.1/1.3/1.5/1.8/1.8.1/1.9.1），1.9.1 之前没有 `cohort`，11-13 那 9 行 `REJECTED` 混了 A 与 B。此前只能靠 `settlement.shadow_cards()` 里的正则启发式区分。
+- `check` 现在直接输出 `signal_rows_by_version`，并对无 `cohort` 的旧行给出警告「只在同一 rule_version 内比 A 计数」。历史行不改写。
+
+### 已知限制（未修）
+- 同一交易日 `plan` 在 `apply` 之后重算，`classify` 依赖 state 里的 `bucket`，会产出与已落账不同的 `pool` 事件。`append_events` 按 `event_id` 冲突直接报错，不会静默写坏账本；正常流程 `plan → apply` 只跑一次，不受影响。
+
+---
+
 ## 2026-11-16 · 每日纸面流程首次跑通（v1.9.1 生效，软件 2.0.2）
 
 **类型**：S（实现与数据修复，未改买什么/买多少/何时卖）
