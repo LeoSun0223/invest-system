@@ -15,5 +15,6 @@ __pycache__/
 *.lock
 runs/
 staging/
+data/ingest-runs/
 # Journals/outbox are durable operational data; selected repair evidence is versioned separately.
 outbox/

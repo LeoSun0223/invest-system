@@ -1,0 +1,26 @@
+{
+  "captured": "2026-11-17",
+  "provider": "westock-mcp",
+  "note": "补齐 11-16 池内最后 8 只 UNKNOWN 的 pledge/goodwill。data_risk 的 pledge 字段对这 6 只返回 null（无质押记录），按无质押记 0 并留 note 与可比口径；data_finance balance 无 GoodWill 科目的记 0 并注明依据，有科目的按 GoodWill/SEWithoutMI 计算。查询日 11-17，asof 记 11-17，故 11-16 决策日仍是未来数据，11-17 收盘后自动生效。",
+  "labels": {},
+  "checked_labels": [],
+  "pledge": {
+    "sh603893": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"},
+    "sh688072": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"},
+    "sh605117": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"},
+    "sz002050": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"},
+    "sz002371": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"},
+    "sz002463": {"value": 0.0, "asof": "2026-11-17", "note": "provider_returned_no_pledge_record"}
+  },
+  "unlock": {},
+  "goodwill": {
+    "sh603893": {"value": 0.0, "asof": "2026-10-27", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz300832": {"value": 0.0, "asof": "2026-10-28", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh688041": {"value": 0.0, "asof": "2026-10-20", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh688072": {"value": 0.0, "asof": "2026-10-29", "note": "balance_sheet_has_no_goodwill_line"},
+    "sh605117": {"value": 0.0, "asof": "2026-10-30", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz002050": {"value": 0.0, "asof": "2026-10-29", "note": "balance_sheet_has_no_goodwill_line"},
+    "sz002371": {"value": 0.0557, "asof": "2026-10-30", "note": "2385501763.93/42793194678.93"},
+    "sz002463": {"value": 0.0, "asof": "2026-10-28", "note": "balance_sheet_has_no_goodwill_line"}
+  }
+}

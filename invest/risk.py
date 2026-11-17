@@ -83,7 +83,10 @@ def eligibility(facts, day, calendar, p, liquidity, etf=False):
         f=facts.get(k)
         if not isinstance(f,dict) or f.get('value') is None or not f.get('source') or not f.get('asof'):
             unknown.append(k);continue
-        if f['asof']>day or (f.get('expires') and day>f['expires']) or elapsed(f['asof'],day,calendar)>p['fact_expiry_sessions']:
+        # A fact that carries its own expiry (financial statements, anchored to the
+        # statutory disclosure calendar) is judged on that alone. The 20-session rule
+        # stays for flags that can change overnight: ST, delisting, pledge, unlock.
+        if f['asof']>day or (day>f['expires'] if f.get('expires') else elapsed(f['asof'],day,calendar)>p['fact_expiry_sessions']):
             unknown.append(k+':stale');continue
         value=f['value']
         if k in ('not_st','not_delisting') and value is not True: reasons.append(k)
