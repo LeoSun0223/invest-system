@@ -5,7 +5,8 @@ from .io import ROOT,read_json,atomic_json
 def main(argv=None):
     ap=argparse.ArgumentParser(description='Invest 本地行情、纸面流程、结算与研究（无真实下单功能）')
     sp=ap.add_subparsers(dest='command',required=True)
-    sp.add_parser('check');sp.add_parser('batches');sp.add_parser('policy-status')
+    sp.add_parser('check');sp.add_parser('batches');sp.add_parser('policy-status');sp.add_parser('selfcheck')
+    a=sp.add_parser('income-refresh');a.add_argument('--source',required=True);a.add_argument('--date',required=True);a.add_argument('--dry-run',action='store_true')
     a=sp.add_parser('factors');a.add_argument('--out',required=True)
     a=sp.add_parser('scan');a.add_argument('--date',required=True);a.add_argument('--snap');a.add_argument('--write-daily',action='store_true');a.add_argument('--out')
     a=sp.add_parser('levels');a.add_argument('--date')
@@ -27,6 +28,12 @@ def main(argv=None):
             from .report import check
             result=check();print(json.dumps(result,ensure_ascii=False,indent=2));return 0 if result['ok'] else 2
         if args.command=='batches':result=read_json(ROOT/'data/universe.json')['batches']
+        elif args.command=='income-refresh':
+            from .income_refresh import apply as income_refresh
+            result=income_refresh(args.source,args.date,write=not args.dry_run)
+        elif args.command=='selfcheck':
+            from .selfcheck import run as selfcheck_run
+            result=selfcheck_run();print(json.dumps(result,ensure_ascii=False,indent=2));return 0 if result['ok'] else 2
         elif args.command=='policy-status':
             from .policy_status import status
             result=status();print(json.dumps(result,ensure_ascii=False,indent=2));return 0 if result['ok'] else 2

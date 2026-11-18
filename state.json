@@ -60,51 +60,52 @@
     }
   },
   "income_review": {
-    "last_date": "2026-11-12",
-    "data_date": "2026-11-12",
-    "note": "§4.10 每日刷新股息率，计数器 div_below_25_days 维护（≥2.5% 归零）",
+    "last_date": "2026-11-18",
+    "data_date": "2026-11-18",
+    "source": "data_quote.dividend_ratio_ttm（每只单独取，含历史年末值）",
+    "note": "§4.10 每日刷新股息率。口径：yield=近12个月已除权每股派现÷收盘；3年中位数取2023/2024/2025年末 dividend_ratio_ttm 的中位数。",
     "result": [
+      {
+        "code": "sh601988",
+        "name": "中国银行",
+        "div_ttm": 3.08,
+        "median_3y": 4.29,
+        "verdict": "低于3.3%准入线"
+      },
       {
         "code": "sz000651",
         "name": "格力电器",
-        "div_ttm": 7.71,
-        "verdict": "达标",
-        "flag": ""
+        "div_ttm": 7.35,
+        "median_3y": 6.2,
+        "verdict": "达标首批5%"
       },
       {
         "code": "sh601009",
         "name": "南京银行",
-        "div_ttm": 4.21,
-        "verdict": "达标",
-        "flag": ""
-      },
-      {
-        "code": "sh601988",
-        "name": "中国银行",
-        "div_ttm": 3.21,
-        "verdict": "低于3.3%准入线",
-        "flag": ""
+        "div_ttm": 3.99,
+        "median_3y": 7.23,
+        "verdict": "低于自身3年中位数"
       },
       {
         "code": "sh600900",
         "name": "长江电力",
-        "div_ttm": 3.38,
-        "verdict": "达标",
-        "flag": ""
+        "div_ttm": 3.26,
+        "median_3y": 3.47,
+        "verdict": "低于3.3%准入线"
       },
       {
         "code": "sh601088",
         "name": "中国神华",
-        "div_ttm": 4.11,
-        "verdict": "达标",
-        "flag": ""
+        "div_ttm": 3.97,
+        "median_3y": 8.0,
+        "verdict": "低于自身3年中位数"
       },
       {
         "code": "sh601919",
         "name": "中远海控",
-        "div_ttm": 5.16,
-        "verdict": "达标",
-        "flag": ""
+        "div_ttm": 4.96,
+        "median_3y": 10.47,
+        "verdict": "FILTER_5Y"
       }
     ]
   },

@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-11-19 · 收息事实入库 + 每日 yield 刷新链路 + selfcheck 不变量自检
+
+**类型**：S（数据与流程，不改任何阈值：3.3% / 3 年中位数 / 5 年 / ≤30% 全部沿用）
+
+### 1. 收息事实（6 只，首次有数）
+- 数据源：`data_dividend(years=8, all=true)` 落 `backtest/raw/div-20261119.json`；`data_quote` 取 2023-12-29 / 2024-12-31 / 2025-12-31 / 2026-11-18 的 `dividend_ratio_ttm`。
+- 口径（写进 `docs/runtime.md`）：yield 直接用接口 `dividend_ratio_ttm`；3 年中位数取三个年末交易日的中位数；`dividend_totals` 按除权年度 `cashDiviRMB÷10` 归集；`years_dividend` 为 2021-2025 有分红年数。
+- **交叉验证**：用分红记录自算 TTM（近 12 个月已除权）÷ 收盘，与接口值 6/6 吻合，最大偏差 0.01pp（中行 3.08/3.08、格力 7.36/7.35、南京 3.99/3.99、长电 3.26/3.26、神华 3.97/3.97、海控 4.95/4.96）。这同时证明 11-16「口径对不上」的判断是错的（当时把中行股价当成 5.80，实际 11-12 收盘 7.04）。
+- 结果（`income_check`）：**格力电器 7.35% > 自身中位 6.20% → `FIRST_5_PERCENT`**；中行 3.08%、长电 3.26% 低于 3.3% 线 → `WAIT`；南京 3.99% < 中位 7.23%、神华 3.97% < 中位 8.00% → `WAIT`；**中远海控 2021 年无现金分红，5 年不断不成立 → `FAIL / EXIT_OR_REJECT`**。
+- `ledger/income.jsonl` 建立（6 行，2026-11-18，带 source/asof/ingested）。首版 6 行误把中文名写进 `code` 字段，已在同一分钟内重写并保留原件于 `backups/income-20261119-first-version-badcode.jsonl`；该文件此前不存在、无消费方读过。
+
+### 2. `income-refresh`：补上收息分支缺失的每日写入
+- 症状：`income_check` 的 20/40 日计数器要求每个交易日一条 yield 记录，而流水线里没有任何步骤写它——所以六只永远停在 `WAIT_YIELD_HISTORY`。
+- 新增 `invest/income_refresh.py` + CLI `income-refresh --source --date [--dry-run]`：接受 provider 原始信封或扁平 map，按 `(code,date)` 幂等追加，缺池内任一只报错，拒绝越界值，只更新 `facts[code].income.yield_ttm/asof`，不碰成员与持仓。
+- 每日正文增一段：plan 前必抓 6 只 `dividend_ratio_ttm` 落 `staging/income-YYYYMMDD.json` 再跑该命令。已 `view` 读回，`deployment.json` 更新 hash `6eb64885…`。
+
+### 3. `selfcheck`：把已犯过的错变成会自己报错的检查
+- 新增 `invest/selfcheck.py` + CLI `selfcheck`（只读，任一 FAIL 返回码 2），四项：`state` 残留废弃字段、自动化正文哈希与 `deployment.json` 是否一致、必需约束句是否还在、`income_check` 是否被 F19 污染。
+- 每日正文增一段：写日报前必须跑，FAIL 必须原样进日报 ⑬。
+- 新增 9 项测试（`test_selfcheck.py` 5 项 + `test_income_refresh.py` 4 项），全量 **81 项通过**。
+- 验证反例：故意在临时目录里放 `policy_version`、改正文不改 hash、删约束句，三种情况都被判 FAIL。
+
+---
+
 ## 2026-11-19 · 更正：收息池被错误套用 F19（格力、长江电力被误判排除）
 
 **类型**：S（报告口径更正 + 自动化正文加固；不改任何阈值）

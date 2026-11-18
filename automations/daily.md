@@ -8,9 +8,13 @@
 
 运行invest scan，取得完整当日覆盖；缺持仓数据不能以总体覆盖率掩盖。恢复或刷新带来源/asof/expiry的ST、退市、F19季度、解禁、质押、商誉和流动性。缺事实UNKNOWN，不能据旧分数默认合格。只生产F19所需事实，总评分流水线暂停。
 
+plan 之前必须刷新收息池 yield：用 data_quote 取收息池每只的 dividend_ratio_ttm（含 price），原始响应落 staging/income-YYYYMMDD.json，再跑 python3 -m invest income-refresh --source <该文件> --date <当日>。缺任何一只即报错停止，不许拿旧股息率续算；20/40 日计数器要求每个交易日一条记录，漏一天次日就是 WAIT_YIELD_HISTORY。
+
 运行invest plan落审核计划。已有授权的纸面日更可apply；只追加事件、原子state、事务日志和待同步outbox，同一计划重试不得重复。未知历史成交需单独协调，不倒填假买卖。跑settle --write，paper与signal_shadow分cohort；B诊断、C/D关闭，拒绝/延后A留正式A分母。真实账户不下单，12-04约定保留。
 
 同步前取云端逐组代码集合，以sync-plan/outbox求差，实时解析组ID，执行已授权的分组更新后再读回并sync-ack；没有连接保留待同步，不报成功。禁止只比计数。
+
+写日报前必须先跑 python3 -m invest selfcheck（只读不变量自检）：state 是否残留废弃字段、自动化正文哈希与部署记录是否一致、必需约束句是否还在、收息闸门是否被 F19 污染。任一 FAIL 必须原样写进日报 ⑬ 段并说明是否阻塞当日流程；不得为了让它通过而删检查项或改配置文件绕过。selfcheck 通过也不等于免税，仍要对当日读数负责。
 
 每次运行必须把完整日报落盘到 signals/YYYY-MM-DD.md，结构沿用 signals/2026-11-13.md：①价位表原文 ②前置检查 ③交易卡 ④数据与形态 ⑤新面孔闸门 ⑥换池明细 ⑦买入信号 ⑧出池与硬风控 ⑨收息 ⑩分组同步 ⑪待确认 ⑫目标对账 ⑬缺口与缺陷 ⑭待拍板。文件是完整版，对话里仍是下面三段。
 

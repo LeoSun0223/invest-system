@@ -4493,6 +4493,45 @@
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
       "ingested": "2026-10-24"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 2.01,
+        "computed_yield": 3.97,
+        "delta_pp": -0.0,
+        "yield_2325": [
+          8.13,
+          5.2,
+          8.0
+        ],
+        "yield_median_3y": 8.0
+      },
+      "facts": {
+        "years_dividend": 5,
+        "dividend_totals": [
+          2.55,
+          2.26,
+          3.24
+        ],
+        "yield_ttm": 3.97,
+        "three_year_yield_median": 8.0,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "煤炭"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sh601225": {
@@ -5166,6 +5205,45 @@
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
       "ingested": "2026-10-30"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 0.87,
+        "computed_yield": 4.95,
+        "delta_pp": -0.01,
+        "yield_2325": [
+          19.92,
+          4.84,
+          10.47
+        ],
+        "yield_median_3y": 10.47
+      },
+      "facts": {
+        "years_dividend": 4,
+        "dividend_totals": [
+          1.9,
+          0.75,
+          1.59
+        ],
+        "yield_ttm": 4.96,
+        "three_year_yield_median": 10.47,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "交通运输"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sh603019": {
@@ -6415,6 +6493,45 @@
       "basis": "provider_unlock",
       "note": "no_unlock_record_within_90d",
       "ingested": "2026-11-15"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 3.0,
+        "computed_yield": 7.36,
+        "delta_pp": 0.01,
+        "yield_2325": [
+          6.2,
+          5.16,
+          7.44
+        ],
+        "yield_median_3y": 6.2
+      },
+      "facts": {
+        "years_dividend": 5,
+        "dividend_totals": [
+          2.0,
+          2.38,
+          3.0
+        ],
+        "yield_ttm": 7.35,
+        "three_year_yield_median": 6.2,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "家电"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sz000708": {
@@ -9284,6 +9401,45 @@
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
       "ingested": "2026-10-31"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 1.0,
+        "computed_yield": 3.26,
+        "delta_pp": -0.0,
+        "yield_2325": [
+          3.52,
+          2.77,
+          3.47
+        ],
+        "yield_median_3y": 3.47
+      },
+      "facts": {
+        "years_dividend": 5,
+        "dividend_totals": [
+          0.853,
+          0.82,
+          0.943
+        ],
+        "yield_ttm": 3.26,
+        "three_year_yield_median": 3.47,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "公用事业"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sh600905": {
@@ -15120,6 +15276,45 @@
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
       "ingested": "2026-10-29"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 0.529,
+        "computed_yield": 3.99,
+        "delta_pp": -0.0,
+        "yield_2325": [
+          7.23,
+          7.88,
+          4.34
+        ],
+        "yield_median_3y": 7.23
+      },
+      "facts": {
+        "years_dividend": 5,
+        "dividend_totals": [
+          0.534,
+          0.883,
+          0.505
+        ],
+        "yield_ttm": 3.99,
+        "three_year_yield_median": 7.23,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "银行"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sh601066": {
@@ -15910,6 +16105,45 @@
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
       "ingested": "2026-10-31"
+    },
+    "income": {
+      "asof": "2026-11-18",
+      "ingested": "2026-11-18",
+      "source": {
+        "path": "backtest/raw/div-20261119.json",
+        "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
+        "provider": "westock-mcp data_dividend(years=8,all=true) + data_quote(dividend_ratio_ttm)"
+      },
+      "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
+      "detail": {
+        "ttm_per_share": 0.226,
+        "computed_yield": 3.08,
+        "delta_pp": -0.0,
+        "yield_2325": [
+          5.81,
+          4.29,
+          3.85
+        ],
+        "yield_median_3y": 4.29
+      },
+      "facts": {
+        "years_dividend": 5,
+        "dividend_totals": [
+          0.232,
+          0.236,
+          0.352
+        ],
+        "yield_ttm": 3.08,
+        "three_year_yield_median": 4.29,
+        "not_st": true,
+        "liquidity_pass": true,
+        "is_hs300": true,
+        "industry": "银行"
+      },
+      "price_source": {
+        "path": "/tmp/income-1118.json",
+        "sha256": "4fd419250ef86c34808fee261ae6a52d01f51c62cdf9597a6af80a7df9734bbf"
+      }
     }
   },
   "sh601995": {
