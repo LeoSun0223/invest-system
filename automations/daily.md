@@ -2,7 +2,7 @@
 
 先检查maintenance.json；存在则只运行python3 -m invest check与只读levels/settle，报告维护缺口后结束，不写业务账本/state、不发布行情、不操作云端。未验证交易日休市则结束，不把补班周末当交易日。
 
-无维护锁且有腾讯股票连接时，从data/universe.json生成4批≤80只的qfq增量，窗口取最近20个交易日而非仅当日（limit=25），完整响应直接落本地文件，不展开原始JSON，不硬性拆子代理。逐批stage校验再publish，保留amount/exchange；空源/截断/复权共同缩放失败即停止，不覆盖资产。merge只填非空字段，这个窗口会自动补齐历史上为空的amount/exchange，避免19/20覆盖率长期卡住新面孔资格。无连接则明确失败，不借其他Finances插件替代行情。
+无维护锁且有腾讯股票连接时，从data/universe.json生成4批≤80只的qfq增量，窗口取最近20个交易日而非仅当日（limit=25），完整响应直接落本地文件，不展开原始JSON，不硬性拆子代理。若拆代理取数，按批派活——第N批只由第2N-1、2N个代理承担，合并后先用代码集合与batches输出逐一比对（313只唯一、无跨批串入）再进入stage。逐批stage校验再publish，保留amount/exchange；空源/截断/复权共同缩放失败即停止，不覆盖资产。merge只填非空字段，这个窗口会自动补齐历史上为空的amount/exchange，避免19/20覆盖率长期卡住新面孔资格。无连接则明确失败，不借其他Finances插件替代行情。
 
 增量必须含amount与exchange。liquidity()取含当日在内的20根并要求20/20都有amount，缺一根即整池UNKNOWN、当日无法开新仓；stage时amount为空即停止并报告，不要落盘残缺快照。
 

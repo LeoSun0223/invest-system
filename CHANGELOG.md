@@ -6,6 +6,23 @@
 
 ---
 
+## 2026-11-19 · 取数分工写进自动化正文 + 删除 state 两个废弃版本字段
+
+**类型**：S（取数流程与字段清理；不改「买什么/买多少/何时卖」）
+
+### 1. 取数分工（每日自动化正文）
+- 症状：11-18 首次合并串批——代理按扁平表连续 40 只派活、批次按 80 只划分，两者边界不重合，按「代理号=批号」归并会把第 1 批后半段混进第 2 批。`stage` 的代码集合校验拦住了，未污染数据，但换人跑会重犯。
+- 改动：`automations/daily.md` 第 3 段增一句「若拆代理取数，按批派活——第N批只由第2N-1、2N个代理承担，合并后先用代码集合与batches输出逐一比对（313只唯一、无跨批串入）再进入stage」。
+- 部署：`automation_update` 写入部署正文后 `view` 读回，新增句在场、其余七段逐字未动；`git diff` 显示仅该段一行替换；`automations/deployment.json` 更新 `local_sha256=4931a0f5…` 与读回记录。**weekly 正文未动。**
+
+### 2. 删除 `state.policy_version` / `state.policy_effective_from`
+- 依据：`grep -rn` 全仓只有两处读它们——`policy_status` 的输出字段、`runner` 容量事件的 fallback；`policy_effective_from` 无任何代码读取。两字段停在 1.9.1 / 11-16，与 `rule_version=1.9.2` 并存，只会误导读 state 的人。
+- 改动：`runner` 容量事件改用 `state['rule_version']`；`policy_status` 不再输出 `state_policy_version`；`state.json` 原子删键（留痕 `runs/state-cleanup-20261119.json`，备份 `backups/state-20261119-precleanup.json`）；`docs/runtime.md` 增段说明；`tests/test_policy_status.py` fixture 同步。
+- 卡级别 `policy_version`（绑定政策快照）与 `report.check` 输出的 `policy_version`（当前生效政策号）**均不动**，同名不同物。
+- 验收：`unittest` 72 项 OK；`check` `ok=true` `errors=[]`；`policy-status` `in_sync` 且不再出现 `state_policy_version`。
+
+---
+
 ## 2026-11-18 · 每日纸面流程（v1.9.2 生效首日，核心池 15）
 
 **类型**：S（日常运行，未改任何买卖规则）

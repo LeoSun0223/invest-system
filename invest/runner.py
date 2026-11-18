@@ -360,7 +360,7 @@ def weekly_plan(day,root=ROOT):
         keep,remove=items[:cap],items[cap:];updated[pool]=keep
         for x in remove:
             updated.setdefault('rejected',[]).append({**x,'exit_reason':'WEEKLY_CAPACITY','exit_date':day})
-            events.append({'event_id':'capacity-'+digest([day,pool,x['code']])[:20],'date':day,'code':x['code'],'from':pool,'to':'rejected','action':'CAPACITY_EXIT','account_id':'paper','rule_version':state.get('policy_version',state['rule_version']),'schema_version':2})
+            events.append({'event_id':'capacity-'+digest([day,pool,x['code']])[:20],'date':day,'code':x['code'],'from':pool,'to':'rejected','action':'CAPACITY_EXIT','account_id':'paper','rule_version':state['rule_version'],'schema_version':2})
     updated['pool_counts']={k:len(updated[k]) for k in ('core','theme','inbox','income')}
     return {'run_id':'weekly-'+day,'asof':day,'read_only_replay':day<load_policy(root=root)['effective_from'],'input_state_hash':digest(state),'state':updated,'events':{'ledger/pools.jsonl':events},'outbox':outbox(updated),
             'requires_reconciliation':False,'note':'周日容量与有效结算单独执行；总分流水线暂停。'}

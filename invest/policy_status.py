@@ -39,7 +39,6 @@ def status(root=ROOT):
 
     st = read_json(root / 'state.json')
     state_rule_version = str(st.get('rule_version') or '')
-    state_policy_version = str(st.get('policy_version') or '')
     state_updated = str(st.get('updated') or '')[:10]
 
     if state_rule_version == active:
@@ -76,7 +75,6 @@ def status(root=ROOT):
         'policies_active': active,
         'policies_active_effective_from': effective_from,
         'state_rule_version': state_rule_version,
-        'state_policy_version': state_policy_version,
         'state_updated': state_updated,
         'sync_state': verdict,
         'explanation': EXPLAIN[verdict],

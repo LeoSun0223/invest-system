@@ -6,7 +6,7 @@ def build(root, active, effective_from, state_version, state_updated, cards=()):
     root=Path(root);(root/'policies').mkdir(parents=True,exist_ok=True);(root/'ledger').mkdir(exist_ok=True)
     (root/'policies/index.json').write_text(json.dumps({'active':active,'snapshots':{}}),encoding='utf-8')
     (root/'policies'/f'v{active}.json').write_text(json.dumps({'rule_version':active,'effective_from':effective_from}),encoding='utf-8')
-    (root/'state.json').write_text(json.dumps({'rule_version':state_version,'policy_version':state_version,'updated':state_updated}),encoding='utf-8')
+    (root/'state.json').write_text(json.dumps({'rule_version':state_version,'updated':state_updated}),encoding='utf-8')
     with (root/'ledger/trades.jsonl').open('w',encoding='utf-8') as f:
         for c in cards:
             f.write(json.dumps(c,ensure_ascii=False)+'\n')

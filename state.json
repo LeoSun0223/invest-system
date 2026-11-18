@@ -2318,7 +2318,5 @@
     "inbox": 19,
     "income": 6
   },
-  "policy_version": "1.9.1",
-  "policy_effective_from": "2026-11-16",
   "calculator_version": "2.0.1"
 }
