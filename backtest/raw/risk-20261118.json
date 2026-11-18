@@ -1,0 +1,59 @@
+{
+ "captured": "2026-11-18",
+ "provider": "westock-mcp",
+ "note": "每日复查可隔夜变化的 ST/退市标签（tool_label names=risk_st,risk_delisting asset=stock）。全市场 ST 196 只（列表日期 2026-11-17）、退市整理期 1 只（sz002731 萃华退，列表日期 2026-11-12）。池内 35 只非 ETF 标的逐代码比对，命中 0。质押/解禁/商誉/F19 未在本次重采：本地事实 asof 2026-11-16/11-17 且未过硬风险 20 交易日窗口与财报法定有效期，重采同一数据不会产生新 asof。",
+ "labels": {
+  "st": {
+   "endpoint": "tool_label names=risk_st asset=stock date=2026-11-18",
+   "date": "2026-11-17",
+   "total": 196,
+   "hit": []
+  },
+  "delisting": {
+   "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-18",
+   "date": "2026-11-12",
+   "total": 1,
+   "hit": []
+  }
+ },
+ "checked_labels": [
+  "sh600036",
+  "sh600233",
+  "sh600276",
+  "sh600309",
+  "sh600406",
+  "sh600674",
+  "sh600803",
+  "sh600900",
+  "sh601009",
+  "sh601077",
+  "sh601088",
+  "sh601138",
+  "sh601288",
+  "sh601328",
+  "sh601398",
+  "sh601658",
+  "sh601919",
+  "sh601988",
+  "sh601998",
+  "sh603259",
+  "sh603893",
+  "sh605117",
+  "sh688041",
+  "sh688072",
+  "sz000333",
+  "sz000651",
+  "sz002028",
+  "sz002050",
+  "sz002142",
+  "sz002371",
+  "sz002463",
+  "sz002475",
+  "sz300014",
+  "sz300760",
+  "sz300832"
+ ],
+ "pledge": {},
+ "unlock": {},
+ "goodwill": {}
+}

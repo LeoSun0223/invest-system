@@ -6,6 +6,32 @@
 
 ---
 
+## 2026-11-18 · 每日纸面流程（v1.9.2 生效首日，核心池 15）
+
+**类型**：S（日常运行，未改任何买卖规则）
+
+### 数据
+- 313 只（300 股 + 13 ETF）4 批 80/80/80/73，每只 `limit=25`（最近 20 交易日 + 5 根冗余），8 个取数代理 × 5 组 × 8 只，原始响应落 `staging/raw-20261118/`（40 文件），主会话不展开。
+- 合并校验：313 唯一、四批集合与 `batches` 全等、每只 25 根、`nodes[0].date=2026-11-18`、窗口 20 根 `amount`/`exchange` 缺口 **0**。
+- 逐批 `stage`→`publish`，无 `QFQ_REBASE`；`check` 的 `missing_recent_fields={}`、`ready_for_business_writes=true`、流动性 313/313 PASS。
+- 抽检 5 只与 `data_quote(date=2026-11-18)` 逐字段一致。
+- 事实：重刷 ST/退市标签（ST 196 只 asof 11-17、退市整理 1 只 asof 11-12），池内 35 只命中 0，落 `backtest/raw/risk-20261118.json` 后 `fact_risk.apply` 写 70 条（`not_st` 35 + `not_delisting` 35）。质押/解禁/商誉/F19 未重采：asof 11-16/11-17 且未过期，重采同一数据不产生新 asof。
+
+### 结果（asof 2026-11-18）
+- A 1 只 `sh600585` 海螺水泥（F19=0、净利同比 -88.92%、ROETTM 2.37% → FAIL + KNOWN_LOGIC_BREAK）→ `rejected`，`cohort=formal_A` 留在分母；B 1 只 `sh600690` 仅诊断。0 建卡、0 成交。
+- 换池 3 条：`sz300760`/`sz300832` 主题→核心（回踩MA20 + 停留期满），`sh600585` 新面孔→rejected。三池 6/7/19，rejected 20。
+- 净值 100,720.30（现金 76,864.30 + 市值 23,856.00），仓位 23.69%；对 510300 同期 -1.743% → 超额 +2.46pp（8 个交易日，20 日窗口未成立）。
+- `settle --write`：paper `new_rows=0`；`--cohort signal_shadow --write` 新写 11 行，累计 15 条，`entry_gaps` 仍 15。
+- `repair-meta`：`snapshot_source → data_kline 2026-11-18 收盘`、`pending_delete_note` 首次自动改写为与实际一致、真实 7 只 ETF 盯市改收盘价（-37,375.50 / -35.77%）。
+- 云端 2 次 `move`（18→17）后逐组代码集合读回，`sync-ack=verified`（6/7/19/6/10/0）。
+
+### 未做 / 发现
+- 未改 `state.policy_version`（仍 1.9.1）与 `policy_effective_from`（11-16）；`policy-status` 判 `in_sync` 只读 `rule_version`，两字段已无判定作用但会误导读表人，留待拍板（见日报 ⑭）。
+- 收息 yield 仍停 11-12（第 4 个交易日），未写任何新数字。
+- 取数分工坑：代理按扁平表连续 40 只派活、批次按 80 只划分，两者边界不重合；首次合并会串批，须按 `agent(2N-1)+agent(2N)=batchN` 归并。下次直接按批派活。
+
+---
+
 ## 2026-11-18 · 新增 `policy-status`：区分「版本落后」与「数据损坏」
 
 **类型**：S（新增只读命令与测试，不改买卖判定）
