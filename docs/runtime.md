@@ -53,6 +53,8 @@ ledger只追加，按card_id折叠、ref_id/correction_of关联；code只作索�
 
 state.meta的派生字段（updated、cost_total、unrealized_pnl、unrealized_pnl_pct、snapshot_source、capital_note、cash_floor_note、risk_flags全部项）由计划生成时统一重算，不手改；过期用`repair-meta`重算（只写meta，不补事件），`check`对不一致报缺口。资格UNKNOWN只在收件箱观察，不占核心/主题位。
 
+`state.rule_version`是`make_plan`写入的历史标记，只有跑过plan才会变，不代表当前生效政策。新政策`effective_from`之后到下一次plan之前，它必然落后于`policies/index.json:active`，属正常过渡态而非数据损坏，不得手改（手改会让账本的历史版本标记与事实不符）。判定用`invest policy-status`：in_sync/historical/pending_upgrade为正常，state_ahead才是环境异常。已持有卡按其建仓时的政策快照结算，因此`cards_on_older_policy`非空同样是设计行为。
+
 paper/live/signal_shadow分账户、版本、cohort、calculator汇总。正式A包括拒绝/延后，无法重建列分母缺口，B/C/D排除。1.9.1之前的信号行没有cohort且混入B，A分母只在同一rule_version内比较，`check`输出signal_rows_by_version。窗口5/10/20/40/60/80/100/120从成交次日起算；不到期不写结果。更正追加，汇总全体有效结果。小于30笔不报胜率，30笔也不等于30独立时间窗。完整研究规则见回测与复盘规范。
 
 云端按逐组代码集合diff和操作后读回核验，不能只比数量；组ID从实时列表解析。无连接只保存outbox，不谎称已同步。两个自动化正文需与本地文件hash一致；未能读取实际部署则明确未验证。

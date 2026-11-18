@@ -6,6 +6,29 @@
 
 ---
 
+## 2026-11-18 · 新增 `policy-status`：区分「版本落后」与「数据损坏」
+
+**类型**：S（新增只读命令与测试，不改买卖判定）
+
+### 根因
+`state.rule_version` 由 `make_plan` 写入（`invest/runner.py:279`），**只有跑过 plan 才会变**。v1.9.2 于 11-18 11:05 生效后尚未跑 plan，state 仍是 1.9.1。这是**正常过渡态**，此前被误判为「不一致要修」。手改版本号会让 `ledger/*.jsonl` 的历史版本标记与事实不符，破坏只追加语义。
+
+### 改动
+- 新增 `invest/policy_status.py` + CLI **`policy-status`**（只读；返回码：正常 0，`state_ahead` 2）。
+- 判定四态：`in_sync` 一致 / `historical` state 早于新政策生效日 / `pending_upgrade` 新政已生效未跑 plan / `state_ahead` state 版本反而更高（环境异常）。
+- 同列未平仓卡及各自绑定的政策快照；`cards_on_older_policy` 显式标注为设计行为（持仓期政策不追溯）。
+- `tests/test_policy_status.py` 5 项；全量 **72 项通过**。
+- 文档：`docs/runtime.md` 增 rule_version 语义段；`README.md` 政策版本 v1.9.1→**v1.9.2**、卡片数 5→**3**、命令块加 `policy-status`。
+
+### 当前读数
+`active=1.9.2 / state=1.9.1 / sync_state=pending_upgrade / 未平仓卡 3 张全绑 1.8.1-frozen`。今晚 15:30 跑 plan 后自动升到 1.9.2，无需人工干预。
+
+### 未做
+- 未改 `state.json` 的 `rule_version`（保持 1.9.1）。
+- 未改两个自动化正文（本次不涉及交易规则）。
+
+---
+
 ## 2026-11-18 · 实盘快照校准（数据同步，非规则变更）
 
 **类型**：S（只校准 `real_account` 数据，不改「买什么/买多少/何时卖」）
@@ -19,7 +42,7 @@
 
 ### 未做
 - 未改 `holdings`（模拟盘）、股票池、自选股分组 —— 本次只校准真实账户数字，不涉及分组变动。
-- `state.json` 的 `rule_version` 仍为 1.9.1，与 `policies/index.json` 的 1.9.2 不一致，待下轮核对。
+- `state.json` 的 `rule_version` 保持 **1.9.1 未动** —— 见下一条：它是 `make_plan` 写的历史标记，手改会让账本版本标记失真。
 
 ---
 
