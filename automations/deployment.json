@@ -7,7 +7,7 @@
       "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
       "name": "每日收盘：增量日线 + 本地判形态 + 三问",
       "local_prompt": "automations/daily.md",
-      "local_sha256": "4931a0f54c876f77222d4323c7bfa9346c87119e42feeee30de22d4aa755d076",
+      "local_sha256": "b7f2aa64e215dea0da384bcacb4789bff59b2bc6c26a9bb0f309daf90641ccd8",
       "remote_readback": "verified_identical",
       "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30",
       "next_run": "2026-11-16T15:30+08:00"
@@ -28,12 +28,12 @@
     "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
   },
   "last_readback": {
-    "at": "2026-11-19T03:25:00+08:00",
-    "run": "manual-2026-11-19-databatch",
-    "method": "automation_update view 读取实际部署正文；本地 git diff 显示仅替换一段一行，部署正文同段落含同一新增句，其余七段逐字未动",
+    "at": "2026-11-19T03:40:00+08:00",
+    "run": "manual-2026-11-19-income-f19",
+    "method": "automation_update view 读取实际部署正文，新段落在场；本地 git diff 显示只新增一段，其余段落逐字未动",
     "daily_remote_equals_local": true,
     "weekly_remote_equals_local": true,
-    "change": "daily 增一句取数分工：拆代理时第N批只由第2N-1、2N个代理承担，合并后须用代码集合与 batches 输出逐一比对（313只唯一、无跨批串入）才 stage。改的是取数流程，不改任何买卖判定。weekly 未动。"
+    "change": "daily 增一段：收息池资格不套F19/评分卡/均线，只用income_check必需项；禁止用F19标注收息成员。属执行细则「不套F或MA」的重申，无阈值变更，故不升政策版本。weekly 未动。"
   },
   "local_policy_version": "1.9.2",
   "calculator_version": "2.0.1"
