@@ -14,6 +14,7 @@ def main(argv=None):
     a=sp.add_parser('weekly-plan');a.add_argument('--date',required=True);a.add_argument('--out',required=True)
     a=sp.add_parser('apply');a.add_argument('--plan',required=True)
     a=sp.add_parser('repair-meta');a.add_argument('--date');a.add_argument('--dry-run',action='store_true')
+    a=sp.add_parser('backfill-ingest');a.add_argument('--write',action='store_true')
     a=sp.add_parser('recover-fields');a.add_argument('--cache');a.add_argument('--apply',action='store_true')
     a=sp.add_parser('research');a.add_argument('--start',required=True);a.add_argument('--end',required=True);a.add_argument('--out',required=True);a.add_argument('--diagnostic',action='store_true')
     a=sp.add_parser('stage');a.add_argument('--source',required=True);a.add_argument('--date',required=True);a.add_argument('--batch',required=True,type=int);a.add_argument('--out',required=True)
@@ -55,6 +56,9 @@ def main(argv=None):
         elif args.command=='repair-meta':
             from .runner import repair_meta
             result=repair_meta(args.date,dry_run=args.dry_run)
+        elif args.command=='backfill-ingest':
+            from .facts import backfill
+            result=backfill(write=args.write)
         elif args.command=='recover-fields':
             from .recovery import recover_fields
             result=recover_fields(cache=args.cache,apply=args.apply)

@@ -6,6 +6,27 @@
 
 ---
 
+## 2026-11-18 · 事实入库日闸门 + 分组标签与派生文本修正
+
+**类型**：S（补一条既有时间序不变量，不改任何阈值；分组名与派生文本属展示层/日志修正）
+
+### 1. 事实入库日（`ingested`）加入事实结构
+- **问题**：`logic_exit` 只校验 `asof`（公开日）。重放读的是**当前** `data/facts.json`，所以今晚才采进来的财报，会被算成「昨天收盘就该卖」，卖出比真实可执行时点早 1 个交易日。这违反「收盘后才能知道的信号不得倒填成交」。
+- **改法**：`data/facts.json` 每个事实新增 `ingested`（本机首次入库日）。`invest/facts.py` 提供 `stamp()` 与 `capture_day()`；`fact_f19`、`fact_risk`、`fact_recovery` 三条写入路径全部打戳；`risk.logic_exit` 要求 `asof ≤ day` 且 `ingested ≤ day`。同一 `asof` 重复合并取较早入库日，保证重跑幂等。
+- **存量回填**：`python3 -m invest backfill-ingest --write`，1184 条事实按 `asof` 回填（视同公告日即知，不改历史成交）。
+- **当日影响**：0 笔。sz001965 招商公路 `asof=2026-10-27`、`ingested=2026-10-27`，11-16 判定仍为 `FUNDAMENTAL_BREAK`；现持仓 3 只（sh600276 / sh600674 / sh601658）均无破位。
+- **测试**：新增 `IngestClockTests` 3 项（入库日晚于决策日必须返回 None、无 `ingested` 的旧事实回落 `asof`、同 `asof` 保留最早入库日），66 项全通过。
+- **未改自动化正文**：本条由代码强制，daily/weekly prompt 无需新增操作步骤；`automations/deployment.json` 的 hash 未变。
+
+### 2. 自选分组名与容量对齐
+- `核心池20` → `核心池10`、`主题池15` → `主题池20`（代码容量一直为 10/20/30，见 `runner.py` 周日容量与 `weekly_plan`）。云端已改名并读回确认。
+
+### 3. `state.pending_delete_note` 改为派生
+- 旧文本手写「30 只 / 15 只」，实际曾为 34 / 19，长期对不上。新增 `runner.delete_note()`，由 `make_plan` 每次重算、`repair_meta` 同日落盘，禁止手写。
+- 15 只人工删除清单落 `data/archive/manual-removals.json`，标注「非系统判定」；其中 13 只仍在 313 只扫描范围内，用户 2026-11-18 明确不入黑名单，将来出 A 且资格 PASS 会按新面孔重新入池。
+
+---
+
 ## 2026-11-17 晚 · 池规则条款冲突终局裁定：§4.1 表作废，按 §4.5 + 执行细则
 
 **类型**：S（消除文档冲突，裁定结果为「沿用现行代码行为」，不改任何买卖阈值）

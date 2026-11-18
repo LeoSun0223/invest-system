@@ -275,6 +275,7 @@ def make_plan(day, root=ROOT):
     updated['meta'].update(derived_meta(state,day,calendar,p,holdings,nav,cash,ex,root))
     for h in holdings:h['weight']=h['market_value']/nav;h['pnl_pct']=h['price']/h['cost']-1
     updated['holding_count']=len(holdings);updated['pool_counts']={k:len(updated[k]) for k in ('core','theme','inbox','income')}
+    updated['pending_delete_note']=delete_note(updated)
     updated['updated']=day;updated['rule_version']=p['rule_version']
     updated['meta']['risk']=ex
     input_paths=list((root/'backtest/daily').glob('*.json'))+list((root/'policies').glob('*.json'))+list((root/'data').glob('*.json'))+[root/'ledger/trades.jsonl',root/'ledger/income.jsonl']
@@ -283,6 +284,14 @@ def make_plan(day, root=ROOT):
           'data_hash':digest(snap),'state':updated,'events':events,'outbox':outbox(updated),
           'diagnostics':diagnostics,'requires_reconciliation':bool(diagnostics)}
     return plan
+
+def delete_note(state):
+    """Derived prose, rewritten every plan. A hand-written count went stale for days."""
+    rejected=state.get('rejected') or []
+    return (f'自选股「待删除」分组由人工维护（2026-11-17 用户已清空，云端读回 0 只）；'
+            f'系统判定淘汰 {len(rejected)} 只见 state.rejected，人工删除清单见 data/archive/manual-removals.json；'
+            '本行由 make_plan 每次重算，禁止手写，也禁止在简报里把人工删除的标的称作「已淘汰」')
+
 
 def apply_plan(plan,root=ROOT):
     if plan.get('read_only_replay'):raise ValueError('policy not effective at replay date; review only')
@@ -328,9 +337,12 @@ def repair_meta(day=None, root=ROOT, dry_run=False):
                     snapshot_source=f'data_kline {day} 收盘',total_assets=round(total_real,2))
         state['real_account']=real
         if mark:changed['real_account.marks']=[len(mark),mark[:8]]
-    if changed and not dry_run:
+    note=delete_note(state);note_diff=state.get('pending_delete_note')!=note
+    if (changed or note_diff) and not dry_run:
         assert_writable(root)
         state['meta'].update(new);state['meta']['risk']=ex
+        if note_diff:
+            changed['pending_delete_note']=[state.get('pending_delete_note'),note];state['pending_delete_note']=note
         atomic_json(root/'state.json',state)
         atomic_json(root/'runs'/f'repair-meta-{day}.json',
                     {'run_id':f'repair-meta-{day}','asof':day,'changed':sorted(changed),'before_after':changed,

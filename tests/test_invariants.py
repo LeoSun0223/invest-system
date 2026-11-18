@@ -237,4 +237,24 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(rebalance_turnover({}, {'a':1}),1)
         self.assertEqual(drift_weights({'a':.5,'b':.5},{'a':1,'b':0}),{'a':2/3,'b':1/3})
 
+
+class IngestClockTests(unittest.TestCase):
+    """A fact merged tonight must not decide yesterday's close."""
+    def fact(self,**kw):
+        return {'logic':{'npg':-6.65,'roe_ttm':5.96,'asof':'2026-10-27','source':{'path':'fixture'},**kw}}
+    def test_fact_loaded_after_decision_cannot_sell(self):
+        from invest.risk import logic_exit
+        f=self.fact(ingested='2026-11-18')
+        self.assertIsNone(logic_exit(f,'2026-11-17'))
+        self.assertEqual(logic_exit(f,'2026-11-18'),'FUNDAMENTAL_BREAK')
+    def test_legacy_fact_without_ingest_falls_back_to_asof(self):
+        from invest.risk import logic_exit
+        self.assertEqual(logic_exit(self.fact(),'2026-11-16'),'FUNDAMENTAL_BREAK')
+    def test_stamp_keeps_earliest_for_unchanged_asof(self):
+        from invest.facts import stamp
+        prior={'asof':'2026-10-27','ingested':'2026-11-01'}
+        self.assertEqual(stamp(prior,'2026-10-27','2026-11-18'),'2026-11-01')
+        self.assertEqual(stamp(prior,'2026-10-31','2026-11-18'),'2026-11-18')
+        self.assertEqual(stamp(None,'2026-10-27','2026-11-18'),'2026-11-18')
+
 if __name__=='__main__':unittest.main()

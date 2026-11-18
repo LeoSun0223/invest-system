@@ -112,6 +112,9 @@ def lifecycle_guard(code, day, cards, calendar, p):
 def logic_exit(facts,day):
     f=facts.get('logic')
     if not isinstance(f,dict) or not f.get('source') or not f.get('asof') or f['asof']>day:return None
+    # Not knowable before we actually held it: a fact merged tonight may not decide
+    # yesterday's close. Legacy facts without `ingested` fall back to `asof`.
+    if str(f.get('ingested') or f['asof'])>day:return None
     if f.get('reversal') is True and f.get('event'):return 'LOGIC_REVERSAL'
     from .fundamentals import num
     npg,roe=num(f.get('npg')),num(f.get('roe_ttm'))

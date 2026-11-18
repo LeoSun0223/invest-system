@@ -1,0 +1,22 @@
+{
+  "recorded": "2026-11-17",
+  "source": "state.pending_delete_note（旧手写文本）+ 用户 2026-11-17 21:40 手动清空自选股「待删除」分组",
+  "note": "以下 15 只是用户人工删除，非系统判定淘汰，任何简报不得称作「已淘汰」。它们不在 state.core/theme/inbox，也不在 state.rejected。其中 12 只仍在 data/universe.json 的 313 只扫描范围内，若将来出现 A 信号且资格 PASS，会按新面孔重新进入收件箱并同步回自选股——用户 2026-11-18 明确不入黑名单。",
+  "manual_removals": [
+    {"code": "sh601318", "name": "中国平安", "in_universe": true},
+    {"code": "sh601888", "name": "中国中免", "in_universe": true},
+    {"code": "sz002714", "name": "牧原股份", "in_universe": true},
+    {"code": "sz300274", "name": "阳光电源", "in_universe": true},
+    {"code": "sh603986", "name": "兆易创新", "in_universe": true},
+    {"code": "sz002916", "name": "深南电路", "in_universe": true},
+    {"code": "sh600183", "name": "生益科技", "in_universe": true},
+    {"code": "sh600584", "name": "长电科技", "in_universe": true},
+    {"code": "sz002156", "name": "通富微电", "in_universe": false},
+    {"code": "sz002202", "name": "金风科技", "in_universe": true},
+    {"code": "sh601727", "name": "上海电气", "in_universe": true},
+    {"code": "sh601179", "name": "中国西电", "in_universe": false},
+    {"code": "sh600547", "name": "山东黄金", "in_universe": true},
+    {"code": "sz002837", "name": "英维克", "in_universe": true},
+    {"code": "sh688521", "name": "芯原股份", "in_universe": true}
+  ]
+}

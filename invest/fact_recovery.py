@@ -25,10 +25,12 @@ def recover(root=ROOT,asof='2026-11-13'):
     for code,(key,score,cur,prev) in latest.items():
         source={'path':str(sources[code].relative_to(root)),'sha256':digest(sources[code].read_bytes())}
         facts.setdefault(code,{})['f19']={'value':score,'basis':'quarterly','asof':key[1],'report_period':key[0],'source':source,
+            'ingested':key[1],
             'components':{'revenue_growth_q':num(cur.get('TORGrowRate_Q')),'net_profit_growth_q':num(cur.get('NPParentCompanyYOY_Q')),
                           'previous_net_profit_growth_q':num(prev.get('NPParentCompanyYOY_Q')) if prev else None,'roe_ttm':num(cur.get('ROETTM')),
                           'previous_report_period':prev.get('EndDate') if prev else None}}
-        facts[code]['logic']={'npg':num(cur.get('NPParentCompanyYOY_Q')),'roe_ttm':num(cur.get('ROETTM')),'asof':key[1],'source':source}
+        facts[code]['logic']={'npg':num(cur.get('NPParentCompanyYOY_Q')),'roe_ttm':num(cur.get('ROETTM')),'asof':key[1],
+            'ingested':key[1],'source':source}
     quote_count=0
     cache=Path.home()/'.workbuddy/projects/Users-leo-AI-Invest'
     for path in sorted(cache.rglob('*data_quote*.txt')):
@@ -41,7 +43,7 @@ def recover(root=ROOT,asof='2026-11-13'):
             prior=facts.setdefault(code,{}).get('not_st',{})
             if prior.get('asof','')>time:continue
             name=row['name'].upper().replace(' ','')
-            facts[code]['not_st']={'value':not name.startswith(('ST','*ST')),'asof':time,
+            facts[code]['not_st']={'value':not name.startswith(('ST','*ST')),'asof':time,'ingested':time,
                                   'source':{'path':str(path),'sha256':digest(path.read_bytes())},'basis':'provider_security_name'}
             quote_count+=1
     atomic_json(root/'data/facts.json',facts)

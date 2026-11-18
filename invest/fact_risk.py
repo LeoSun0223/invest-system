@@ -8,6 +8,7 @@ Every written fact carries source path, sha256 and asof so eligibility can expir
 from collections import Counter
 from pathlib import Path
 from .io import ROOT, read_json, atomic_json, digest
+from .facts import stamp, capture_day
 
 GROUPS = {'pledge': 'pledge_pct', 'unlock': 'unlock_pct', 'goodwill': 'goodwill_pct'}
 LABELS = {'not_st': 'st', 'not_delisting': 'delisting'}
@@ -27,6 +28,7 @@ def apply(root=ROOT, capture=None, write=True):
     raw = read_json(path)
     facts = read_json(root / 'data/facts.json')
     src = {'path': str(path.relative_to(root)), 'sha256': digest(path.read_bytes())}
+    loaded = capture_day(raw)
     counts = Counter(); skipped = []
 
     for group, field in GROUPS.items():
@@ -40,7 +42,8 @@ def apply(root=ROOT, capture=None, write=True):
             if prior and str(prior.get('asof', '')) > str(asof):
                 skipped.append({'code': code, 'field': field, 'reason': 'local_fact_is_newer'})
                 continue
-            patch = {'value': float(value), 'asof': asof, 'source': src, 'basis': 'provider_' + group}
+            patch = {'value': float(value), 'asof': asof, 'ingested': stamp(prior, asof, loaded),
+                     'source': src, 'basis': 'provider_' + group}
             if row.get('note'):
                 patch['note'] = row['note']
             entry[field] = patch
@@ -59,7 +62,8 @@ def apply(root=ROOT, capture=None, write=True):
                 skipped.append({'code': code, 'field': field, 'reason': 'local_fact_is_newer'})
                 continue
             entry[field] = {'value': code not in set(label.get('hit') or []),
-                            'asof': label['date'], 'source': src,
+                            'asof': label['date'], 'ingested': stamp(prior, label['date'], loaded),
+                            'source': src,
                             'basis': 'provider_label_absent_' + key}
             counts[field] += 1
 
