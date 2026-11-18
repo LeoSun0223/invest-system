@@ -90,3 +90,16 @@
 - 云端 8 次 move，读回 sync-ack verified（core 4/theme 6/inbox 22/income 6/持仓 11/待删除 33）。
 - 遗留：state.meta.snapshot_source 与 risk_flags 过期；收息 yield 停在 11-12（口径对不上）；shadow 15 条 entry_gaps。
 - 提交 b09b138、3770b47（含 CHANGELOG 与当日记忆）。
+
+## 2026-11-18（周三）——v1.9.2 生效首日（核心池 15），全链路跑通
+- 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-18）。取数 313/313，4 批 80/80/80/73，limit=25，窗口 amount/exchange 缺口 0，流动性 313 PASS，无 QFQ_REBASE。抽检 5 只与 data_quote 一致。
+- **取数分工坑（已纠正）**：8 个代理各领扁平表连续 40 只，与 80 只批边界不重合 → 首次合并串批。必须按 `agent(2N-1)+agent(2N)=batchN` 归并。下次直接按批派活。
+- A 1（sh600585 海螺水泥 F19=0 + 逻辑破位）→ rejected，formal_A 分母保留；B 1（sh600690）。0 建卡、0 成交。
+- 换池 3 条：迈瑞/新产业 主题→核心（回踩+停留期满），海螺（新面孔）→rejected。三池 6/7/19，rejected 20。
+- 净值 100,720.30（现金 76,864.30 + 23,856.00），仓位 23.69%；对 510300 同期 -1.743% → +2.46pp（8 日，20 日窗口未成立）。单日 -0.365pp（今天指数涨、我们轻仓）。
+- 事实：重刷 ST 196/退市 1（池内命中 0），写 not_st/not_delisting 各 35 条。质押/解禁/商誉/F19 未重采（未过期）。
+- settle：paper new_rows=0；shadow new 11 → 累计 15，entry_gaps 仍 15。
+- repair-meta 自动改写 pending_delete_note（首次与实际一致）+ 真实 7 只 ETF 盯市到收盘 -35.77%。
+- 云端 2 次 move（18→17）+ 逐组代码集合 ack verified（6/7/19/6/10/0）。
+- 提交 a4bdc1c，日报 signals/2026-11-18.md 14 节完整落盘。
+- 遗留：state.policy_version 仍 1.9.1（僵尸字段）；收息 yield 停 11-12 第 4 日；新面孔事实覆盖薄。
