@@ -5,6 +5,7 @@ from pathlib import Path
 from copy import deepcopy
 
 from invest.calendar import after,sessions
+from test_invariants import pin_policy
 from invest.policy import load_policy
 from invest.risk import income_size,income_concentration,income_build_origin,instrument
 
@@ -114,6 +115,7 @@ class IncomeGraceTests(unittest.TestCase):
             root=Path(td);(root/'policies').mkdir()
             for path in (ROOT/'policies').glob('*.json'):
                 (root/'policies'/path.name).write_bytes(path.read_bytes())
+            pin_policy(root,'1.9.1')
             ds=[d for d in self.cal if '2026-07-01'<=d<=self.start]
             for code in ['sh600000','sh510300']:
                 atomic_json(root/'backtest/daily'/f'{code}.json',[bar(d,10) for d in ds])

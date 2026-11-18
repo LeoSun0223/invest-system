@@ -238,6 +238,12 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(drift_weights({'a':.5,'b':.5},{'a':1,'b':0}),{'a':2/3,'b':1/3})
 
 
+def pin_policy(root,version):
+    """Fixtures replay dates before the newest snapshot; bind the one in force then."""
+    idx=json.loads((root/'policies/index.json').read_text());idx['active']=version
+    (root/'policies/index.json').write_text(json.dumps(idx,ensure_ascii=False,indent=2))
+
+
 class IngestClockTests(unittest.TestCase):
     """A fact merged tonight must not decide yesterday's close."""
     def fact(self,**kw):
@@ -256,5 +262,11 @@ class IngestClockTests(unittest.TestCase):
         self.assertEqual(stamp(prior,'2026-10-27','2026-11-18'),'2026-11-01')
         self.assertEqual(stamp(prior,'2026-10-31','2026-11-18'),'2026-11-18')
         self.assertEqual(stamp(None,'2026-10-27','2026-11-18'),'2026-11-18')
+
+class PoolCapTests(unittest.TestCase):
+    """Capacity lives in the policy snapshot, so a date replay uses its own numbers."""
+    def test_capacity_is_policy_not_code(self):
+        self.assertEqual(load_policy('1.9.2')['pool_caps'],{'core':15,'theme':20,'inbox':30})
+        self.assertNotIn('pool_caps',load_policy('1.9.1'))
 
 if __name__=='__main__':unittest.main()

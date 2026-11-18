@@ -351,7 +351,11 @@ def repair_meta(day=None, root=ROOT, dry_run=False):
 
 def weekly_plan(day,root=ROOT):
     state=read_json(root/'state.json');updated=deepcopy(state);events=[]
-    for pool,cap in [('core',10),('theme',20),('inbox',30)]:
+    p=load_policy(root=root)
+    # Capacity is policy, not code: v1.9.2 raised core 10 -> 15. Older snapshots carry no
+    # pool_caps, so keep the v1.9.1 numbers as the fallback for replay of those dates.
+    caps=p.get('pool_caps') or {'core':10,'theme':20,'inbox':30}
+    for pool,cap in [(k,caps[k]) for k in ('core','theme','inbox')]:
         items=sorted(updated[pool],key=lambda x:(abs(x.get('d20',float('inf'))),x['code']))
         keep,remove=items[:cap],items[cap:];updated[pool]=keep
         for x in remove:

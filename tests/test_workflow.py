@@ -7,7 +7,7 @@ from invest.policy import load_policy
 from invest.risk import instrument
 from invest.io import ROOT,atomic_json,append_events,read_jsonl
 from invest.scanner import scan
-from test_invariants import days,bar
+from test_invariants import days,bar,pin_policy
 
 class WorkflowTests(unittest.TestCase):
     def test_legacy_deferred_A_is_in_shadow_and_B_is_not(self):
@@ -68,6 +68,7 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             r=Path(td);(r/'policies').mkdir()
             for p in (ROOT/'policies').glob('*.json'):(r/'policies'/p.name).write_bytes(p.read_bytes())
+            pin_policy(r,'1.9.1')
             ds=[d for d in sessions() if '2026-07-01'<=d<='2026-11-17']
             bs=[bar(d,120 if d>='2026-11-16' else 100,high=121 if d>='2026-11-16' else 100) for d in ds]
             for code in ['sh600000','sh510300']:atomic_json(r/'backtest/daily'/f'{code}.json',bs)
@@ -93,6 +94,7 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             r=Path(td);(r/'policies').mkdir()
             for p in (ROOT/'policies').glob('*.json'):(r/'policies'/p.name).write_bytes(p.read_bytes())
+            pin_policy(r,'1.9.1')
             ds=[d for d in sessions() if '2026-07-01'<=d<='2026-11-16'];bs=[bar(d) for d in ds]
             for code in ['sh600000','sh510300']:atomic_json(r/'backtest/daily'/f'{code}.json',bs)
             atomic_json(r/'data/instruments.json',{'sh600000':instrument('sh600000')})
@@ -112,6 +114,7 @@ class WorkflowTests(unittest.TestCase):
             with self.subTest(opening=opening),tempfile.TemporaryDirectory() as td:
                 r=Path(td);(r/'policies').mkdir()
                 for p in (ROOT/'policies').glob('*.json'):(r/'policies'/p.name).write_bytes(p.read_bytes())
+                pin_policy(r,'1.9.1')
                 ds=[d for d in sessions() if '2026-07-01'<=d<='2026-11-17']
                 bs=[bar(d,10,open=opening if d=='2026-11-17' else 10,high=opening if d=='2026-11-17' else 10) for d in ds]
                 for code in ['sh600000','sh510300']:atomic_json(r/'backtest/daily'/f'{code}.json',bs)

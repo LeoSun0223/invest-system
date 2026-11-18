@@ -16,10 +16,10 @@
       "id": "e2dc5680-e14b-46af-ba3e-929d0d725436",
       "name": "每周日：结算 + 容量淘汰 + 对账 + 分组同步",
       "local_prompt": "automations/weekly.md",
-      "local_sha256": "804abbdf0e82b3df121c5d1bc86310ca1434cee71c0f78071900c2c10c836f18",
+      "local_sha256": "8fb6718cf6966e5080a9e1ad456a8bd5bae6cb1ea6888e8a258a34f3ee7e3060",
       "remote_readback": "verified_identical",
       "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0",
-      "next_run": "2026-11-15T20:00+08:00"
+      "next_run": "2026-11-22T20:00+08:00"
     }
   ],
   "superseded": {
@@ -28,12 +28,13 @@
     "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
   },
   "last_readback": {
-    "at": "2026-11-17T09:52:00+08:00",
-    "run": "manual-2026-11-17",
+    "at": "2026-11-18T11:10:00+08:00",
+    "run": "manual-2026-11-18",
     "method": "automation_update view 读取实际部署正文后逐字符比对",
     "daily_remote_equals_local": true,
-    "change": "新增「每次运行必须把完整日报落盘 signals/YYYY-MM-DD.md（14 节结构）」与「state 元数据过期只点名不手改」两句；对话三段摘要不变。交易规则未改，周日任务无需同步。"
+    "weekly_remote_equals_local": true,
+    "change": "v1.9.2：周日容量核心10→15，仅改一句「核心15/主题20/收件箱30」；其余六段逐字未动。daily 正文未改，hash 不变。"
   },
-  "local_policy_version": "1.9.1",
+  "local_policy_version": "1.9.2",
   "calculator_version": "2.0.1"
 }
