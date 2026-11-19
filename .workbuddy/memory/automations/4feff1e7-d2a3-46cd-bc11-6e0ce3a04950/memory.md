@@ -103,3 +103,14 @@
 - 云端 2 次 move（18→17）+ 逐组代码集合 ack verified（6/7/19/6/10/0）。
 - 提交 a4bdc1c，日报 signals/2026-11-18.md 14 节完整落盘。
 - 遗留：state.policy_version 仍 1.9.1（僵尸字段）；收息 yield 停 11-12 第 4 日；新面孔事实覆盖薄。
+
+## 2026-11-19（周四）——全链路跑通，A 3 全为新面孔
+- 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-19 收 4.060，量 113.0 亿）。取数 313/313，4 批 80/80/80/73，按 `agent(2N-1)/agent(2N)` 派活，合并后逐批 set_equal 校验通过；当日 amount/exchange 零缺口，20/20 流动性 313 PASS，无 QFQ_REBASE。抽检 5 只与 data_quote 一致。
+- A 3（601607 上海医药 / 603369 今世缘 / 603501 豪威）全部新面孔 → 入收件箱首日 REJECTED(WAIT_POOL_OR_ELIGIBILITY)，最早 11-23 建卡。601607/603369 的 pledge provider null → UNKNOWN（未写零）。
+- 换池 3：圆通/新产业 核心→主题，瑞芯微 核心→收件箱。三池 3/9/23，rejected 20。
+- 收息：income-refresh 6/6；格力 7.31% FIRST_5_PERCENT 但**只出 order_preview、不建卡**（实现缺口）；海控 FAIL（2021 无分红）仍在池，待拍板移出。
+- settle paper new_rows=0（三卡 10 日窗口还差 3 个交易日）；shadow 18 行 / 15 缺口。
+- selfcheck 4/4 PASS；check errors=[]。云端 3 move + 3 add，读回 3/9/23/6/10，sync-ack verified。
+- 净值 100,615.30（现金 76,864.30），8 日超额 +2.02pp（20 日窗口未成立）；真实 ETF −35.61%。
+- 坑：`scan --out` 到 staging 会让 `levels` 找不到 `backtest/snap/<date>`；必须再跑一次不带 --out 的 scan。`fact_risk` 不写 expires，新增财报类事实要跑 `invest.fact_expiry --apply` 才不会判 stale。
+- 提交 0d96ed8，日报 signals/2026-11-19.md。
