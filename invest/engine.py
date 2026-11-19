@@ -32,6 +32,7 @@ class Position:
         self.cash=0.;self.events=[];self.k=0;self.last_price=c.get('raw_fill_price',self.entry/(1+policy['cost_buy']))
         self.peak_close=self.last_price;self.mfe=0.;self.mae=0.;self.nav_peak=self.original*self.entry;self.mdd=0.
         self.exit_date=None;self.exit_reason=None;self.exempt=False;self.under60=0;self.prev_ma=None
+        self.lock_armed=False  # 仅供 policy['profit_lock'] 实验配置使用；默认政策无此键，行为不变
         self.nav=[];self.warnings=[];self.actual=False;self.stagnation_done=False
         self.applied=set();self.patch_events=card.get('_events',[])
         self.actual_history_until=max((r.get('exit_date') or event_date(r) for r in self.patch_events if r.get('action') in ('SELL','PARTIAL_SELL','STOP_FILLED') or r.get('status')=='CLOSED'),default='')
@@ -52,7 +53,7 @@ class Position:
         return sell_quantity(self.original*fraction,self.remaining,self.spec,full)
 
     def queue(self, reason, day, fraction=1):
-        priority={'STOP':100,'LOGIC_REVERSAL':90,'FUNDAMENTAL_BREAK':90,'TIME_120D':80,'MA60_3D':70,'MA_CROSS':70,'TIME_40D':60,'TIME_REVIEW':55,'TRAIL_10':50,'STAGNATION_20D':20,'TP1':10,'TP2':10}
+        priority={'STOP':100,'LOGIC_REVERSAL':90,'FUNDAMENTAL_BREAK':90,'PROFIT_LOCK':85,'TIME_120D':80,'MA60_3D':70,'MA_CROSS':70,'TIME_40D':60,'TIME_REVIEW':55,'TRAIL_10':50,'STAGNATION_20D':20,'TP1':10,'TP2':10}
         if self.pending and priority.get(reason,0)<=priority.get(self.pending[0],0):return
         self.pending=(reason,fraction);self.pending_since=day;self.pending_k=self.k
 
@@ -128,6 +129,13 @@ class Position:
                     self.under60=self.under60+1 if m60 and bar['close']<m60 else 0
                     if self.under60>=3:self.queue('MA60_3D',day)
                     if self.prev_ma and m20 and m60 and self.prev_ma[0]>=self.prev_ma[1] and m20<m60:self.queue('MA_CROSS',day)
+                    # Optional early profit lock. Dormant unless the policy carries
+                    # 'profit_lock' ({"peak_pct","dd","fraction"}); v1.9.2 has no such key.
+                    lock=self.policy.get('profit_lock')
+                    if lock and not any(self.hit):
+                        if not self.lock_armed and bar['close']>=self.entry*(1+lock['peak_pct']):self.lock_armed=True
+                        if self.lock_armed and bar['close']<=self.peak_close*(1-lock['dd']):
+                            self.queue('PROFIT_LOCK',day,lock['fraction']);self.lock_armed=False
                     if self.k>=20 and not self.stagnation_done:
                         self.stagnation_done=True
                         if not any(self.hit) and abs(bar['close']/self.entry-1)<=self.policy['stagnation_band']:self.queue('STAGNATION_20D',day,.5)

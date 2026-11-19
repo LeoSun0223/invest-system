@@ -137,6 +137,27 @@ class ExecutionTests(unittest.TestCase):
         pos=self.pos();self.walk(pos,21)
         self.assertEqual(pos.events[0]['reason'],'STAGNATION_20D');self.assertEqual(pos.events[0]['shares'],300)
         self.assertEqual(pos.events[0]['date'],self.ds[86])
+    def test_profit_lock_dormant_without_policy_key(self):
+        # v1.9.2 没有 profit_lock 键：涨 16% 再跌 10% 不得出现 PROFIT_LOCK
+        ds=self.ds
+        self.bs[ds[66]]=bar(ds[66],116,open=100,high=117,low=99)
+        self.bs[ds[67]]=bar(ds[67],104,open=115,high=116,low=103)
+        self.bs[ds[68]]=bar(ds[68],104,open=104,high=105,low=103)
+        pos=self.pos();self.walk(pos,4)
+        self.assertNotIn('PROFIT_LOCK',[e['reason'] for e in pos.events])
+
+    def test_profit_lock_halves_after_peak_drawdown(self):
+        # 带 profit_lock 的配置：峰值收盘 +16% 后回撤超 8%，次日开盘卖一半
+        p={**P,'profit_lock':{'peak_pct':.15,'dd':.08,'fraction':.5}}
+        ds=self.ds
+        self.bs[ds[66]]=bar(ds[66],116,open=100,high=117,low=99)
+        self.bs[ds[67]]=bar(ds[67],104,open=115,high=116,low=103)
+        self.bs[ds[68]]=bar(ds[68],104,open=105,high=106,low=103)
+        pos=self.pos(p);self.walk(pos,4)
+        lock=[e for e in pos.events if e['reason']=='PROFIT_LOCK']
+        self.assertEqual(len(lock),1);self.assertEqual(lock[0]['shares'],300)
+        self.assertEqual(lock[0]['date'],ds[68]);self.assertEqual(lock[0]['phase'],'OPEN')
+
     def test_missing_day_forty_does_not_skip_exit(self):
         self.bs.pop(self.ds[105]);pos=self.pos();self.walk(pos,43)
         self.assertEqual(pos.exit_reason,'TIME_40D');self.assertEqual(pos.exit_date,self.ds[107])
