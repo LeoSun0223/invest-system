@@ -1,0 +1,99 @@
+{
+ "captured": "2026-11-19",
+ "provider": "westock-mcp",
+ "note": "ST/退市标签每日复查（tool_label names=risk_st,risk_delisting）。全市场 ST 196 只（列表日期 2026-11-18）、退市整理期 1 只（sz002731 萃华退，列表日期 2026-11-12）。38 只非 ETF 池内与新面孔逐代码比对，命中 0。新增 3 只当日 A 信号的质押/解禁/商誉：data_risk + data_finance(type=balance,fields=all,2026-09-30)。上海医药与今世缘质押字段 provider 返回 null，按缺事实处理不写零。",
+ "labels": {
+  "st": {
+   "endpoint": "tool_label names=risk_st asset=stock date=2026-11-19",
+   "date": "2026-11-18",
+   "total": 196,
+   "hit": []
+  },
+  "delisting": {
+   "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-19",
+   "date": "2026-11-12",
+   "total": 1,
+   "hit": []
+  }
+ },
+ "checked_labels": [
+  "sh600036",
+  "sh600233",
+  "sh600276",
+  "sh600309",
+  "sh600406",
+  "sh600674",
+  "sh600803",
+  "sh600900",
+  "sh601009",
+  "sh601077",
+  "sh601088",
+  "sh601138",
+  "sh601288",
+  "sh601328",
+  "sh601398",
+  "sh601658",
+  "sh601919",
+  "sh601988",
+  "sh601998",
+  "sh603259",
+  "sh603893",
+  "sh605117",
+  "sh688041",
+  "sh688072",
+  "sz000333",
+  "sz000651",
+  "sz002028",
+  "sz002050",
+  "sz002142",
+  "sz002371",
+  "sz002463",
+  "sz002475",
+  "sz300014",
+  "sz300760",
+  "sz300832",
+  "sh601607",
+  "sh603369",
+  "sh603501"
+ ],
+ "pledge": {
+  "sh603501": {
+   "value": 15.77,
+   "asof": "2026-11-19"
+  }
+ },
+ "unlock": {
+  "sh601607": {
+   "value": 0,
+   "asof": "2026-11-19",
+   "note": "no_unlock_record_within_90d"
+  },
+  "sh603369": {
+   "value": 0,
+   "asof": "2026-11-19",
+   "note": "no_unlock_record_within_90d"
+  },
+  "sh603501": {
+   "value": 0,
+   "asof": "2026-11-19",
+   "note": "no_unlock_record_within_90d"
+  }
+ },
+ "goodwill": {
+  "sh601607": {
+   "value": 15.95,
+   "asof": "2026-09-30",
+   "note": "GoodWill 12,652,019,687.62 / SEWithoutMI 79,343,843,010.25"
+  },
+  "sh603369": {
+   "value": 0,
+   "asof": "2026-09-30",
+   "note": "balance_sheet_has_no_goodwill_line"
+  },
+  "sh603501": {
+   "value": 11.94,
+   "asof": "2026-09-30",
+   "note": "GoodWill 3,963,290,352.35 / SEWithoutMI 33,206,042,745.47"
+  }
+ }
+}
