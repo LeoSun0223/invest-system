@@ -1,0 +1,59 @@
+{
+ "captured": "2026-11-20",
+ "provider": "westock-mcp tool_label(names=risk_st,risk_delisting)",
+ "note": "仅刷新 ST/退市标签（全市场列表 2026-11-19/2026-11-12）；质押/解禁/商誉 asof 2026-11-15/16 在 20 交易日有效期内，且今日 A=0 无新面孔，未重采。",
+ "labels": {
+  "st": {
+   "endpoint": "tool_label names=risk_st asset=stock date=2026-11-20",
+   "date": "2026-11-19",
+   "total": 196,
+   "hit": []
+  },
+  "delisting": {
+   "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-20",
+   "date": "2026-11-12",
+   "total": 1,
+   "hit": []
+  }
+ },
+ "checked_labels": [
+  "sh601077",
+  "sh600036",
+  "sz300760",
+  "sh601288",
+  "sh600233",
+  "sh601328",
+  "sh601998",
+  "sz300832",
+  "sh601398",
+  "sh600406",
+  "sh600803",
+  "sz000333",
+  "sh603369",
+  "sh601607",
+  "sh603259",
+  "sh600309",
+  "sh603501",
+  "sh512880",
+  "sh510300",
+  "sz002028",
+  "sh563360",
+  "sz002475",
+  "sz002142",
+  "sh510500",
+  "sz300014",
+  "sh688041",
+  "sz002050",
+  "sz002463",
+  "sh513180",
+  "sh605117",
+  "sh603893",
+  "sh513050",
+  "sz002371",
+  "sh601138",
+  "sh688072"
+ ],
+ "pledge": {},
+ "unlock": {},
+ "goodwill": {}
+}
