@@ -186,7 +186,8 @@ def make_plan(day, root=ROOT):
     pool_items.sort(key=lambda pair:(abs(rows[pair[1]['code']].get('d20_pct') or 0),pair[1]['code']))
     for old_pool,item in pool_items:
         code=item['code'];row=rows[code];spec=instrument(code,reg)
-        item={**item,'bucket':old_pool,'theme':spec.get('theme'),'price_state':row['price_state']}
+        # status 是 scanner 写入的旧同义字段；池内重算时须与 price_state 同步，否则 state 会长期留着过期形态。
+        item={**item,'bucket':old_pool,'theme':spec.get('theme'),'price_state':row['price_state'],'status':row['price_state']}
         gate=eligibility(facts.get(code,{}),day,calendar,p,row['liquidity'],spec['type']=='etf')
         history=[]
         for d in [d for d in calendar if d<day][-1:]:
