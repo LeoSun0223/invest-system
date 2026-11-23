@@ -1,0 +1,58 @@
+{
+ "captured": "2026-11-23",
+ "provider": "westock-mcp data_risk(codes=sz300122,sh601689,sh601916 types=pledge,unlock) + tool_label(risk_st,risk_delisting) date=2026-11-23 + data_finance(balance, sz300122 2026-09-30)",
+ "note": "当日新面孔（A: sz300122 智飞生物；B 诊断: sh601689、sh601916）补采。sh601689 pledge provider 返回 null，不写零。unlock 返回空数组按 no_unlock_record_within_90d 记 0。商誉=GoodWill/SEWithoutMI。",
+ "labels": {
+  "st": {
+   "endpoint": "tool_label names=risk_st date=2026-11-23",
+   "date": "2026-11-22",
+   "total": 196,
+   "hit": []
+  },
+  "delisting": {
+   "endpoint": "tool_label names=risk_delisting date=2026-11-23",
+   "date": "2026-11-12",
+   "total": 1,
+   "hit": []
+  }
+ },
+ "checked_labels": [
+  "sz300122",
+  "sh601689",
+  "sh601916"
+ ],
+ "pledge": {
+  "sz300122": {
+   "value": 7.7,
+   "asof": "2026-11-23"
+  },
+  "sh601916": {
+   "value": 4.63,
+   "asof": "2026-11-23"
+  }
+ },
+ "unlock": {
+  "sz300122": {
+   "value": 0.0,
+   "asof": "2026-11-23",
+   "note": "no_unlock_record_within_90d"
+  },
+  "sh601689": {
+   "value": 0.0,
+   "asof": "2026-11-23",
+   "note": "no_unlock_record_within_90d"
+  },
+  "sh601916": {
+   "value": 0.0,
+   "asof": "2026-11-23",
+   "note": "no_unlock_record_within_90d"
+  }
+ },
+ "goodwill": {
+  "sz300122": {
+   "value": 0.001272,
+   "asof": "2026-10-27",
+   "note": "GoodWill 19279096.95 / SEWithoutMI 15156526567.05, 报告期 2026-09-30; asof=披露日"
+  }
+ }
+}
