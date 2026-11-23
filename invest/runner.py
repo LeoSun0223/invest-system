@@ -303,8 +303,8 @@ def make_plan(day, root=ROOT):
 def delete_note(state):
     """Derived prose, rewritten every plan. A hand-written count went stale for days."""
     rejected=state.get('rejected') or []
-    return (f'系统判定淘汰 {len(rejected)} 只见 state.rejected；收息池判定 FAIL 的成员会自动移入自选「待删除」分组，'
-            '其余淘汰标的仅在本地，是否从自选彻底删除由人工决定（清单见 data/archive/manual-removals.json）；'
+    return (f'系统判定淘汰 {len(rejected)} 只见 state.rejected；凡已在自选分组里被淘汰的标的（收息 FAIL、收件箱淘汰、'
+            '核心降级淘汰）同步时移入「待删除」分组，是否从自选彻底删除仍由人工决定（清单见 data/archive/manual-removals.json）；'
             '本行由 make_plan 每次重算，禁止手写，也禁止在简报里把人工删除的标的称作「已淘汰」')
 
 
