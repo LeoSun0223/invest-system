@@ -1,0 +1,322 @@
+{
+  "scoring": "same_sign_accel_v2",
+  "from_date": "2026-11-24",
+  "facts_total": 356,
+  "changed": 39,
+  "unchanged": 317,
+  "skipped": [],
+  "rows": [
+    {
+      "code": "sh600025",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600048",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600072",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600196",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600276",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600519",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600556",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600570",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600623",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600674",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh600760",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh601100",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh601117",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh601607",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh601618",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh601985",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh603456",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688126",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688223",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688232",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688271",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688408",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688506",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sh688567",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz000002",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz000028",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz000063",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz000425",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz002179",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz002294",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz002352",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz002353",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz002913",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz300122",
+      "from": 8,
+      "to": 0,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz300260",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz300322",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz300363",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz300761",
+      "from": 14,
+      "to": 6,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    },
+    {
+      "code": "sz301626",
+      "from": 19,
+      "to": 11,
+      "scoring": "same_sign_accel_v2",
+      "from_date": "2026-11-24",
+      "on": "2026-11-23"
+    }
+  ]
+}

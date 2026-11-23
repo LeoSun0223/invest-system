@@ -49,3 +49,33 @@ def income_check(facts, yields, day, calendar, first_fill=None, low_days=0, seco
     action='WAIT'
     if passes:action='HOLD_FULL' if second_fill else 'SECOND_5_PERCENT' if first_fill and elapsed(first_fill,day,calendar)>=20 else 'FIRST_5_PERCENT' if not first_fill else 'WAIT_SECOND'
     return {'state':'PASS','action':action,'low_days':streak}
+
+
+def income_exits(items, facts, yields, day, calendar, held=(), p=None):
+    """Split the income roster into keep / exit on facts, never on price.
+
+    A member that fails its own required items leaves the roster (2026-11-23 request:
+    FAIL must produce an event, not just a label). Held positions never leave silently:
+    the roster keeps them and the exit becomes a position decision, because selling is
+    not a pool edit.
+    """
+    keep, removed = [], []
+    for item in items:
+        code = item['code']
+        source = (facts.get(code) or {}).get('income')
+        if not source or not source.get('source') or not source.get('asof'):
+            keep.append(item); continue
+        if source['asof'] > day:
+            keep.append(item); continue
+        if p and elapsed(source['asof'], day, calendar) > p['fact_expiry_sessions']:
+            keep.append(item); continue
+        res = income_check(source['facts'], yields, day, calendar, None)
+        if res['state'] != 'FAIL':
+            keep.append(item); continue
+        if code in held:
+            item = {**item, 'income_exit_required': {'state': 'FAIL', 'needs_position_decision': True, 'on': day}}
+            keep.append(item); continue
+        removed.append({**item, 'from': 'income', 'to': 'rejected', 'bucket': 'rejected',
+                        'eligibility_state': 'FAIL', 'exit_reason': 'INCOME_FAIL',
+                        'income_fail_on': day, 'action': 'EXIT_OR_REJECT'})
+    return keep, removed

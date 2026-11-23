@@ -20,7 +20,14 @@ def report_pair(rows,asof):
     periods=sorted(byperiod)
     return (byperiod[periods[-1]],byperiod[periods[-2]] if len(periods)>1 else None) if periods else (None,None)
 
-def f19(rows,asof,basis='cumulative'):
+def f19(rows,asof,basis='cumulative',scoring='legacy'):
+    """Legacy scoring prices a sign flip as acceleration: +117% against -50% scores 8.
+
+    `same_sign_accel_v2` (v1.9.3, 2026-11-25) only credits acceleration when the prior
+    period was not negative, because a growth rate measured off a negative base is not
+    comparable to one measured off a positive base. Everything else is unchanged.
+    """
+    if scoring not in ('legacy','same_sign_accel_v2'):raise ValueError('unknown f19 scoring '+str(scoring))
     cur,prev=report_pair(rows,asof)
     if not cur:return None,None
     fields=('TORGrowRate','NPParentCompanyYOY','ROETTM') if basis=='cumulative' else ('TORGrowRate_Q','NPParentCompanyYOY_Q','ROETTM') if basis=='quarterly' else None
@@ -28,5 +35,6 @@ def f19(rows,asof,basis='cumulative'):
     rev,npg,roe=(num(cur.get(k)) for k in fields)
     prior=num(prev.get(fields[1])) if prev else None
     if None in (rev,npg,roe,prior):return None,npg
-    score=(6 if rev>0 else 0)+(8 if npg>0 and npg>prior else 0)+(5 if roe>8 else 0)
+    accel=npg>0 and npg>prior and (scoring=='legacy' or prior>=0)
+    score=(6 if rev>0 else 0)+(8 if accel else 0)+(5 if roe>8 else 0)
     return score,npg

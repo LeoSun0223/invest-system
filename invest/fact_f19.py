@@ -41,7 +41,13 @@ def symbols_of(data):
             yield code, rows
 
 
-def apply(root=ROOT, capture=None, asof=None, write=True, basis='quarterly'):
+def scoring_of(root=ROOT):
+    """Scoring rule comes from the active policy, never from the caller's mood."""
+    from .policy import load_policy
+    return load_policy(root=root).get('f19_scoring') or 'legacy'
+
+
+def apply(root=ROOT, capture=None, asof=None, write=True, basis='quarterly', scoring=None):
     path = Path(capture) if capture else root / 'backtest/raw/fin-income-20261115.json'
     if not path.is_absolute():
         path = root / path
@@ -54,7 +60,7 @@ def apply(root=ROOT, capture=None, asof=None, write=True, basis='quarterly'):
     for code, rows in symbols_of(raw):
         rows = normalize(rows)
         cur, prev = report_pair(rows, asof)
-        score, npg = f19(rows, asof, basis)
+        score, npg = f19(rows, asof, basis, scoring or scoring_of(root))
         if score is None or not cur:
             gaps.append({'code': code, 'reason': 'insufficient_fields_or_periods',
                          'has_cur': bool(cur), 'has_prev': bool(prev)})

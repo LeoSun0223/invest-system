@@ -6,6 +6,8 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description='Invest 本地行情、纸面流程、结算与研究（无真实下单功能）')
     sp=ap.add_subparsers(dest='command',required=True)
     sp.add_parser('check');sp.add_parser('batches');sp.add_parser('policy-status');sp.add_parser('selfcheck')
+    a=sp.add_parser('income-exit');a.add_argument('--date');a.add_argument('--dry-run',action='store_true')
+    a=sp.add_parser('f19-rescore');a.add_argument('--date');a.add_argument('--dry-run',action='store_true');a.add_argument('--out')
     a=sp.add_parser('income-refresh');a.add_argument('--source',required=True);a.add_argument('--date',required=True);a.add_argument('--dry-run',action='store_true')
     a=sp.add_parser('factors');a.add_argument('--out',required=True)
     a=sp.add_parser('scan');a.add_argument('--date',required=True);a.add_argument('--snap');a.add_argument('--write-daily',action='store_true');a.add_argument('--out')
@@ -31,6 +33,13 @@ def main(argv=None):
         elif args.command=='income-refresh':
             from .income_refresh import apply as income_refresh
             result=income_refresh(args.source,args.date,write=not args.dry_run)
+        elif args.command=='income-exit':
+            from .runner import apply_income_exits
+            result=apply_income_exits(args.date,root=ROOT,dry_run=args.dry_run)
+        elif args.command=='f19-rescore':
+            from .f19_rescore import rescore
+            result=rescore(ROOT,day=args.date,write=not args.dry_run,out=args.out)
+            result={k:v for k,v in result.items() if k!='rows'}|{'changed_codes':[r['code'] for r in result['rows']]}
         elif args.command=='selfcheck':
             from .selfcheck import run as selfcheck_run
             result=selfcheck_run();print(json.dumps(result,ensure_ascii=False,indent=2));return 0 if result['ok'] else 2

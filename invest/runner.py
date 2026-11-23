@@ -271,6 +271,17 @@ def make_plan(day, root=ROOT):
             from .risk import income_size
             action['order_preview']=income_size(code,income_facts['industry'],rows[code]['close']*(1+p['cost_buy']),holdings,cash,nav,p,instrument(code,reg),day=day,calendar=calendar,build_start=build_start)
         item['income_eligibility']=action;item['div_below_25_days']=action.get('low_days')
+    # A FAIL is an event, not a label on a card nobody reads.
+    from .pools import income_exits
+    held_codes={h['code'] for h in holdings}
+    keep,gone=income_exits(updated.get('income',[]),facts,yield_history,day,calendar,held_codes,p)
+    if gone:
+        updated['income']=keep
+        updated.setdefault('rejected',[]).extend(gone)
+        for r in gone:
+            events['ledger/pools.jsonl'].append({'event_id':'pool-'+digest([day,r['code'],'income-exit'])[:20],'date':day,'code':r['code'],
+                'from':'income','to':'rejected','price_state':'n/a','eligibility_state':'FAIL',
+                'rule_version':p['rule_version'],'account_id':'paper','schema_version':2})
     updated['meta'].update(cash=cash,market_value=round(nav-cash,2),total_capital=nav,position_ratio=(nav-cash)/nav)
     ex=exposure(holdings,nav,reservations)
     updated['meta'].update(derived_meta(state,day,calendar,p,holdings,nav,cash,ex,root))
@@ -289,8 +300,8 @@ def make_plan(day, root=ROOT):
 def delete_note(state):
     """Derived prose, rewritten every plan. A hand-written count went stale for days."""
     rejected=state.get('rejected') or []
-    return (f'自选股「待删除」分组由人工维护（2026-11-17 用户已清空，云端读回 0 只）；'
-            f'系统判定淘汰 {len(rejected)} 只见 state.rejected，人工删除清单见 data/archive/manual-removals.json；'
+    return (f'系统判定淘汰 {len(rejected)} 只见 state.rejected；收息池判定 FAIL 的成员会自动移入自选「待删除」分组，'
+            '其余淘汰标的仅在本地，是否从自选彻底删除由人工决定（清单见 data/archive/manual-removals.json）；'
             '本行由 make_plan 每次重算，禁止手写，也禁止在简报里把人工删除的标的称作「已淘汰」')
 
 
@@ -365,3 +376,40 @@ def weekly_plan(day,root=ROOT):
     updated['pool_counts']={k:len(updated[k]) for k in ('core','theme','inbox','income')}
     return {'run_id':'weekly-'+day,'asof':day,'read_only_replay':day<load_policy(root=root)['effective_from'],'input_state_hash':digest(state),'state':updated,'events':{'ledger/pools.jsonl':events},'outbox':outbox(updated),
             'requires_reconciliation':False,'note':'周日容量与有效结算单独执行；总分流水线暂停。'}
+
+
+def apply_income_exits(day=None, root=ROOT, dry_run=False):
+    """Same-day roster cleanup when a plan is already committed.
+
+    Reuses pools.income_exits, appends a pool event and rewrites state atomically through
+    the normal transaction path. It never touches positions, cash or cards.
+    """
+    from .pools import income_exits
+    state=read_json(root/'state.json');today=str(state['updated'])[:10]
+    day=day or today
+    if day!=today:raise ValueError('income-exit touches only the current state date')
+    from .policy import version_for_day
+    p=version_for_day(day,root);calendar=sessions(root)
+    if day not in calendar:raise ValueError('closed or unverified date')
+    facts=read_json(root/'data/facts.json');yields=read_jsonl(root/'ledger/income.jsonl')
+    held={h['code'] for h in state['holdings']}
+    keep,gone=income_exits(state['income'],facts,yields,day,calendar,held,p)
+    if not gone:
+        return {'day':day,'exits':[],'income':len(state['income']),'dry_run':dry_run,
+                'note':'no member fails its required items'}
+    updated=deepcopy(state);updated['income']=keep
+    updated.setdefault('rejected',[]).extend(gone)
+    updated['pool_counts']={k:len(updated[k]) for k in ('core','theme','inbox','income')}
+    updated['pending_delete_note']=delete_note(updated)
+    rows=[{'event_id':'pool-'+digest([day,r['code'],'income-exit'])[:20],'date':day,'code':r['code'],
+           'from':'income','to':'rejected','price_state':'n/a','eligibility_state':'FAIL',
+           'rule_version':p['rule_version'],'account_id':'paper','schema_version':2} for r in gone]
+    if dry_run:
+        return {'day':day,'exits':[r['code'] for r in gone],'income':len(keep),'dry_run':True}
+    plan={'run_id':f'income-exit-{day}','asof':day,'read_only_replay':False,
+          'input_state_hash':digest(state),'policy_hash':digest(p),'input_files':{},
+          'state':updated,'events':{'ledger/pools.jsonl':rows},'outbox':outbox(updated),
+          'diagnostics':[],'requires_reconciliation':False}
+    result=transact(root,plan)
+    return {'day':day,'exits':[r['code'] for r in gone],'income':len(keep),
+            'status':result.get('status'),'dry_run':False}

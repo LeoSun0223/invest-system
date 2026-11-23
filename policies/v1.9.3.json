@@ -1,0 +1,78 @@
+{
+  "rule_version": "1.9.3",
+  "effective_from": "2026-11-24",
+  "account_id": "paper",
+  "execution_mode": "intraday_conditional",
+  "close_decisions": "next_open",
+  "cost_buy": 0.0015,
+  "cost_sell": 0.0015,
+  "risk_budget": 0.02,
+  "position_cap": 0.1,
+  "theme_cap": 0.3,
+  "cash_floor": 0.1,
+  "max_holdings": 10,
+  "daily_new_limit": 2,
+  "gap_limit": 0.03,
+  "buffer_threshold": 0.02,
+  "buffer_factor": 0.6,
+  "min_pool_sessions": 2,
+  "max_hold_sessions": 120,
+  "time_review_sessions": 40,
+  "time_exempt_return": 0.2,
+  "stagnation_sessions": 20,
+  "stagnation_band": 0.05,
+  "trailing_drawdown": 0.1,
+  "windows": [
+    5,
+    10,
+    20,
+    40,
+    60,
+    80,
+    100,
+    120
+  ],
+  "official_signals": [
+    "A"
+  ],
+  "diagnostic_signals": [
+    "B"
+  ],
+  "disabled_signals": [
+    "C",
+    "D"
+  ],
+  "f_basis": "quarterly",
+  "f_min_exclusive": 5,
+  "liquidity_sessions": 20,
+  "liquidity_min": 50000000,
+  "fact_expiry_sessions": 20,
+  "trim_rounding": "nearest_legal_minimum_one",
+  "stop_first_if_ambiguous": true,
+  "blackout_fallback_months": [
+    1,
+    4,
+    7,
+    8,
+    10
+  ],
+  "cooldown_stop_sessions": 20,
+  "cooldown_other_sessions": 10,
+  "consecutive_stop_pause": 3,
+  "pause_sessions": 5,
+  "income_first_weight": 0.05,
+  "income_second_after": 20,
+  "income_cap": 0.3,
+  "income_industry_cap": 0.5,
+  "income_industry_grace_sessions": 20,
+  "income_industry_grace_origin": "first_confirmed_income_fill",
+  "income_industry_grace_expiry_action": "rebalance_required_no_overweight_adds",
+  "pool_caps": {
+    "core": 15,
+    "theme": 20,
+    "inbox": 30
+  },
+  "f19_scoring": "same_sign_accel_v2",
+  "f19_scoring_from": "2026-11-24",
+  "note": "v1.9.3（2026-11-24 生效）：F19 净利加速项要求上一报告期同比不为负（分母同号才计加速）。核心池容量与其他参数沿用 1.9.2。生效日定 11-24 而非 11-25，因为 11-24 是下一个决策日，且 11-23 的 plan 已按 1.9.2 提交，不存在追溯。"
+}
