@@ -125,3 +125,14 @@
 - selfcheck 4/4；云端 4 move + 逐组集合 ack verified；settle paper +2（共 5）/shadow +2（共 17），entry_gaps 15 未收敛。
 - 新发现：系统规则.md「主题→核心需当日A」与 pools.classify 实现不一致，已在日报 ⑬/⑭ 提出。
 - 提交 da40ee6，日报 signals/2026-11-20.md 14 节完整。
+
+## 2026-11-23（周一）——全链路跑通，A=1 新面孔，收息建卡缺口第3日
+- 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-23 收 4.023）。取数 313/313，4 批 80/80/80/73，limit=25，逐批 set 校验与 batches 完全一致，当日 amount/exchange 零缺口，流动性 313 PASS，无 QFQ_REBASE。抽检 5 只与 data_quote 一致。
+- **新坑**：子代理按 `{"bars":{code:[...]}}` 落盘，`provider_batches` 只认 `symbol+data.nodes` 或 `code+rows` → stage 报 coverage 0。下次派活直接要求 `[{"code":c,"rows":[...]}]`。
+- A=1 sz300122 智飞生物（F19=8 但 ROE −92.89%、PE −2.43，亏损股）：补采 ST/退市/质押/解禁/商誉后资格 PASS；池龄 0 → REJECTED/WAIT_POOL_OR_ELIGIBILITY，最早 11-25。B=2 仅诊断。
+- 换池 3：603893、603501 收件箱→核心；300832 主题→核心（当日无 A → 规则与 classify 冲突第 4 次）。三池 8/5/23，rejected 20。
+- 收息 6/6 刷新（income.jsonl 24 行/4 日）；格力 7.37% FIRST_5_PERCENT 仍只出 order_preview 不建卡；南京银行 3.99→1.66（价格没动，口径突变待核）；海控 years_div=4 FAIL 未出池。
+- 净值 100,879.30（现金 76,864.30，仓位 23.81%），对 510300 9 日 +3.588pp（20 日窗口未成立）；真实 ETF −37.58%。repair-meta 只修 real_account.marks。
+- 云端 3 move + 1 add，逐组代码集合读回全等，sync-ack verified（8/5/23/6/10/0）。
+- selfcheck 4/4；check ok、errors=[]、UNKNOWN 仅 2（sh601607/sh603369 缺 pledge）。提交 30552bc，日报 signals/2026-11-23.md 14 节完整。
+- 待拍板：收息首批是否真下单、主题→核心是否必须当日 A、海控是否出池、F19 是否加 ROE<0 否决。
