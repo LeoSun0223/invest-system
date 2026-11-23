@@ -7,7 +7,7 @@
       "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
       "name": "每日收盘：增量日线 + 本地判形态 + 三问",
       "local_prompt": "automations/daily.md",
-      "local_sha256": "7aba01f22e6454d33cb0e1ad3169a34cb03ab4914e969aa0d54a42dfaacc6552",
+      "local_sha256": "a667d707e49fbe33cf2dcdafa426f80c5d69f0bf6ca1b1dc224589e8894cfe1d",
       "remote_readback": "verified_identical",
       "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30",
       "next_run": "2026-11-16T15:30+08:00"
@@ -42,7 +42,7 @@
   "pending_local_change": {
     "at": "2026-11-23T16:25+08:00",
     "file": "automations/daily.md",
-    "change": "同步段新增一句：收息池只放待买，已成交转持仓组，outbox.notes 的「收息」备注须用 portfolio_watchlist_note 写入并读回。",
+    "change": "同步段新增：收息池只放待买，已成交转持仓组，outbox.notes 的「收息」备注须用 portfolio_watchlist_note 写入持仓组（group_id 实时解析）并读回。",
     "remote_readback": "not_verified_after_change",
     "note": "本地正文已改，云端任务正文尚未重新部署；下次部署后须逐字读回，未读回前不得声称已同步。"
   }

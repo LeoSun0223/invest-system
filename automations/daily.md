@@ -12,7 +12,7 @@ plan 之前必须刷新收息池 yield：用 data_quote 取收息池每只的 di
 
 运行invest plan落审核计划。已有授权的纸面日更可apply；只追加事件、原子state、事务日志和待同步outbox，同一计划重试不得重复。未知历史成交需单独协调，不倒填假买卖。跑settle --write，paper与signal_shadow分cohort；B诊断、C/D关闭，拒绝/延后A留正式A分母。真实账户不下单，12-04约定保留。
 
-同步前取云端逐组代码集合，以sync-plan/outbox求差，实时解析组ID，执行已授权的分组更新后再读回并sync-ack；没有连接保留待同步，不报成功。禁止只比计数。收息池只放待买：已成交的收息股由持仓组承载，outbox.notes 里的「收息」备注必须用 portfolio_watchlist_note 写入并读回，未写入不算同步完成。
+同步前取云端逐组代码集合，以sync-plan/outbox求差，实时解析组ID，执行已授权的分组更新后再读回并sync-ack；没有连接保留待同步，不报成功。禁止只比计数。收息池只放待买：已成交的收息股由持仓组承载，outbox.notes 里的「收息」备注必须用 portfolio_watchlist_note 写入持仓组（group_id 实时解析，不写死）并读回，未写入不算同步完成。
 
 写日报前必须先跑 python3 -m invest selfcheck（只读不变量自检）：state 是否残留废弃字段、自动化正文哈希与部署记录是否一致、必需约束句是否还在、收息闸门是否被 F19 污染。任一 FAIL 必须原样写进日报 ⑬ 段并说明是否阻塞当日流程；不得为了让它通过而删检查项或改配置文件绕过。selfcheck 通过也不等于免税，仍要对当日读数负责。
 
