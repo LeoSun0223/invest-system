@@ -45,7 +45,7 @@ paper默认预挂日内条件（旧§5.1与模拟成交的明确约定）。另�
 
 ## 收息、结算与协作
 
-收息限沪深300非ETF、非ST、流动性合格；5年分红不断、yield≥3.3%、近3年总分红未连续两年各降>15%。不套F或MA。当前yield≥自身3年中位数才首批5%，20交易日后仍合格再5%；合计≤30%，同一行业≤收息组合50%。缺序列与来源UNKNOWN。中断分红或两年连续各降>15%清；yield连续20交易日<2.5%减半、再20清。**`income_check` 判 FAIL 且未持仓的成员当次即移出收息池**，追加 `pools.jsonl` 事件（from=income,to=rejected）；已持仓的只标记 `income_exit_required`，卖出走持仓决策，不做静默的池内删除。事实过期或缺失一律保留为 UNKNOWN，不因缺数据出池。yield=年分红/价格，价格上涨使yield降低，旧“高卖低买”表述方向不成立。
+收息限沪深300非ETF、非ST、流动性合格；5年分红不断、yield≥3.3%、近3年总分红未连续两年各降>15%。不套F或MA。当前yield≥自身3年中位数才首批5%，20交易日后仍合格再5%；合计≤30%，同一行业≤收息组合50%。缺序列与来源UNKNOWN。中断分红或两年连续各降>15%清；yield连续20交易日<2.5%减半、再20清。**`income_check` 判 FAIL 且未持仓的成员当次即移出收息池**，追加 `pools.jsonl` 事件（from=income,to=rejected）；**收息池只放待买**：成交后该股离开候选池、由持仓组承载，并在自选备注写「收息」（`outbox.notes` 提供，写入并读回才算同步完成）；第二批、连续低 yield 减半与退出仍按该成员的成交历史（`first_fill_date`/`second_fill_date`）判定，候选位不再保留；已持仓的只标记 `income_exit_required`，卖出走持仓决策，不做静默的池内删除。事实过期或缺失一律保留为 UNKNOWN，不因缺数据出池。yield=年分红/价格，价格上涨使yield降低，旧“高卖低买”表述方向不成立。
 
 **收息 yield 口径（2026-11-19 定死，实现而非政策变更）**：`yield_ttm` 取行情接口的 `dividend_ratio_ttm`（近 12 个月已除权每股派现 ÷ 最新收盘），不再用「每 10 股派现」手工换算；`three_year_yield_median` 取 2023/2024/2025 三个**年末交易日**的 `dividend_ratio_ttm` 的中位数，与当前值同源同口径；`dividend_totals` 为 2023/2024/2025 三个**除权年度**的每股派现总额（`cashDiviRMB÷10`，含中期与年度）；`years_dividend` 为 2021-2025 中有现金分红的年数。三者都写进 `facts[code].income`，带 `asof`、`ingested` 与 `source`。每日刷新走 `python3 -m invest income-refresh --source <data_quote 落盘文件> --date <当日>`：它按 `(code,date)` 幂等追加 `ledger/income.jsonl`，缺池内任一只即报错，绝不推断或沿用旧值；20/40 日计数器要求每个交易日一条记录，漏一天即 `WAIT_YIELD_HISTORY`。股息率低于 3.3% 只是「不开首批」，不是出池条件。
 

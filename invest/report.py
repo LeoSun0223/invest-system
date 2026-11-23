@@ -90,7 +90,8 @@ def levels(day=None,root=ROOT):
     lines.append(f'主题池 {len(state["theme"])} / 收件箱 {len(state["inbox"])}；明细本地state.json。')
     for c in cards.values():
         if c.get('status') not in ('OPEN','PENDING_STOP'):continue
-        lines.append(f'{c["id"]} {c["code"]} 持有{c.get("shares")}股；止损{c["stop_loss"]:.3f}；两档{c.get("first_trim")}/{c.get("second_trim")}；旧卡保留原锚点')
+        tag='｜收息仓' if (c.get('strategy')=='income' or c.get('bucket')=='income') else ''
+        lines.append(f'{c["id"]} {c["code"]} 持有{c.get("shares")}股；止损{c["stop_loss"]:.3f}；两档{c.get("first_trim")}/{c.get("second_trim")}；旧卡保留原锚点{tag}')
     risk=exposure(state['holdings'],state['meta']['total_capital'])
     lines.append(f'组合计划止损损失 {risk["planned_stop_loss_pct"]:.3f}%（跳空/跌停可能扩大实际损失）；真实7只ETF独立，12-04复核约定保留。')
     lines.append('小仓位减仓按最接近合法手数且至少一手，余量不足一手一次卖出；100股的第一档会全部卖出。')

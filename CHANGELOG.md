@@ -561,3 +561,15 @@
 - 测试 83→91 项通过（新增 8 项：F19 两种口径、负基数、真加速、政策标志、收息出池四种边界）。
 
 未做：待买收息股并入核心池看板（评估结论见对话，需另行授权）；真实账户未动；未下任何订单。
+
+## 2026-11-23 · 收息池改为「只放待买」，成交转持仓组并打收息备注
+
+用户拍板放弃「待买收息进核心池」方案，保留原结构，补上成交后的迁移与标记。
+
+- `sync.expected_sets`：income 组期望集合扣掉已持仓成员。收息池从此只放待买；成交后自动从收息池消失、出现在持仓组，`sync-plan` 的 diff 直接给出这两步操作，不需要手工点。
+- `sync.watchlist_notes` / `outbox.notes`：已成交的收息持仓输出 `{code: "收息"}`，供 `portfolio_watchlist_note` 写入自选备注。备注无法从代码集合推出，所以单独放在 outbox 里。
+- 持仓 dict 在成交两处（历史重放与新成交）都写 `strategy=income, note=收息`；候选成员额外标 `held=true`，第二批/减半/退出仍按成交历史判定，候选位不再保留。
+- `invest levels` 的持仓行加「｜收息仓」后缀。
+- 文档：`系统规则.md`、`docs/runtime.md` 各加一句；`automations/daily.md` 同步段加一句「outbox.notes 的收息备注必须写入并读回」。
+- **未部署**：`automations/deployment.json` 记 `pending_local_change`，云端任务正文仍是旧版，需重新部署后逐字读回；未读回前不声称已同步。
+- 测试 91→96 通过（新增收息池集合、备注、outbox、ack 五项）。云端集合本次无变化（收息 5 / 持仓 10 = paper 3 ∪ real 7），未做写操作。

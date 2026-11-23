@@ -126,7 +126,8 @@ def make_plan(day, root=ROOT):
                'price':prices[c['code']],'market_value':round(pos.remaining*prices[c['code']],2),'stop_loss':pos.stop,
                'theme':reg[c['code']]['theme'],'holding_days':elapsed(c['fill_date'],day,calendar),'status':'PENDING_STOP' if pos.pending and pos.pending[0]=='STOP' else 'OPEN'}
             if c.get('strategy')=='income' or c.get('bucket')=='income':
-                h.update(strategy='income',first_fill_date=c.get('first_fill_date') or c['fill_date'])
+                # 成交即离开候选池，改由持仓组承载，并在自选备注上打「收息」。
+                h.update(strategy='income',note='收息',first_fill_date=c.get('first_fill_date') or c['fill_date'])
             holdings.append(h)
     open_positions=[h for h in open_positions if h['shares']>0]
     # Pending cards use only opening cash. Today's intraday/closing proceeds cannot fund them.
@@ -170,7 +171,7 @@ def make_plan(day, root=ROOT):
             h={'code':code,'name':c.get('name'),'card_id':c['id'],'shares':q,'cost':fill_price,'price':bar['close'],
                'market_value':round(q*bar['close'],2),'theme':reg[code]['theme'],'stop_loss':c['stop_loss'],'holding_days':0,'status':'OPEN','entry_date':day}
             if c.get('strategy')=='income' or c.get('bucket')=='income':
-                h.update(strategy='income',first_fill_date=c.get('first_fill_date') or day)
+                h.update(strategy='income',note='收息',first_fill_date=c.get('first_fill_date') or day)
             holdings.append(h);open_positions.append({**h,'price':bar['open'],'market_value':q*bar['open']})
         events['ledger/trades.jsonl'].append(ev)
     updated['holdings']=holdings
@@ -263,6 +264,8 @@ def make_plan(day, root=ROOT):
         second_fill=fill_dates[1] if len(fill_dates)>1 else None
         if first_fill:item['first_fill_date']=first_fill
         if second_fill:item['second_fill_date']=second_fill
+        # 已成交的成员仍留在账上（第二批/减半/退出要读历史），但不再占「待买」位。
+        item['held']=code in {h['code'] for h in holdings}
         if not source or not source.get('source') or not source.get('asof') or source['asof']>day or elapsed(source['asof'],day,calendar)>p['fact_expiry_sessions']:
             item['income_eligibility']={'state':'UNKNOWN','action':'WAIT_DATA'};continue
         income_facts=source['facts'];history=[r for r in yield_history if r.get('code')==code]

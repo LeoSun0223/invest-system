@@ -14,6 +14,7 @@ from invest.fundamentals import f19
 from invest.pools import income_exits
 from invest.calendar import sessions
 from invest.policy import load_policy
+from invest.sync import expected_sets, outbox, watchlist_notes, acknowledge
 
 
 def rows(cur, prev):
@@ -89,6 +90,42 @@ class IncomeExitTests(unittest.TestCase):
         keep, gone = income_exits([{'code': 'sh601919'}], {}, [], '2026-11-23', cal, set(), load_policy())
         self.assertEqual(gone, [])
         self.assertEqual(len(keep), 1)
+
+
+class IncomePoolIsCandidatesOnlyTests(unittest.TestCase):
+    """2026-11-23 用户拍板：收息池只放待买；成交后转持仓组并打「收息」备注。"""
+
+    def state(self, held=False):
+        holdings = ([{'code': 'sz000651', 'shares': 100, 'cost': 40.0, 'price': 40.65,
+                      'market_value': 4065.0, 'strategy': 'income', 'note': '收息'}] if held else [])
+        return {'core': [{'code': 'sh600036'}], 'theme': [], 'inbox': [],
+                'income': [{'code': 'sz000651'}, {'code': 'sh601088'}],
+                'holdings': holdings, 'real_account': {'positions': []}}
+
+    def test_unheld_member_stays_in_income_group(self):
+        self.assertEqual(expected_sets(self.state())['income'], ['sh601088', 'sz000651'])
+
+    def test_held_member_leaves_income_group_and_enters_holdings(self):
+        sets = expected_sets(self.state(held=True))
+        self.assertEqual(sets['income'], ['sh601088'])
+        self.assertEqual(sets['holdings'], ['sz000651'])
+
+    def test_income_holding_carries_watchlist_note(self):
+        self.assertEqual(watchlist_notes(self.state(held=True)), {'sz000651': '收息'})
+        self.assertEqual(watchlist_notes(self.state()), {})
+
+    def test_outbox_publishes_notes_alongside_sets(self):
+        box = outbox(self.state(held=True))
+        self.assertIn('notes', box)
+        self.assertEqual(box['notes'], {'sz000651': '收息'})
+
+    def test_ack_accepts_remote_after_income_buy_moves_code(self):
+        state = self.state(held=True)
+        remote = {'core': ['sh600036'], 'theme': [], 'inbox': [],
+                  'income': ['sh601088'], 'holdings': ['sz000651'], 'real_holdings': []}
+        box = outbox(state, remote)
+        self.assertTrue(all(not (v['add'] or v['remove']) for v in box['diff'].values()))
+        self.assertEqual(acknowledge(box, remote)['status'], 'verified')
 
 
 if __name__ == '__main__':
