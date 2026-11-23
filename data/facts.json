@@ -129,7 +129,7 @@
   },
   "sh603456": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-22",
       "report_period": "2026-09-30",
@@ -146,7 +146,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-22"
+      "ingested": "2026-10-22",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 3.41,
@@ -161,7 +168,7 @@
   },
   "sz300322": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -178,7 +185,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 0.71,
@@ -225,7 +239,7 @@
   },
   "sz301626": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -242,7 +256,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 188.74,
@@ -321,7 +342,7 @@
   },
   "sh688408": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
@@ -338,7 +359,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "ingested": "2026-10-28",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 138.3419,
@@ -801,7 +829,7 @@
   },
   "sz300761": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-24",
       "report_period": "2026-09-30",
@@ -818,7 +846,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-24"
+      "ingested": "2026-10-24",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 122.7,
@@ -865,7 +900,7 @@
   },
   "sz300363": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -882,7 +917,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 112.0,
@@ -961,7 +1003,7 @@
   },
   "sh688232": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -978,7 +1020,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 178.244,
@@ -1313,7 +1362,7 @@
   },
   "sh600623": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -1330,7 +1379,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 1372.69,
@@ -1985,7 +2041,7 @@
   },
   "sh600556": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -2002,7 +2058,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 4763.21,
@@ -2017,7 +2080,7 @@
   },
   "sh688567": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -2034,7 +2097,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 10.1582,
@@ -2049,7 +2119,7 @@
   },
   "sh600072": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -2066,7 +2136,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 33.5847,
@@ -2113,7 +2190,7 @@
   },
   "sz000028": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -2130,7 +2207,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 18.91,
@@ -2145,7 +2229,7 @@
   },
   "sz300260": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
@@ -2162,7 +2246,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "ingested": "2026-10-28",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 44.59,
@@ -2401,7 +2492,7 @@
   },
   "sz002913": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-23",
       "report_period": "2026-09-30",
@@ -2418,7 +2509,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-23"
+      "ingested": "2026-10-23",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 329.24,
@@ -3103,7 +3201,7 @@
   },
   "sh600025": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-26",
       "report_period": "2026-09-30",
@@ -3120,7 +3218,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-26"
+      "ingested": "2026-10-26",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 8.43,
@@ -3692,7 +3797,7 @@
   },
   "sh600276": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
@@ -3709,7 +3814,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "ingested": "2026-10-28",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 88.92,
@@ -3778,7 +3890,7 @@
   },
   "sh600570": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -3795,7 +3907,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 61.87,
@@ -3862,7 +3981,7 @@
   },
   "sh600674": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-14",
       "report_period": "2026-09-30",
@@ -3879,7 +3998,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-14"
+      "ingested": "2026-10-14",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 17.91,
@@ -4620,7 +4746,7 @@
   },
   "sh601607": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -4637,7 +4763,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 57.15,
@@ -4696,7 +4829,7 @@
   },
   "sh601618": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -4713,7 +4846,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 29.92,
@@ -6124,7 +6264,7 @@
   },
   "sh688271": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-29",
       "report_period": "2026-09-30",
@@ -6141,7 +6281,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-29"
+      "ingested": "2026-10-29",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 13.0,
@@ -6208,7 +6355,7 @@
   },
   "sh688506": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -6225,7 +6372,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 49.54,
@@ -6250,7 +6404,7 @@
   },
   "sz000002": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -6267,7 +6421,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 44.04,
@@ -6292,7 +6453,7 @@
   },
   "sz000063": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -6309,7 +6470,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 394.46,
@@ -7314,7 +7482,7 @@
   },
   "sz002294": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -7331,7 +7499,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 19.24,
@@ -8074,7 +8249,7 @@
   },
   "sz300122": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -8091,7 +8266,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 117.36,
@@ -9349,7 +9531,7 @@
   },
   "sh600760": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -9366,7 +9548,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 137.41,
@@ -9893,7 +10082,7 @@
   },
   "sh601100": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-27",
       "report_period": "2026-09-30",
@@ -9910,7 +10099,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-27"
+      "ingested": "2026-10-27",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 9.07,
@@ -9977,7 +10173,7 @@
   },
   "sh601117": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -9994,7 +10190,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 4.27,
@@ -10608,7 +10811,7 @@
   },
   "sh601985": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
@@ -10625,7 +10828,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "ingested": "2026-10-28",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 3.8,
@@ -11116,7 +11326,7 @@
   },
   "sh688126": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -11133,7 +11343,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 189.4122,
@@ -11200,7 +11417,7 @@
   },
   "sh688223": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -11217,7 +11434,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 71.2936,
@@ -11620,7 +11844,7 @@
   },
   "sz000425": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -11637,7 +11861,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 1.66,
@@ -12419,7 +12650,7 @@
   },
   "sz002179": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-29",
       "report_period": "2026-09-30",
@@ -12436,7 +12667,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-29"
+      "ingested": "2026-10-29",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 172.13,
@@ -12545,7 +12783,7 @@
   },
   "sz002352": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-30",
       "report_period": "2026-09-30",
@@ -12562,7 +12800,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-30"
+      "ingested": "2026-10-30",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 5.54,
@@ -12587,7 +12832,7 @@
   },
   "sz002353": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-22",
       "report_period": "2026-09-30",
@@ -12604,7 +12849,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-22"
+      "ingested": "2026-10-22",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 21.88,
@@ -14062,7 +14314,7 @@
   },
   "sh600048": {
     "f19": {
-      "value": 8,
+      "value": 0,
       "basis": "quarterly",
       "asof": "2026-10-29",
       "report_period": "2026-09-30",
@@ -14079,7 +14331,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-29"
+      "ingested": "2026-10-29",
+      "rescored": {
+        "from": 8,
+        "to": 0,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 170.1248,
@@ -14652,7 +14911,7 @@
   },
   "sh600196": {
     "f19": {
-      "value": 14,
+      "value": 6,
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
@@ -14669,7 +14928,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "ingested": "2026-10-28",
+      "rescored": {
+        "from": 14,
+        "to": 6,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 15.18,
@@ -15083,7 +15349,7 @@
   },
   "sh600519": {
     "f19": {
-      "value": 19,
+      "value": 11,
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
@@ -15100,7 +15366,14 @@
       },
       "expires": "2027-04-30",
       "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "ingested": "2026-10-31",
+      "rescored": {
+        "from": 19,
+        "to": 11,
+        "scoring": "same_sign_accel_v2",
+        "from_date": "2026-11-24",
+        "on": "2026-11-23"
+      }
     },
     "logic": {
       "npg": 3.78,

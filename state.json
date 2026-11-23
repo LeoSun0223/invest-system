@@ -1748,19 +1748,6 @@
         "action": "WAIT",
         "low_days": 0
       }
-    },
-    {
-      "code": "sh601919",
-      "name": "中远海控",
-      "note": "收息候选",
-      "div_ttm": 5.12,
-      "div_below_25_days": null,
-      "income_review_date": "2026-11-13",
-      "div_above_entry_line": true,
-      "income_eligibility": {
-        "state": "FAIL",
-        "action": "EXIT_OR_REJECT"
-      }
     }
   ],
   "dca": [],
@@ -2150,6 +2137,26 @@
         ]
       },
       "far_days": 0
+    },
+    {
+      "code": "sh601919",
+      "name": "中远海控",
+      "note": "收息候选",
+      "div_ttm": 5.12,
+      "div_below_25_days": null,
+      "income_review_date": "2026-11-13",
+      "div_above_entry_line": true,
+      "income_eligibility": {
+        "state": "FAIL",
+        "action": "EXIT_OR_REJECT"
+      },
+      "from": "income",
+      "to": "rejected",
+      "bucket": "rejected",
+      "eligibility_state": "FAIL",
+      "exit_reason": "INCOME_FAIL",
+      "income_fail_on": "2026-11-23",
+      "action": "EXIT_OR_REJECT"
     }
   ],
   "_pending": {
@@ -2162,7 +2169,7 @@
       "云端分组代码集合对账"
     ]
   },
-  "pending_delete_note": "自选股「待删除」分组由人工维护（2026-11-17 用户已清空，云端读回 0 只）；系统判定淘汰 20 只见 state.rejected，人工删除清单见 data/archive/manual-removals.json；本行由 make_plan 每次重算，禁止手写，也禁止在简报里把人工删除的标的称作「已淘汰」",
+  "pending_delete_note": "系统判定淘汰 21 只见 state.rejected；收息池判定 FAIL 的成员会自动移入自选「待删除」分组，其余淘汰标的仅在本地，是否从自选彻底删除由人工决定（清单见 data/archive/manual-removals.json）；本行由 make_plan 每次重算，禁止手写，也禁止在简报里把人工删除的标的称作「已淘汰」",
   "real_account": {
     "note": "真实持仓（7只ETF），2026-11-10 从模拟盘剥离。USER_HOLD_OVERRIDE 延后至 2026-12-04，不建卡、不参与模拟盘仓位/现金/风控。2026-11-18 13:49 按实盘截图校准。",
     "cost_total": 104474.0,
@@ -2449,7 +2456,7 @@
     "core": 8,
     "theme": 5,
     "inbox": 23,
-    "income": 6
+    "income": 5
   },
   "calculator_version": "2.0.1"
 }
