@@ -1,0 +1,73 @@
+#!/bin/sh
+# 提交后自动推送当前分支到远端。
+#
+# 背景：2026-11-24 发现 main 本地领先 origin 64 个提交，11 天的账本与日报只在
+# 本机存在（单点风险）；起因是临时分支 codex/repair-invest-20261114 从未合回 main。
+# 规则由此改为：每次提交立即推送，不再依赖记忆。
+#
+# 设计原则：
+#   1. 绝不阻塞提交：本 hook 永远 exit 0，推送失败只告警 + 写日志。
+#   2. 绝不挂起等待输入：GIT_TERMINAL_PROMPT=0，无凭据直接失败而非等人输密码。
+#   3. 绝不动工作区：只读 ref + push，不 stash、不 checkout、不改文件。
+#
+# 跳过开关（应急用，正常不要用）：
+#   INVEST_NO_AUTOPUSH=1 git commit ...      或提交信息含 [no-push]
+
+set -u
+
+LOG_FILE="$(git rev-parse --git-dir)/autopush.log"
+log() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>"$LOG_FILE"; }
+
+# 显式跳过
+if [ "${INVEST_NO_AUTOPUSH:-0}" = "1" ]; then
+    log "skip: INVEST_NO_AUTOPUSH=1"
+    exit 0
+fi
+
+SUBJECT="$(git log -1 --pretty=%s)"
+case "$SUBJECT" in
+    *"[no-push]"*)
+        log "skip: commit message 含 [no-push]"
+        exit 0
+        ;;
+esac
+
+# 分离头指针（detached HEAD）无分支可推
+BRANCH="$(git symbolic-ref --quiet --short HEAD)" || {
+    log "skip: detached HEAD"
+    exit 0
+}
+
+UPSTREAM="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)" || {
+    printf '\n[autopush] 分支 %s 没有上游，未自动推送。\n' "$BRANCH"
+    printf '[autopush] 需要推的话：git push -u origin %s\n' "$BRANCH"
+    log "skip: $BRANCH 无上游"
+    exit 0
+}
+
+REMOTE="${UPSTREAM%%/*}"
+
+AHEAD="$(git rev-list --count "$UPSTREAM..HEAD" 2>/dev/null || echo 0)"
+if [ "$AHEAD" = "0" ]; then
+    log "noop: $BRANCH 已与 $UPSTREAM 同步"
+    exit 0
+fi
+
+printf '\n[autopush] %s 领先 %s %s 个提交，自动推送…\n' "$BRANCH" "$UPSTREAM" "$AHEAD"
+
+if PUSH_OUT="$(GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never \
+    git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 \
+    push "$REMOTE" "$BRANCH" 2>&1)"; then
+    printf '%s\n' "$PUSH_OUT" | sed 's/^/  /'
+    printf '[autopush] 已同步 %s → %s\n' "$BRANCH" "$UPSTREAM"
+    log "ok: push $BRANCH (+$AHEAD) -> $UPSTREAM"
+else
+    STATUS=$?
+    printf '\n[autopush] 推送失败（exit %s），提交已安全存在本地。\n' "$STATUS"
+    printf '%s\n' "$PUSH_OUT" | sed 's/^/  /'
+    printf '[autopush] 排查后手动补推：git push %s %s\n' "$REMOTE" "$BRANCH"
+    printf '[autopush] 日志：%s\n' "$LOG_FILE"
+    log "FAIL: push $BRANCH -> $UPSTREAM exit=$STATUS"
+fi
+
+exit 0
