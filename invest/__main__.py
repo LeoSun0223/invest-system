@@ -9,6 +9,8 @@ def main(argv=None):
     a=sp.add_parser('income-exit');a.add_argument('--date');a.add_argument('--dry-run',action='store_true')
     a=sp.add_parser('f19-rescore');a.add_argument('--date');a.add_argument('--dry-run',action='store_true');a.add_argument('--out')
     a=sp.add_parser('income-refresh');a.add_argument('--source',required=True);a.add_argument('--date',required=True);a.add_argument('--dry-run',action='store_true')
+    a=sp.add_parser('income-cross');a.add_argument('--source',required=True);a.add_argument('--date',required=True);a.add_argument('--dry-run',action='store_true')
+    a=sp.add_parser('pledge-fallback');a.add_argument('--source',required=True);a.add_argument('--dry-run',action='store_true')
     a=sp.add_parser('factors');a.add_argument('--out',required=True)
     a=sp.add_parser('scan');a.add_argument('--date',required=True);a.add_argument('--snap');a.add_argument('--write-daily',action='store_true');a.add_argument('--out')
     a=sp.add_parser('levels');a.add_argument('--date')
@@ -33,6 +35,12 @@ def main(argv=None):
         elif args.command=='income-refresh':
             from .income_refresh import apply as income_refresh
             result=income_refresh(args.source,args.date,write=not args.dry_run)
+        elif args.command=='income-cross':
+            from .income_cross import apply as income_cross
+            result=income_cross(args.source,args.date,write=not args.dry_run)
+        elif args.command=='pledge-fallback':
+            from .pledge import apply as pledge_fallback
+            result=pledge_fallback(args.source,write=not args.dry_run)
         elif args.command=='income-exit':
             from .runner import apply_income_exits
             result=apply_income_exits(args.date,root=ROOT,dry_run=args.dry_run)

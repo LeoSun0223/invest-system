@@ -142,9 +142,16 @@ def make_plan(day, root=ROOT):
         priorbars=load(root/'backtest/daily'/f'{code}.json',previous)
         from .market import liquidity
         from .engine import tradable
-        gate=eligibility(facts.get(code,{}),previous,calendar,p,liquidity(priorbars),spec['type']=='etf')
         reason=[]
-        if gate['state']!='PASS':reason.append('FILL_ELIGIBILITY_'+gate['state'])
+        # 收息卡不看 F19/评分卡/均线：闸门是 income_check 本身（v1.9.4）。
+        if c.get('strategy')=='income' or c.get('bucket')=='income':
+            src=facts.get(code,{}).get('income') or {}
+            yh=[r for r in read_jsonl(root/'ledger/income.jsonl') if str(r.get('date'))<=previous]
+            res=income_check(src.get('facts') or {},yh,previous,calendar,c.get('first_fill_date')) if src.get('facts') else {'state':'UNKNOWN'}
+            if res.get('state')!='PASS':reason.append('FILL_INCOME_'+str(res.get('state')))
+        else:
+            gate=eligibility(facts.get(code,{}),previous,calendar,p,liquidity(priorbars),spec['type']=='etf')
+            if gate['state']!='PASS':reason.append('FILL_ELIGIBILITY_'+gate['state'])
         if bar['open']>c.get('gap_void_line',c.get('signal_close',priorbars[-1]['close'])*1.03):reason.append('GAP_VOID')
         if not tradable(bar,'buy',priorbars[-1]['close'],spec):reason.append('BUY_NOT_TRADABLE')
         window=blackout(day,calendar,p,facts.get(code,{}).get('next_disclosure'),spec['type']=='etf')
@@ -273,6 +280,32 @@ def make_plan(day, root=ROOT):
         if action['action'] in ('FIRST_5_PERCENT','SECOND_5_PERCENT'):
             from .risk import income_size
             action['order_preview']=income_size(code,income_facts['industry'],rows[code]['close']*(1+p['cost_buy']),holdings,cash,nav,p,instrument(code,reg),day=day,calendar=calendar,build_start=build_start)
+        # 2026-11-24 用户授权：首批不再只出预览，生成真实纸面卡（v1.9.4）。
+        # 只做首批；第二批仍只出 order_preview——加仓路径要 allow_add 语义，未验证前不开口子。
+        if p.get('income_order_enabled') and action['action']=='FIRST_5_PERCENT':
+            preview=action.get('order_preview') or {}
+            live=[c for c in cards.values() if c.get('code')==code
+                  and (c.get('strategy')=='income' or c.get('bucket')=='income')
+                  and c.get('status') in ('READY','PENDING_FILL','OPEN','PENDING_STOP')]
+            blockers=list(preview.get('reasons') or [])
+            if live:blockers.append('INCOME_CARD_ALREADY_LIVE')
+            if not preview.get('shares'):blockers.append('INCOME_SIZE_ZERO')
+            if new_count>=p['daily_new_limit']:blockers.append('DAILY_NEW_LIMIT')
+            if blockers:
+                action['card_blocked']=blockers
+            else:
+                cid='I'+digest([day,code,p['rule_version']])[:16]
+                stop=round(rows[code]['close']*(1+p['cost_buy'])*(1-p['income_order_stop_pct']),4)
+                card={'id':cid,'card_id':cid,'event_id':'ready-'+cid,'date':day,'ts':day+'T15:35:00+08:00',
+                      'code':code,'name':reg[code]['name'],'status':'READY','action':'BUY_READY','signal':'INCOME',
+                      'signal_date':day,'signal_close':rows[code]['close'],'stop_loss':stop,'entry_ref_price':rows[code]['close'],
+                      'amount':preview['amount'],'shares_hint':preview['shares'],'fill_due':after(day,1,calendar),
+                      'gap_void_line':rows[code]['close']*(1+p['income_order_gap_limit']),
+                      'theme':income_facts['industry'],'buffer_factor':1.0,'strategy':'income','bucket':'income',
+                      'rule_version':p['rule_version'],'policy_version':p['rule_version'],'policy_hash':digest(p),
+                      'account_id':'paper','calculator_version':CALCULATOR_VERSION,'schema_version':2}
+                events['ledger/trades.jsonl'].append(card);reservations.append(card);new_count+=1
+                action['card_id']=cid
         item['income_eligibility']=action;item['div_below_25_days']=action.get('low_days')
     # A FAIL is an event, not a label on a card nobody reads.
     from .pools import income_exits

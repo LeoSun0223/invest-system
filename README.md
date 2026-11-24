@@ -1,6 +1,6 @@
 # Invest · 本地投资决策系统
 
-软件 **2.0.3**；新卡政策 **v1.9.3，2026-11-24起生效**（F19 净利加速项要求上一报告期同号；核心池容量15沿用）。三张既有模拟卡保留原始价位，绑定1.8.1-frozen。真实7只ETF独立，2026-12-04复核约定保留。本系统不下真实订单。
+软件 **2.0.3**；政策 **v1.9.4，2026-11-25起生效**（收息首批真建卡、质押补充来源、yield 交叉验证；其余同 v1.9.3）。三张既有模拟卡保留原始价位，绑定1.8.1-frozen。真实7只ETF独立，2026-12-04复核约定保留。本系统不下真实订单。
 
 **维护锁已解除**（2026-11-15），业务写入恢复；原锁归档在`archives/maintenance-lock-20261115.json`。池内资格已落地：core 6/6、theme 2/2、income 4/6 PASS。解锁依据见[资格解锁验收](修复/2026-11-15/资格解锁验收.md)。先读[交接](交接.md)、[系统规则](系统规则.md)、[原审计验收](修复/2026-11-14/修复验收报告.md)、[收息豁免验收](修复/2026-11-15/收息豁免验收.md)。
 
@@ -15,6 +15,8 @@ python3 -m invest levels --date 2026-11-13
 python3 -m invest settle --asof 2026-11-13 --dry-run
 python3 -m invest settle --asof 2026-11-13 --cohort signal_shadow --dry-run
 python3 -m invest income-exit --dry-run      # 收息池 FAIL 成员出池（同日修补用，幂等）
+python3 -m invest income-cross --source backtest/raw/div-YYYYMMDD.json --date YYYY-MM-DD --dry-run  # 收息 yield 分红记录交叉验证
+python3 -m invest pledge-fallback --source backtest/raw/pledge-YYYYMMDD.json --dry-run              # 质押主源为 null 时的报告上界补充来源
 python3 -m invest f19-rescore --dry-run      # 按当前政策口径从已存组件重算 F19
 ```
 

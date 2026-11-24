@@ -32,6 +32,13 @@ def income_check(facts, yields, day, calendar, first_fill=None, low_days=0, seco
     required=('years_dividend','dividend_totals','yield_ttm','three_year_yield_median','not_st','liquidity_pass','is_hs300','industry')
     missing=[k for k in required if facts.get(k) is None]
     if missing:return {'state':'UNKNOWN','missing':missing,'action':'WAIT_DATA'}
+    # 2026-11-24 用户授权的交叉验证：provider 的 TTM 是按除权日滚动 365 天，
+    # 半年度分红跨窗口时会把真实票息压掉一半。两个口径差超过阈值时既不建首批，
+    # 也不累计低息天数——那个数字是窗口边界造成的，不是基本面。
+    cross=facts.get('yield_cross') or {}
+    if cross.get('state')=='DIVERGENT':
+        return {'state':'UNKNOWN','action':'WAIT_YIELD_CROSS','low_days':None,
+                'yield_cross':{k:cross.get(k) for k in ('ttm_window_pct','forward_pct','gap_pp','provider_pct')}}
     totals=facts['dividend_totals'];cut=len(totals)>=3 and totals[-2]<totals[-3]*.85 and totals[-1]<totals[-2]*.85
     if not facts['not_st'] or facts['years_dividend']<5 or cut or not facts['liquidity_pass'] or not facts['is_hs300']:
         return {'state':'FAIL','action':'EXIT_OR_REJECT'}

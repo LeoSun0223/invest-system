@@ -46,10 +46,15 @@ class F19ScoringTests(unittest.TestCase):
         self.assertEqual(score, 6 + 8 + 5)
 
     def test_active_policy_carries_the_scoring_flag(self):
+        # 断言的是「生效政策带着 v2 口径」，不是某个版本号被冻死；
+        # 1.9.3 自身作为历史快照单独钉住，避免以后每加一版就改测试。
         p = load_policy()
         self.assertEqual(p['f19_scoring'], 'same_sign_accel_v2')
-        self.assertEqual(p['effective_from'], '2026-11-24')
-        self.assertEqual(p['rule_version'], '1.9.3')
+        self.assertGreaterEqual(p['effective_from'], '2026-11-24')
+        frozen = load_policy('1.9.3')
+        self.assertEqual(frozen['effective_from'], '2026-11-24')
+        self.assertEqual(frozen['rule_version'], '1.9.3')
+        self.assertEqual(frozen['f19_scoring'], 'same_sign_accel_v2')
 
 
 class IncomeExitTests(unittest.TestCase):

@@ -3147,6 +3147,18 @@
         "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0,
+      "asof": "2026-10-31",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/pledge-20261124.json",
+        "sha256": "3ad81544350263e40381dc381ab291596b2e9e8756514c5df8c56e2668a5f58b",
+        "provider": "westock-mcp data_finsearch 检索到的 2026 三季报「前10名股东持股情况」表，质押、标记或冻结情况列；data_shareholder(2026-09-30) 提供前十大合计持股比例"
+      },
+      "basis": "report_top10_bound",
+      "note": "前十大股东合计 67.70% 且质押栏全部为「无」→ 全口径质押上界 32.30% < 50% 闸门；非 provider 实测值，属上界推断"
     }
   },
   "sh600010": {
@@ -4686,7 +4698,23 @@
         "not_st": true,
         "liquidity_pass": true,
         "is_hs300": true,
-        "industry": "煤炭"
+        "industry": "煤炭",
+        "yield_cross": {
+          "state": "OK",
+          "gap_pp": 0.0,
+          "ttm_window_pct": 3.95,
+          "forward_pct": 3.95,
+          "provider_pct": 3.95,
+          "price": 50.91,
+          "asof": "2026-11-24",
+          "ingested": "2026-11-24",
+          "source": {
+            "path": "backtest/raw/div-20261124.json",
+            "sha256": "be6ab121b7c1b6c54ff0023901e240a36695019a5c27d749bc128c582f9e36c4",
+            "provider": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价"
+          },
+          "forward_days": 90
+        }
       },
       "price_source": {
         "path": "staging/income-20261124.json",
@@ -5717,6 +5745,18 @@
         "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.0,
+      "asof": "2026-10-31",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/pledge-20261124.json",
+        "sha256": "3ad81544350263e40381dc381ab291596b2e9e8756514c5df8c56e2668a5f58b",
+        "provider": "westock-mcp data_finsearch 检索到的 2026 三季报「前10名股东持股情况」表，质押、标记或冻结情况列；data_shareholder(2026-09-30) 提供前十大合计持股比例"
+      },
+      "basis": "report_top10_bound",
+      "note": "前十大股东合计 68.91% 且质押栏全部为「无」→ 全口径质押上界 31.09% < 50% 闸门；非 provider 实测值，属上界推断"
     }
   },
   "sh603501": {
@@ -6861,7 +6901,23 @@
         "not_st": true,
         "liquidity_pass": true,
         "is_hs300": true,
-        "industry": "家电"
+        "industry": "家电",
+        "yield_cross": {
+          "state": "OK",
+          "gap_pp": 0.0,
+          "ttm_window_pct": 7.41,
+          "forward_pct": 7.41,
+          "provider_pct": 7.4,
+          "price": 40.5,
+          "asof": "2026-11-24",
+          "ingested": "2026-11-24",
+          "source": {
+            "path": "backtest/raw/div-20261124.json",
+            "sha256": "be6ab121b7c1b6c54ff0023901e240a36695019a5c27d749bc128c582f9e36c4",
+            "provider": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价"
+          },
+          "forward_days": 90
+        }
       },
       "price_source": {
         "path": "staging/income-20261124.json",
@@ -9854,7 +9910,23 @@
         "not_st": true,
         "liquidity_pass": true,
         "is_hs300": true,
-        "industry": "公用事业"
+        "industry": "公用事业",
+        "yield_cross": {
+          "state": "OK",
+          "gap_pp": 0.0,
+          "ttm_window_pct": 3.16,
+          "forward_pct": 3.16,
+          "provider_pct": 3.16,
+          "price": 31.64,
+          "asof": "2026-11-24",
+          "ingested": "2026-11-24",
+          "source": {
+            "path": "backtest/raw/div-20261124.json",
+            "sha256": "be6ab121b7c1b6c54ff0023901e240a36695019a5c27d749bc128c582f9e36c4",
+            "provider": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价"
+          },
+          "forward_days": 90
+        }
       },
       "price_source": {
         "path": "staging/income-20261124.json",
@@ -15867,7 +15939,23 @@
         "not_st": true,
         "liquidity_pass": true,
         "is_hs300": true,
-        "industry": "银行"
+        "industry": "银行",
+        "yield_cross": {
+          "state": "DIVERGENT",
+          "gap_pp": 2.45,
+          "ttm_window_pct": 1.65,
+          "forward_pct": 4.1,
+          "provider_pct": 1.65,
+          "price": 13.5,
+          "asof": "2026-11-24",
+          "ingested": "2026-11-24",
+          "source": {
+            "path": "backtest/raw/div-20261124.json",
+            "sha256": "be6ab121b7c1b6c54ff0023901e240a36695019a5c27d749bc128c582f9e36c4",
+            "provider": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价"
+          },
+          "forward_days": 90
+        }
       },
       "price_source": {
         "path": "staging/income-20261124.json",
@@ -16727,7 +16815,23 @@
         "not_st": true,
         "liquidity_pass": true,
         "is_hs300": true,
-        "industry": "银行"
+        "industry": "银行",
+        "yield_cross": {
+          "state": "OK",
+          "gap_pp": 0.0,
+          "ttm_window_pct": 3.01,
+          "forward_pct": 3.01,
+          "provider_pct": 3.01,
+          "price": 7.51,
+          "asof": "2026-11-24",
+          "ingested": "2026-11-24",
+          "source": {
+            "path": "backtest/raw/div-20261124.json",
+            "sha256": "be6ab121b7c1b6c54ff0023901e240a36695019a5c27d749bc128c582f9e36c4",
+            "provider": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价"
+          },
+          "forward_days": 90
+        }
       },
       "price_source": {
         "path": "staging/income-20261124.json",

@@ -6,6 +6,34 @@
 
 ---
 
+## 2026-11-24 · v1.9.4：收息首批真建卡 + 质押补充来源 + yield 交叉验证
+
+**类型**：M（三项都改变「买什么/买多少」，用户 2026-11-24 21:26 明确授权；政策 `policies/v1.9.4.json`，2026-11-25 生效，不追溯 11-24 已提交的计划）
+
+### 1. 收息首批不再只出预览（`runner.make_plan`）
+- `income_check` 判 `FIRST_5_PERCENT` 且 `income_size` 给出合法手数时，生成 `strategy=income` 的 READY 卡：止损 = 收盘×(1+买入成本)×(1−8%)，跳空线 3%，次日开盘按既有 pending 路径成交，成交后离开候选池转持仓组。
+- 被挡时把原因写进 `income_eligibility.card_blocked`（`INCOME_CARD_ALREADY_LIVE` / `INCOME_SIZE_ZERO` / `DAILY_NEW_LIMIT` / `income_size.reasons`），不再静默跳过。
+- 成交闸门改为 `income_check` 本身：**收息卡不看 F19、不看评分卡、不看均线**，避免通用闸门把收息池再污染一次。
+- 第二批仍只出 `order_preview`：加仓要 `allow_add` 语义，未验证前不开口子，写在 ⑬ 里。
+
+### 2. 质押主源为 null 时的补充来源（新增 `invest/pledge.py`、`invest pledge-fallback`）
+- 用定期报告「前十大股东质押栏」+ 合计持股比例推出**上界**：前十大持股 X% 且全部无质押 → 全口径质押 ≤ 100−X。
+- 只有上界 <50%（闸门值）才写 `pledge_pct=0`，事实带 `basis=report_top10_bound`、上界写进 note、来源带路径与 sha256。上界高于闸门就继续 UNKNOWN，**绝不写实测 0**。
+- 本轮落地 sh600009（上界 32.30%）、sh603369（上界 31.09%）；sh601607 未取到同口径原文，保持 UNKNOWN。
+
+### 3. yield 交叉验证（新增 `invest/income_cross.py`、`invest income-cross`）
+- 按除权日重算「窗口 365 天」与「窗口 + 未来 90 天」两个股息率。差值 >0.5pp（`yield_cross_gap_pp`）说明 provider 的 TTM 被除权日跨期压低。
+- 命中时 `income_check` 返回 `WAIT_YIELD_CROSS`：不建首批、**不累计低息天数**（否则 20 日减半倒计时会被窗口边界触发）。
+- 首个实证：南京银行 2026-11-24 窗口值 1.65%、前向 4.10%，差 2.45pp。原因是中期分红除权日 2026-11-25 在窗口外一天、2025-11-20 那次已滑出。5 只池内成员里其余 4 只重算值与 provider 一致（7.41/3.01/3.16/3.95），交叉验证本身没有引入噪声。
+- **不改写 `yield_ttm`**：provider 值仍是唯一门槛值，交叉值只做阻断与披露，等用户决定用哪个定义。
+
+### 4. 测试与部署
+- `tests/test_income_order.py` 新增 9 例：开关关掉必须一张卡都不出（证明没偷偷改 1.9.3 行为）、开卡带止损与金额、零手数要写 `card_blocked`、已有活卡不重复、上界低于/高于闸门两条路径、报告有质押时不写零、窗口假象可复现、DIVERGENT 时不计低息天数。全套 105 项通过。
+- `tests/test_rules_20261123.py` 的「生效政策带 v2 口径」改为断言当前政策 + 单独钉住 1.9.3 快照，不再随版本号失效。
+- `automations/daily.md` / `weekly.md` 同步后部署并读回，`deployment.json` 更新到 `2aa4d8cc…` / `5706e4aa…`；selfcheck 4/4 PASS。
+
+---
+
 ## 2026-11-19 · 止盈档位 A / 浮盈保护 B 对照回测（结论：都不改）
 
 **类型**：S（研究；`engine.py` 只加了一个默认休眠的钩子，未改任何生效阈值）

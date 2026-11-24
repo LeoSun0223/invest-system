@@ -1,0 +1,203 @@
+{
+ "captured": "2026-11-24",
+ "source": "westock-mcp data_dividend(years=6) + data_quote 2026-11-24 收盘价",
+ "codes": {
+  "sz000651": {
+   "price": 40.5,
+   "plans": [
+    {
+     "exDiviDate": "20260827",
+     "cashDiviRMB": "20.00"
+    },
+    {
+     "exDiviDate": "20260123",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20250829",
+     "cashDiviRMB": "20.00"
+    },
+    {
+     "exDiviDate": "20250515",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20240828",
+     "cashDiviRMB": "23.80"
+    },
+    {
+     "exDiviDate": "20230809",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20230227",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20220805",
+     "cashDiviRMB": "20.00"
+    },
+    {
+     "exDiviDate": "20220408",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20210823",
+     "cashDiviRMB": "30.00"
+    }
+   ]
+  },
+  "sh601009": {
+   "price": 13.5,
+   "plans": [
+    {
+     "exDiviDate": "20261125",
+     "cashDiviRMB": "3.31"
+    },
+    {
+     "exDiviDate": "20260615",
+     "cashDiviRMB": "2.23"
+    },
+    {
+     "exDiviDate": "20251120",
+     "cashDiviRMB": "3.06"
+    },
+    {
+     "exDiviDate": "20250623",
+     "cashDiviRMB": "1.99"
+    },
+    {
+     "exDiviDate": "20241101",
+     "cashDiviRMB": "3.46"
+    },
+    {
+     "exDiviDate": "20240614",
+     "cashDiviRMB": "5.37"
+    },
+    {
+     "exDiviDate": "20230621",
+     "cashDiviRMB": "5.34"
+    },
+    {
+     "exDiviDate": "20220617",
+     "cashDiviRMB": "4.62"
+    },
+    {
+     "exDiviDate": "20210604",
+     "cashDiviRMB": "3.93"
+    }
+   ]
+  },
+  "sh601988": {
+   "price": 7.51,
+   "plans": [
+    {
+     "exDiviDate": "20260710",
+     "cashDiviRMB": "1.17"
+    },
+    {
+     "exDiviDate": "20251211",
+     "cashDiviRMB": "1.09"
+    },
+    {
+     "exDiviDate": "20250425",
+     "cashDiviRMB": "1.22"
+    },
+    {
+     "exDiviDate": "20250123",
+     "cashDiviRMB": "1.21"
+    },
+    {
+     "exDiviDate": "20240717",
+     "cashDiviRMB": "2.36"
+    },
+    {
+     "exDiviDate": "20230717",
+     "cashDiviRMB": "2.32"
+    },
+    {
+     "exDiviDate": "20220715",
+     "cashDiviRMB": "2.21"
+    },
+    {
+     "exDiviDate": "20210604",
+     "cashDiviRMB": "1.97"
+    }
+   ]
+  },
+  "sh600900": {
+   "price": 31.64,
+   "plans": [
+    {
+     "exDiviDate": "20260717",
+     "cashDiviRMB": "7.90"
+    },
+    {
+     "exDiviDate": "20260212",
+     "cashDiviRMB": "2.10"
+    },
+    {
+     "exDiviDate": "20250718",
+     "cashDiviRMB": "7.33"
+    },
+    {
+     "exDiviDate": "20250124",
+     "cashDiviRMB": "2.10"
+    },
+    {
+     "exDiviDate": "20240719",
+     "cashDiviRMB": "8.20"
+    },
+    {
+     "exDiviDate": "20230721",
+     "cashDiviRMB": "8.53"
+    },
+    {
+     "exDiviDate": "20220721",
+     "cashDiviRMB": "8.15"
+    },
+    {
+     "exDiviDate": "20210716",
+     "cashDiviRMB": "7.00"
+    }
+   ]
+  },
+  "sh601088": {
+   "price": 50.91,
+   "plans": [
+    {
+     "exDiviDate": "20261026",
+     "cashDiviRMB": "9.80"
+    },
+    {
+     "exDiviDate": "20260713",
+     "cashDiviRMB": "10.30"
+    },
+    {
+     "exDiviDate": "20251110",
+     "cashDiviRMB": "9.80"
+    },
+    {
+     "exDiviDate": "20250707",
+     "cashDiviRMB": "22.60"
+    },
+    {
+     "exDiviDate": "20240708",
+     "cashDiviRMB": "22.60"
+    },
+    {
+     "exDiviDate": "20230705",
+     "cashDiviRMB": "25.50"
+    },
+    {
+     "exDiviDate": "20220711",
+     "cashDiviRMB": "25.40"
+    },
+    {
+     "exDiviDate": "20210712",
+     "cashDiviRMB": "18.10"
+    }
+   ]
+  }
+ }
+}
