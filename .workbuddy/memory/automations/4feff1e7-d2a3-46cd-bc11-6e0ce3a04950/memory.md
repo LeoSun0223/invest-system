@@ -137,6 +137,13 @@
 - selfcheck 4/4；check ok、errors=[]、UNKNOWN 仅 2（sh601607/sh603369 缺 pledge）。提交 30552bc，日报 signals/2026-11-23.md 14 节完整。
 - 待拍板：收息首批是否真下单、主题→核心是否必须当日 A、海控是否出池、F19 是否加 ROE<0 否决。
 
+## 2026-11-24 夜间 · v1.9.4（下一次运行必须知道）
+- 政策 **1.9.4 / 2026-11-25 生效**（state 仍是 1.9.3，policy-status 显示 historical 属正常）：①收息首批在 `FIRST_5_PERCENT` 且手数合法时**生成 strategy=income 的 READY 卡**（止损=收盘×(1+成本)×0.92，跳空 3%，次日开盘成交），被挡时读 `income_eligibility.card_blocked`；②质押主源 null 可用 `invest pledge-fallback` 走定期报告上界，仅上界<50% 才写 0；③plan 前除 `income-refresh` 还要跑 `invest income-cross`，两口径差>0.5pp 挂 `WAIT_YIELD_CROSS`，当日不建首批、**不计低息天数**（20 日减半倒计时不能被窗口边界触发）。
+- 11-25 首个预期动作：格力 7.40% 出 `I…` 卡，11-26 开盘成交。若没出卡，先看 card_blocked 再看 income_size 的 reasons，不要手改。
+- 质押 UNKNOWN 由 3 只降到 1 只（601607 仍缺同口径原文）。check 的 `ready_for_business_writes` 仍会是 false，原因只有这一只。
+- 南京银行 yield：1.65% 是除权日跨窗口的假象，前向 4.10%；两个数字都要写进日报 ⑨，等用户定用哪个定义。
+- 两份自动化正文已部署读回（daily 2aa4d8cc / weekly 5706e4aa），selfcheck 4/4。提交 49e8638。
+
 ## 2026-11-24（周二）——v1.9.3 生效首日，A=2 全被闸门挡下
 - 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-24 收 4.033）。取数 313/313，4 批 80/80/80/73，limit=25，8 代理按 `batchN=代理(2N-1)+代理(2N)` 派活、统一 `[{"code","rows"}]`，逐批 set 全等、唯一 313、无串批；当日 amount/exchange 零缺口，流动性 313 PASS，无 QFQ_REBASE。抽检 5 只逐字段一致。
 - A=2 均新面孔：sh600009 上海机场 F19=6（净利增速不及上期，只拿营收 6 分）但 **pledge provider null → UNKNOWN**；sh600011 华能国际 F19=0 → **FAIL**，直接 rejected。0 建卡 0 成交，formal_A 分母 +2。
