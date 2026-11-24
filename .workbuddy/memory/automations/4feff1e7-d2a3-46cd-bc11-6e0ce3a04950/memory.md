@@ -137,6 +137,19 @@
 - selfcheck 4/4；check ok、errors=[]、UNKNOWN 仅 2（sh601607/sh603369 缺 pledge）。提交 30552bc，日报 signals/2026-11-23.md 14 节完整。
 - 待拍板：收息首批是否真下单、主题→核心是否必须当日 A、海控是否出池、F19 是否加 ROE<0 否决。
 
+## 2026-11-24（周二）——v1.9.3 生效首日，A=2 全被闸门挡下
+- 无维护锁；交易日成立（日历 isTrading=true + 510300 最后一根=11-24 收 4.033）。取数 313/313，4 批 80/80/80/73，limit=25，8 代理按 `batchN=代理(2N-1)+代理(2N)` 派活、统一 `[{"code","rows"}]`，逐批 set 全等、唯一 313、无串批；当日 amount/exchange 零缺口，流动性 313 PASS，无 QFQ_REBASE。抽检 5 只逐字段一致。
+- A=2 均新面孔：sh600009 上海机场 F19=6（净利增速不及上期，只拿营收 6 分）但 **pledge provider null → UNKNOWN**；sh600011 华能国际 F19=0 → **FAIL**，直接 rejected。0 建卡 0 成交，formal_A 分母 +2。
+- 换池 4：600803/601398 收件箱→主题（贴近MA20 连续2日）；300122（按 11-23 预告 F19 8→0）与 600011 → rejected。三池 8/7/21，收息 5，rejected 23。核心池今日无回踩，升池 0。
+- 收息 5/5 刷新（ledger 29 行/5 日）；格力 7.40% `FIRST_5_PERCENT` 仍**只出 order_preview 不建卡（第 4 日）**；南京银行 1.65%（3年中位数 7.23）口径异常第 5 日，low_days=3。
+- 净值 100,971.30（现金 76,864.30，仓位 23.88%）；对 510300 10 日 +3.438pp，20 日窗口未成立。真实 ETF −36.76%（513850 涨 3.86% 拉回）。
+- 云端 4 次写操作（2 move 19→18、1 move 19→2、1 add→19），逐组代码集合读回全等，sync-ack `verified`（hash 2911a0da…）。`outbox.notes` 空。
+- selfcheck 4/4 PASS；check ok、errors=[]，但 `ready_for_business_writes=false` —— 唯一原因是 3 只 pledge UNKNOWN（600009/601607/603369）。
+- **本日修复**：本地 `daily.md`（11-23 加了「收息备注须写入并读回」）云端未部署，view 读回确认缺句 → 已补部署 + 读回 + 更新 `deployment.json`（sha a667d707）。同时记录 selfcheck 盲区：prompt_hashes 只比 deployment 记录，不比云端正文。
+- 坑：`tool_label risk_st` 回调快照日落后一天（查 11-24 返回 11-23 名单 195 只）；新面孔事实链必须补跑 `fact_expiry.backfill(write=True)`，否则判 stale。
+- 提交 bb8aa2e，日报 signals/2026-11-24.md 14 节完整。
+- 待拍板：收息首批是否真下单、pledge 缺数如何处理（3 只）、南京银行 yield 换源、shadow entry_gaps 15。
+
 ## 2026-11-23 收盘后规则变更（下一次运行必须知道）
 - 政策 v1.9.3，2026-11-24 生效：F19 净利加速 +8 要求上一报告期同比非负。旧口径 19 分的持仓卡现在是 11 分，仍 PASS；sz300122 智飞生物 8→0 → FAIL，11-24 的 plan 会把它从收件箱移到 rejected。
 - 收息池：`income_check` FAIL 且未持仓会自动出池（`pools.income_exits`，make_plan 已内嵌）。收息池现有 5 只（格力/南京/中行/长电/神华）。同日修补用 `python3 -m invest income-exit`。
