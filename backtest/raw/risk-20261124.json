@@ -1,0 +1,104 @@
+{
+ "captured": "2026-11-24",
+ "provider": "westock-mcp tool_label(names=risk_st,risk_delisting) date=2026-11-24 + data_risk(codes=sh600009,sh600011 types=pledge,unlock,lawsuit) + data_finance(balance, 2026-09-30)",
+ "note": "ST 名单快照日 2026-11-23，共 195 只；退市整理期名单 2026-11-12，共 1 只（sz002731 萃华退），均未命中池内与新面孔。sh600009 pledge provider 返回 null，不写零；unlock 无未来 90 日记录按 0 记。商誉=GoodWill/SEWithoutMI，sh600009 资产负债表无商誉行记 0 并附 note。",
+ "labels": {
+  "st": {
+   "endpoint": "tool_label names=risk_st asset=stock date=2026-11-24",
+   "date": "2026-11-23",
+   "total": 195,
+   "hit": []
+  },
+  "delisting": {
+   "endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-24",
+   "date": "2026-11-12",
+   "total": 1,
+   "hit": []
+  }
+ },
+ "checked_labels": [
+  "sh510300",
+  "sh510500",
+  "sh512880",
+  "sh513050",
+  "sh513180",
+  "sh513850",
+  "sh515880",
+  "sh518880",
+  "sh563360",
+  "sh588000",
+  "sh588200",
+  "sh600009",
+  "sh600011",
+  "sh600036",
+  "sh600233",
+  "sh600276",
+  "sh600309",
+  "sh600406",
+  "sh600674",
+  "sh600803",
+  "sh600900",
+  "sh601009",
+  "sh601077",
+  "sh601088",
+  "sh601138",
+  "sh601288",
+  "sh601328",
+  "sh601398",
+  "sh601607",
+  "sh601658",
+  "sh601988",
+  "sh601998",
+  "sh603259",
+  "sh603369",
+  "sh603501",
+  "sh603893",
+  "sh605117",
+  "sh688041",
+  "sh688072",
+  "sz000333",
+  "sz000651",
+  "sz002028",
+  "sz002050",
+  "sz002142",
+  "sz002371",
+  "sz002463",
+  "sz002475",
+  "sz159326",
+  "sz159516",
+  "sz300014",
+  "sz300122",
+  "sz300760",
+  "sz300832"
+ ],
+ "pledge": {
+  "sh600011": {
+   "value": 0.28,
+   "asof": "2026-11-24"
+  }
+ },
+ "unlock": {
+  "sh600009": {
+   "value": 0.0,
+   "asof": "2026-11-24",
+   "note": "no_unlock_record_within_90d"
+  },
+  "sh600011": {
+   "value": 0.0,
+   "asof": "2026-11-24",
+   "note": "no_unlock_record_within_90d"
+  }
+ },
+ "goodwill": {
+  "sh600009": {
+   "value": 0.0,
+   "asof": "2026-10-31",
+   "note": "balance_sheet_has_no_goodwill_line"
+  },
+  "sh600011": {
+   "value": 7.9862,
+   "asof": "2026-10-28",
+   "note": "GoodWill 11457593727 / SEWithoutMI 143465679154, 报告期 2026-09-30; asof=披露日"
+  }
+ }
+}

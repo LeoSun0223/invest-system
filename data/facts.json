@@ -3079,9 +3079,10 @@
       "basis": "quarterly",
       "asof": "2026-10-31",
       "report_period": "2026-09-30",
+      "ingested": "2026-10-31",
       "source": {
-        "path": "backtest/raw/fin-f1.json",
-        "sha256": "a311ff0a6225a13dc3df88f1ae4d546e0cd48992ea47ba5c389d844411f5d885"
+        "path": "backtest/raw/fin-income-20261124.json",
+        "sha256": "7d081cba6150f83c5e8b5d7b65f5c219fe46624116d72cc22486d5cfe1c81376"
       },
       "components": {
         "revenue_growth_q": 5.9232,
@@ -3091,28 +3092,61 @@
         "previous_report_period": "2026-06-30"
       },
       "expires": "2027-04-30",
-      "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-31"
+      "expiry_basis": "statutory_report_deadline"
     },
     "logic": {
       "npg": 9.83,
       "roe_ttm": 5.4433,
       "asof": "2026-10-31",
+      "ingested": "2026-10-31",
       "source": {
-        "path": "backtest/raw/fin-f1.json",
-        "sha256": "a311ff0a6225a13dc3df88f1ae4d546e0cd48992ea47ba5c389d844411f5d885"
-      },
-      "ingested": "2026-10-31"
+        "path": "backtest/raw/fin-income-20261124.json",
+        "sha256": "7d081cba6150f83c5e8b5d7b65f5c219fe46624116d72cc22486d5cfe1c81376"
+      }
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.0,
+      "asof": "2026-10-31",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_goodwill",
+      "note": "balance_sheet_has_no_goodwill_line",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600010": {
@@ -3743,11 +3777,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -3777,8 +3811,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -3835,11 +3869,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -3861,8 +3895,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -4019,11 +4053,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -4045,8 +4079,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -4147,11 +4181,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -4193,8 +4227,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -4568,11 +4602,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -4581,8 +4615,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -4621,8 +4655,8 @@
       "ingested": "2026-10-24"
     },
     "income": {
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -4647,7 +4681,7 @@
           2.26,
           3.24
         ],
-        "yield_ttm": 3.94,
+        "yield_ttm": 3.95,
         "three_year_yield_median": 8.0,
         "not_st": true,
         "liquidity_pass": true,
@@ -4655,8 +4689,8 @@
         "industry": "煤炭"
       },
       "price_source": {
-        "path": "staging/income-20261123.json",
-        "sha256": "34bc0121cff3154ef33581a9f837b7d4f913da20133abe25c54f976d14ab8ffd"
+        "path": "staging/income-20261124.json",
+        "sha256": "659b7b9cb572a7ed0e5319244068e441d42252e022c2ae1de94d0acf820f53bd"
       }
     }
   },
@@ -4784,11 +4818,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -4821,8 +4855,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-19",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -5642,11 +5676,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5679,8 +5713,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-19",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -5718,11 +5752,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5765,8 +5799,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-19",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -5804,11 +5838,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5828,8 +5862,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -5891,11 +5925,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5915,8 +5949,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -6167,11 +6201,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -6201,8 +6235,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -6533,11 +6567,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -6567,8 +6601,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -6744,11 +6778,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -6769,8 +6803,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -6796,8 +6830,8 @@
       "ingested": "2026-11-15"
     },
     "income": {
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -6822,7 +6856,7 @@
           2.38,
           3.0
         ],
-        "yield_ttm": 7.37,
+        "yield_ttm": 7.4,
         "three_year_yield_median": 6.2,
         "not_st": true,
         "liquidity_pass": true,
@@ -6830,8 +6864,8 @@
         "industry": "家电"
       },
       "price_source": {
-        "path": "staging/income-20261123.json",
-        "sha256": "34bc0121cff3154ef33581a9f837b7d4f913da20133abe25c54f976d14ab8ffd"
+        "path": "staging/income-20261124.json",
+        "sha256": "659b7b9cb572a7ed0e5319244068e441d42252e022c2ae1de94d0acf820f53bd"
       }
     }
   },
@@ -7332,11 +7366,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -7356,8 +7390,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -7646,11 +7680,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -7683,8 +7717,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -8111,11 +8145,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -8157,8 +8191,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -8287,11 +8321,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123-newfaces.json",
-        "sha256": "8bccaa82a9e0d4daaa678b2c8876cd623e9e0a1c2d42457fc9e0ff440d2e5e29"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -8334,8 +8368,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-23",
       "source": {
-        "path": "backtest/raw/risk-20261123-newfaces.json",
-        "sha256": "8bccaa82a9e0d4daaa678b2c8876cd623e9e0a1c2d42457fc9e0ff440d2e5e29"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -8751,11 +8785,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -8785,8 +8819,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -9089,11 +9123,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -9135,8 +9169,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -9737,11 +9771,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -9750,8 +9784,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -9789,8 +9823,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -9815,7 +9849,7 @@
           0.82,
           0.943
         ],
-        "yield_ttm": 3.19,
+        "yield_ttm": 3.16,
         "three_year_yield_median": 3.47,
         "not_st": true,
         "liquidity_pass": true,
@@ -9823,8 +9857,8 @@
         "industry": "公用事业"
       },
       "price_source": {
-        "path": "staging/income-20261123.json",
-        "sha256": "34bc0121cff3154ef33581a9f837b7d4f913da20133abe25c54f976d14ab8ffd"
+        "path": "staging/income-20261124.json",
+        "sha256": "659b7b9cb572a7ed0e5319244068e441d42252e022c2ae1de94d0acf820f53bd"
       }
     }
   },
@@ -10295,11 +10329,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -10341,8 +10375,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -10891,11 +10925,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -10937,8 +10971,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -11228,11 +11262,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -11252,8 +11286,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -12512,11 +12546,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -12558,8 +12592,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -12996,11 +13030,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -13020,8 +13054,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -13125,11 +13159,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -13171,8 +13205,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -14008,11 +14042,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -14054,8 +14088,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -14192,9 +14226,10 @@
       "basis": "quarterly",
       "asof": "2026-10-28",
       "report_period": "2026-09-30",
+      "ingested": "2026-10-28",
       "source": {
-        "path": "backtest/raw/fin-f8.json",
-        "sha256": "2053e929f4d8f23adc077d97424723bc84080d18396c238e6c17f2bc08670d9d"
+        "path": "backtest/raw/fin-income-20261124.json",
+        "sha256": "7d081cba6150f83c5e8b5d7b65f5c219fe46624116d72cc22486d5cfe1c81376"
       },
       "components": {
         "revenue_growth_q": -3.2871,
@@ -14204,28 +14239,71 @@
         "previous_report_period": "2026-06-30"
       },
       "expires": "2027-04-30",
-      "expiry_basis": "statutory_report_deadline",
-      "ingested": "2026-10-28"
+      "expiry_basis": "statutory_report_deadline"
     },
     "logic": {
       "npg": -77.84,
       "roe_ttm": 5.1516,
       "asof": "2026-10-28",
+      "ingested": "2026-10-28",
       "source": {
-        "path": "backtest/raw/fin-f8.json",
-        "sha256": "2053e929f4d8f23adc077d97424723bc84080d18396c238e6c17f2bc08670d9d"
-      },
-      "ingested": "2026-10-28"
+        "path": "backtest/raw/fin-income-20261124.json",
+        "sha256": "7d081cba6150f83c5e8b5d7b65f5c219fe46624116d72cc22486d5cfe1c81376"
+      }
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.28,
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_pledge"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 7.9862,
+      "asof": "2026-10-28",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 11457593727 / SEWithoutMI 143465679154, 报告期 2026-09-30; asof=披露日",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600019": {
@@ -14991,11 +15069,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15037,8 +15115,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -15531,11 +15609,11 @@
   "sh600036": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15577,8 +15655,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -15676,11 +15754,11 @@
   "sh601009": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15689,8 +15767,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -15758,8 +15836,8 @@
       "ingested": "2026-10-29"
     },
     "income": {
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -15784,7 +15862,7 @@
           0.883,
           0.505
         ],
-        "yield_ttm": 1.66,
+        "yield_ttm": 1.65,
         "three_year_yield_median": 7.23,
         "not_st": true,
         "liquidity_pass": true,
@@ -15792,8 +15870,8 @@
         "industry": "银行"
       },
       "price_source": {
-        "path": "staging/income-20261123.json",
-        "sha256": "34bc0121cff3154ef33581a9f837b7d4f913da20133abe25c54f976d14ab8ffd"
+        "path": "staging/income-20261124.json",
+        "sha256": "659b7b9cb572a7ed0e5319244068e441d42252e022c2ae1de94d0acf820f53bd"
       }
     }
   },
@@ -15812,11 +15890,11 @@
   "sh601077": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15846,8 +15924,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -15958,11 +16036,11 @@
   "sh601288": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15992,8 +16070,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16067,11 +16145,11 @@
   "sh601328": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16101,8 +16179,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16177,11 +16255,11 @@
   "sh601398": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16211,8 +16289,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16299,11 +16377,11 @@
   "sh601658": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16325,8 +16403,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16536,11 +16614,11 @@
   "sh601988": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16549,8 +16627,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16618,8 +16696,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-24",
+      "ingested": "2026-11-24",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -16644,7 +16722,7 @@
           0.236,
           0.352
         ],
-        "yield_ttm": 3.06,
+        "yield_ttm": 3.01,
         "three_year_yield_median": 4.29,
         "not_st": true,
         "liquidity_pass": true,
@@ -16652,8 +16730,8 @@
         "industry": "银行"
       },
       "price_source": {
-        "path": "staging/income-20261123.json",
-        "sha256": "34bc0121cff3154ef33581a9f837b7d4f913da20133abe25c54f976d14ab8ffd"
+        "path": "staging/income-20261124.json",
+        "sha256": "659b7b9cb572a7ed0e5319244068e441d42252e022c2ae1de94d0acf820f53bd"
       }
     }
   },
@@ -16672,11 +16750,11 @@
   "sh601998": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16718,8 +16796,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16793,11 +16871,11 @@
   "sz002142": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16839,8 +16917,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -16901,11 +16979,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16914,8 +16992,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -16934,11 +17012,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16947,8 +17025,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -16967,11 +17045,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -16980,8 +17058,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -17000,11 +17078,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -17013,8 +17091,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -17033,11 +17111,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -17046,8 +17124,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -17066,11 +17144,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_st"
     },
@@ -17079,8 +17157,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -17411,6 +17489,160 @@
       "source": {
         "path": "backtest/raw/risk-20261123.json",
         "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh513850": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh515880": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh518880": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh588000": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sh588200": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sz159326": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_delisting"
+    }
+  },
+  "sz159516": {
+    "not_st": {
+      "value": true,
+      "asof": "2026-11-23",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
+      },
+      "basis": "provider_label_absent_st"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-24",
+      "source": {
+        "path": "backtest/raw/risk-20261124.json",
+        "sha256": "8b0c00fd493e9b304181d4767511978a5554f6d8a9641c868981a4f7b2f6e894"
       },
       "basis": "provider_label_absent_delisting"
     }

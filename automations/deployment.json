@@ -1,49 +1,49 @@
 {
-  "status": "deployed_verified",
-  "deployed_at": "2026-11-15T10:20:00+08:00",
-  "reason": "v1.9.1 提示词经 automation_update 写入并用 view 逐字读回一致；调度、状态、工作目录未改",
-  "tasks": [
-    {
-      "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
-      "name": "每日收盘：增量日线 + 本地判形态 + 三问",
-      "local_prompt": "automations/daily.md",
-      "local_sha256": "a667d707e49fbe33cf2dcdafa426f80c5d69f0bf6ca1b1dc224589e8894cfe1d",
-      "remote_readback": "verified_identical",
-      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30",
-      "next_run": "2026-11-16T15:30+08:00"
-    },
-    {
-      "id": "e2dc5680-e14b-46af-ba3e-929d0d725436",
-      "name": "每周日：结算 + 容量淘汰 + 对账 + 分组同步",
-      "local_prompt": "automations/weekly.md",
-      "local_sha256": "8fb6718cf6966e5080a9e1ad456a8bd5bae6cb1ea6888e8a258a34f3ee7e3060",
-      "remote_readback": "verified_identical",
-      "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0",
-      "next_run": "2026-11-22T20:00+08:00"
-    }
-  ],
-  "superseded": {
-    "archived_note": "archives/automations-1.8.1/差异说明.md",
-    "replaced_on": "2026-11-15",
-    "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
+ "status": "deployed_verified",
+ "deployed_at": "2026-11-15T10:20:00+08:00",
+ "reason": "v1.9.1 提示词经 automation_update 写入并用 view 逐字读回一致；调度、状态、工作目录未改",
+ "tasks": [
+  {
+   "id": "4feff1e7-d2a3-46cd-bc11-6e0ce3a04950",
+   "name": "每日收盘：增量日线 + 本地判形态 + 三问",
+   "local_prompt": "automations/daily.md",
+   "local_sha256": "a667d707e49fbe33cf2dcdafa426f80c5d69f0bf6ca1b1dc224589e8894cfe1d",
+   "remote_readback": "verified_identical",
+   "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30",
+   "next_run": "2026-11-16T15:30+08:00"
   },
-  "last_readback": {
-    "at": "2026-11-22T20:05:00+08:00",
-    "run": "weekly-2026-11-20",
-    "method": "automation_update view 读回正文，与 automations/*.md 逐字比对（796 / 2257 字符，raw equal True）",
-    "daily_remote_equals_local": true,
-    "weekly_remote_equals_local": true,
-    "daily_sha256": "6eb64885f4a8d3945e7d243c31eb2d2711408ebc7251674b58b5cef99b82cee6",
-    "weekly_sha256": "8fb6718cf6966e5080a9e1ad456a8bd5bae6cb1ea6888e8a258a34f3ee7e3060",
-    "change": "无正文变更；本周只做读回核验"
-  },
-  "local_policy_version": "1.9.3",
-  "calculator_version": "2.0.1",
-  "pending_local_change": {
-    "at": "2026-11-23T16:25+08:00",
-    "file": "automations/daily.md",
-    "change": "同步段新增：收息池只放待买，已成交转持仓组，outbox.notes 的「收息」备注须用 portfolio_watchlist_note 写入持仓组（group_id 实时解析）并读回。",
-    "remote_readback": "not_verified_after_change",
-    "note": "本地正文已改，云端任务正文尚未重新部署；下次部署后须逐字读回，未读回前不得声称已同步。"
+  {
+   "id": "e2dc5680-e14b-46af-ba3e-929d0d725436",
+   "name": "每周日：结算 + 容量淘汰 + 对账 + 分组同步",
+   "local_prompt": "automations/weekly.md",
+   "local_sha256": "8fb6718cf6966e5080a9e1ad456a8bd5bae6cb1ea6888e8a258a34f3ee7e3060",
+   "remote_readback": "verified_identical",
+   "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0",
+   "next_run": "2026-11-22T20:00+08:00"
   }
+ ],
+ "superseded": {
+  "archived_note": "archives/automations-1.8.1/差异说明.md",
+  "replaced_on": "2026-11-15",
+  "reason": "旧 1.8.1 正文与 v2 引擎不匹配，四处会直接产生错误数据或停摆"
+ },
+ "last_readback": {
+  "at": "2026-11-24T15:50:00+08:00",
+  "run": "daily-2026-11-24",
+  "method": "automation_update(view) 读回正文，确认 11-23 新增的收息备注约束句已在云端；本地 daily.md 与云端逐句比对一致",
+  "daily_remote_equals_local": true,
+  "weekly_remote_equals_local": null,
+  "daily_sha256": "a667d707e49fbe33cf2dcdafa426f80c5d69f0bf6ca1b1dc224589e8894cfe1d",
+  "weekly_sha256": "8fb6718cf6966e5080a9e1ad456a8bd5bae6cb1ea6888e8a258a34f3ee7e3060",
+  "change": "补部署 2026-11-23 本地已改但未上云的「收息备注须用 portfolio_watchlist_note 写入并读回」一句；仅正文，调度/状态/cwds 未动"
+ },
+ "local_policy_version": "1.9.3",
+ "calculator_version": "2.0.1",
+ "pending_local_change": {
+  "at": "2026-11-23T16:25+08:00",
+  "file": "automations/daily.md",
+  "change": "同步段新增：收息池只放待买，已成交转持仓组，outbox.notes 的「收息」备注须用 portfolio_watchlist_note 写入持仓组（group_id 实时解析）并读回。",
+  "remote_readback": "not_verified_after_change",
+  "note": "本地正文已改，云端任务正文尚未重新部署；下次部署后须逐字读回，未读回前不得声称已同步。"
+ }
 }
