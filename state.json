@@ -62,52 +62,60 @@
     }
   },
   "income_review": {
-    "last_date": "2026-11-18",
-    "data_date": "2026-11-18",
-    "source": "data_quote.dividend_ratio_ttm（每只单独取，含历史年末值）",
-    "note": "§4.10 每日刷新股息率。口径：yield=近12个月已除权每股派现÷收盘；3年中位数取2023/2024/2025年末 dividend_ratio_ttm 的中位数。",
+    "last_date": "2026-11-25",
+    "data_date": "2026-11-25",
+    "source": "data/facts.json 的 income facts（income-refresh 自动重算，勿手改）",
+    "note": "只反映输入侧门槛（yield/3年中位数/分红连续性/ST/流动性/沪深300/交叉验证差）；买什么、买多少看 state.income[].income_eligibility，动作不在这里复制",
     "result": [
-      {
-        "code": "sh601988",
-        "name": "中国银行",
-        "div_ttm": 3.08,
-        "median_3y": 4.29,
-        "verdict": "低于3.3%准入线"
-      },
       {
         "code": "sz000651",
         "name": "格力电器",
-        "div_ttm": 7.35,
+        "yield_ttm": 7.35,
         "median_3y": 6.2,
-        "verdict": "达标首批5%"
+        "min_yield": 3.3,
+        "cross_gap_pp": 0.0,
+        "asof": "2026-11-25",
+        "verdict": "PASS"
       },
       {
         "code": "sh601009",
         "name": "南京银行",
-        "div_ttm": 3.99,
+        "yield_ttm": 4.25,
         "median_3y": 7.23,
-        "verdict": "低于自身3年中位数"
+        "min_yield": 3.3,
+        "cross_gap_pp": 0.0,
+        "asof": "2026-11-25",
+        "verdict": "WAIT_BELOW_MEDIAN"
+      },
+      {
+        "code": "sh601988",
+        "name": "中国银行",
+        "yield_ttm": 3.02,
+        "median_3y": 4.29,
+        "min_yield": 3.3,
+        "cross_gap_pp": 0.0,
+        "asof": "2026-11-25",
+        "verdict": "WAIT_BELOW_MIN_YIELD"
       },
       {
         "code": "sh600900",
         "name": "长江电力",
-        "div_ttm": 3.26,
+        "yield_ttm": 3.13,
         "median_3y": 3.47,
-        "verdict": "低于3.3%准入线"
+        "min_yield": 3.3,
+        "cross_gap_pp": 0.0,
+        "asof": "2026-11-25",
+        "verdict": "WAIT_BELOW_MIN_YIELD"
       },
       {
         "code": "sh601088",
         "name": "中国神华",
-        "div_ttm": 3.97,
+        "yield_ttm": 3.88,
         "median_3y": 8.0,
-        "verdict": "低于自身3年中位数"
-      },
-      {
-        "code": "sh601919",
-        "name": "中远海控",
-        "div_ttm": 4.96,
-        "median_3y": 10.47,
-        "verdict": "FILTER_5Y"
+        "min_yield": 3.3,
+        "cross_gap_pp": 0.0,
+        "asof": "2026-11-25",
+        "verdict": "WAIT_BELOW_MEDIAN"
       }
     ]
   },

@@ -70,6 +70,40 @@ class IncomeRefreshTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply(src, '2026-11-18', root=root)
 
+    def test_review_block_is_rebuilt_from_todays_facts(self):
+        """income_review 曾是手写死数据（还留着已出池的中远海控），必须是导出块。"""
+        with tempfile.TemporaryDirectory() as t:
+            root = scaffold(t)
+            state = json.loads((root / 'state.json').read_text())
+            state['income_review'] = {'last_date': '2026-11-01',
+                                      'result': [{'code': 'sh601919', 'verdict': 'FILTER_5Y'}]}
+            (root / 'state.json').write_text(json.dumps(state))
+            facts = json.loads((root / 'data/facts.json').read_text())
+            full = {'years_dividend': 6, 'dividend_totals': [1.0, 1.0, 1.0], 'not_st': True,
+                    'liquidity_pass': True, 'is_hs300': True, 'industry': '银行',
+                    'yield_cross': {'state': 'OK', 'gap_pp': 0.0}}
+            facts['sh601988']['income']['facts'] = {**full, 'yield_ttm': 1.0, 'three_year_yield_median': 4.0}
+            facts['sz000651']['income']['facts'] = {**full, 'yield_ttm': 1.0, 'three_year_yield_median': 6.0}
+            (root / 'data/facts.json').write_text(json.dumps(facts))
+            src = capture(root, {'sh601988': {'price': 7.34, 'dividend_ratio_ttm': 3.5},
+                                 'sz000651': {'price': 40.75, 'dividend_ratio_ttm': 7.35}})
+            out = apply(src, '2026-11-18', root=root)
+            block = json.loads((root / 'state.json').read_text())['income_review']
+            self.assertEqual([r['code'] for r in block['result']], ['sh601988', 'sz000651'])
+            self.assertEqual(block['last_date'], '2026-11-18')
+            self.assertEqual(block['result'][0]['verdict'], 'WAIT_BELOW_MEDIAN')
+            self.assertEqual(block['result'][1]['verdict'], 'PASS')
+            self.assertEqual(out['review'], {'sh601988': 'WAIT_BELOW_MEDIAN', 'sz000651': 'PASS'})
+
+    def test_dry_run_does_not_touch_state(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = scaffold(t)
+            before = (root / 'state.json').read_text()
+            src = capture(root, {'sh601988': {'price': 7.34, 'dividend_ratio_ttm': 3.08},
+                                 'sz000651': {'price': 40.75, 'dividend_ratio_ttm': 7.35}})
+            apply(src, '2026-11-18', root=root, write=False)
+            self.assertEqual((root / 'state.json').read_text(), before)
+
 
 if __name__ == '__main__':
     unittest.main()

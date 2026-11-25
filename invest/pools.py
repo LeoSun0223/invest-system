@@ -1,5 +1,9 @@
 from .calendar import elapsed
 
+# 收息准入的绝对下限。income_check 与 income_refresh 的 review 镜像共用同一个常数，
+# 避免两处各写 3.3 后其中一处改了口径而另一处不动。
+MIN_YIELD=3.3
+
 def classify(item, row, day, calendar, eligibility, history=()):
     """Price tier and admissibility are separate. Core may wait for today's A."""
     first=item.get('first_seen') or item.get('inbox_first_seen_date')
@@ -52,7 +56,7 @@ def income_check(facts, yields, day, calendar, first_fill=None, low_days=0, seco
         streak+=1
     if streak>=40:return {'state':'PASS','action':'EXIT','low_days':streak}
     if streak>=20:return {'state':'PASS','action':'HALVE','low_days':streak}
-    passes=facts['yield_ttm']>=3.3 and facts['yield_ttm']>=facts['three_year_yield_median']
+    passes=facts['yield_ttm']>=MIN_YIELD and facts['yield_ttm']>=facts['three_year_yield_median']
     action='WAIT'
     if passes:action='HOLD_FULL' if second_fill else 'SECOND_5_PERCENT' if first_fill and elapsed(first_fill,day,calendar)>=20 else 'FIRST_5_PERCENT' if not first_fill else 'WAIT_SECOND'
     return {'state':'PASS','action':action,'low_days':streak}

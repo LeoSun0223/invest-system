@@ -10,9 +10,58 @@ from pathlib import Path
 import json
 import os
 
-from .io import ROOT, read_json, atomic_json, digest
+from .io import ROOT, read_json, atomic_json, digest, assert_writable
+from .pools import MIN_YIELD
 
 MIN_SANE, MAX_SANE = 0.0, 50.0
+
+# 与 pools.income_check 的 required 同源：缺任何一项都是 UNKNOWN，不是 FAIL。
+REQUIRED = ('years_dividend', 'dividend_totals', 'yield_ttm', 'three_year_yield_median',
+            'not_st', 'liquidity_pass', 'is_hs300', 'industry')
+
+REVIEW_SOURCE = 'data/facts.json 的 income facts（income-refresh 自动重算，勿手改）'
+REVIEW_NOTE = ('只反映输入侧门槛（yield/3年中位数/分红连续性/ST/流动性/沪深300/交叉验证差）；'
+               '买什么、买多少看 state.income[].income_eligibility，动作不在这里复制')
+
+
+def review(state, facts, day):
+    """Derive state.income_review from today's facts.
+
+    The block used to be hand-written and rotted: the 2026-11-18 copy still listed
+    中远海控 after it left the pool and quoted yields five sessions old. It is a
+    mirror of inputs only — duplicating buy actions here would just create a second
+    version of income_check that can disagree with the real one.
+    """
+    rows = []
+    for item in state.get('income', []):
+        code = item['code'] if isinstance(item, dict) else item
+        name = item.get('name') if isinstance(item, dict) else None
+        entry = (facts.get(code) or {}).get('income') or {}
+        f = entry.get('facts') or {}
+        y, med = f.get('yield_ttm'), f.get('three_year_yield_median')
+        totals = f.get('dividend_totals') if isinstance(f.get('dividend_totals'), list) else []
+        cross = f.get('yield_cross') or {}
+        cut = len(totals) >= 3 and totals[-2] < totals[-3] * .85 and totals[-1] < totals[-2] * .85
+        missing = [k for k in REQUIRED if f.get(k) is None]
+        if missing:
+            verdict = 'UNKNOWN'
+        elif cross.get('state') == 'DIVERGENT':
+            verdict = 'WAIT_YIELD_CROSS'
+        elif (f.get('not_st') is False or (f.get('years_dividend') or 0) < 5
+              or f.get('liquidity_pass') is False or f.get('is_hs300') is False or cut):
+            verdict = 'FAIL_INPUT'
+        elif y < MIN_YIELD:
+            verdict = 'WAIT_BELOW_MIN_YIELD'
+        elif y < med:
+            verdict = 'WAIT_BELOW_MEDIAN'
+        else:
+            verdict = 'PASS'
+        rows.append({'code': code, 'name': name, 'yield_ttm': y, 'median_3y': med,
+                     'min_yield': MIN_YIELD, 'cross_gap_pp': cross.get('gap_pp'),
+                     'asof': entry.get('asof'), 'verdict': verdict})
+    dates = {r['asof'] for r in rows if r['asof']}
+    return {'last_date': day, 'data_date': day if dates <= {day} else max(dates),
+            'source': REVIEW_SOURCE, 'note': REVIEW_NOTE, 'result': rows}
 
 
 def _provider_rows(data):
@@ -85,7 +134,9 @@ def apply(source, day, root=ROOT, write=True, ingested=None):
         entry['price_source'] = src
         touched.append(code)
 
+    block = review(state, facts, day)
     if write:
+        assert_writable(root)
         if new_rows:
             inc.parent.mkdir(parents=True, exist_ok=True)
             with inc.open('a', encoding='utf-8') as fh:
@@ -93,5 +144,8 @@ def apply(source, day, root=ROOT, write=True, ingested=None):
                     fh.write(json.dumps(row, ensure_ascii=False) + '\n')
                 fh.flush(); os.fsync(fh.fileno())
         atomic_json(root / 'data/facts.json', facts)
+        state['income_review'] = block
+        atomic_json(root / 'state.json', state)
     return {'day': day, 'pool': len(pool), 'rows_added': len(new_rows),
-            'facts_touched': touched, 'skipped': stale, 'wrote': bool(write)}
+            'facts_touched': touched, 'skipped': stale, 'wrote': bool(write),
+            'review': {r['code']: r['verdict'] for r in block['result']}}

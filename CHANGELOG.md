@@ -6,6 +6,19 @@
 
 ---
 
+## 2026-11-25 · `income_review` 改为派生块（S）
+
+**类型**：S（只改状态汇总块的数据来源，不改变买什么/买多少/何时卖；`income_check` 判据一字未动）
+
+- **问题**：`state.income_review` 是手写快照，停在 2026-11-18，里面还留着已出池的中远海控、中行 3.08%（当日实际 3.02%）。任何人把它当当日读数都会被误导。
+- **改法**：`income_refresh.apply()` 在同一次原子写入里把它从 `data/facts.json` 重新导出（`invest/income_refresh.py::review`），`--dry-run` 不写。
+- **不复制动作**：`verdict` 只有 `PASS` / `WAIT_BELOW_MIN_YIELD` / `WAIT_BELOW_MEDIAN` / `WAIT_YIELD_CROSS` / `FAIL_INPUT` / `UNKNOWN` 六个输入侧结论；`FIRST_5_PERCENT`、减半、退出这些动作仍只由 `state.income[].income_eligibility` 产出，避免出现第二套会漂移的 `income_check`。
+- **阈值同源**：`3.3` 提为 `pools.MIN_YIELD`，`income_check` 与 review 共用，防止两处改一处。
+- 测试 +2：导出块重建（含死成员被丢弃）、`--dry-run` 不动 state。全量 107 项通过。
+
+
+---
+
 ## 2026-11-24 · v1.9.4：收息首批真建卡 + 质押补充来源 + yield 交叉验证
 
 **类型**：M（三项都改变「买什么/买多少」，用户 2026-11-24 21:26 明确授权；政策 `policies/v1.9.4.json`，2026-11-25 生效，不追溯 11-24 已提交的计划）
