@@ -1,0 +1,24 @@
+{
+  "captured": "2026-11-26",
+  "provider": "westock-mcp tool_label(names=risk_st,risk_delisting) date=2026-11-26 + data_risk(sh600795,sh601006,sh601601,sh688506 types=pledge,unlock) + data_finance(balance,sh601601)",
+  "note": "ST 名单快照日 2026-11-25，共 196 只；退市整理期名单 2026-11-12，共 1 只（sz002731 萃华退），均未命中今日 7 只 A（sh600036/sh600795/sh600803/sh601006/sh601601/sh601919/sh688506）。四只新面孔 pledge.date 为空，asof 记取数日 2026-11-26；unlock 无 2026-11-26 之后的记录按 0 记（sh688506 记录全部在 2026-03-18 及更早）。sh688506 pledge provider 返回 null → 不写，保持 UNKNOWN；其资产负债表无 GoodWill 科目 → 不写 0。商誉=GoodWill/SEWithoutMI，报告期 2026-09-30，asof=披露日 2026-10-29。",
+  "labels": {
+    "st": {"endpoint": "tool_label names=risk_st asset=stock date=2026-11-26", "date": "2026-11-25", "total": 196, "hit": []},
+    "delisting": {"endpoint": "tool_label names=risk_delisting asset=stock date=2026-11-26", "date": "2026-11-12", "total": 1, "hit": []}
+  },
+  "checked_labels": ["sh600036", "sh600795", "sh600803", "sh601006", "sh601601", "sh601919", "sh688506"],
+  "pledge": {
+    "sh600795": {"value": 0.45, "asof": "2026-11-26", "note": "provider pledgeRatio 0.45%; pledge.date 空，asof 取数日"},
+    "sh601006": {"value": 1.09, "asof": "2026-11-26", "note": "provider pledgeRatio 1.09%; pledge.date 空，asof 取数日"},
+    "sh601601": {"value": 0.17, "asof": "2026-11-26", "note": "provider pledgeRatio 0.17%; pledge.date 空，asof 取数日"}
+  },
+  "unlock": {
+    "sh600795": {"value": 0.0, "asof": "2026-11-26", "note": "no_unlock_record_returned"},
+    "sh601006": {"value": 0.0, "asof": "2026-11-26", "note": "no_unlock_record_returned"},
+    "sh601601": {"value": 0.0, "asof": "2026-11-26", "note": "no_unlock_record_returned"},
+    "sh688506": {"value": 0.0, "asof": "2026-11-26", "note": "records only up to 20260318 infoPublDate; no upcoming unlock within 90d"}
+  },
+  "goodwill": {
+    "sh601601": {"value": 0.411, "asof": "2026-10-29", "note": "GoodWill 1357000000 / SEWithoutMI 330146000000, 报告期 2026-09-30; asof=披露日"}
+  }
+}

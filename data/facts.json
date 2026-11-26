@@ -4236,11 +4236,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-24",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "backtest/raw/risk-20261125.json",
-        "sha256": "9faf7e6a4ea766239764c3ea290027f3900525df485b12b82a17f5100ccd2c9f"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_st"
     },
@@ -4282,8 +4282,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261125.json",
-        "sha256": "9faf7e6a4ea766239764c3ea290027f3900525df485b12b82a17f5100ccd2c9f"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_delisting"
     }
@@ -4710,8 +4710,8 @@
       "ingested": "2026-10-24"
     },
     "income": {
-      "asof": "2026-11-25",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -4736,7 +4736,7 @@
           2.26,
           3.24
         ],
-        "yield_ttm": 3.88,
+        "yield_ttm": 3.79,
         "three_year_yield_median": 8.0,
         "not_st": true,
         "liquidity_pass": true,
@@ -4745,23 +4745,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.88,
-          "forward_pct": 3.88,
-          "provider_pct": 3.88,
-          "price": 51.82,
-          "asof": "2026-11-25",
-          "ingested": "2026-11-25",
+          "ttm_window_pct": 3.79,
+          "forward_pct": 3.79,
+          "provider_pct": 3.79,
+          "price": 53.0,
+          "asof": "2026-11-26",
+          "ingested": "2026-11-26",
           "source": {
-            "path": "backtest/raw/div-20261125.json",
-            "sha256": "f7673a99831e00d73948d8e3a4c8bb431737b5d18e90399e90a8325884c03bf4",
+            "path": "backtest/raw/div-20261126.json",
+            "sha256": "6a6287616c3ddf0c7e79e675e2160dc3d3da6c9fc0d4feaca609282267daa4c4",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261125.json",
-        "sha256": "1909bd81fed41dfd91d5d5c2a4b34a1c67d416e8ccdabca53877618aa5986ad0"
+        "path": "staging/income-20261126.json",
+        "sha256": "55e7eba499ffaa65e1b884dec81e68f83bc5ea88de047627942bb8db9990f13a"
       }
     }
   },
@@ -5455,11 +5455,11 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-11-22",
-      "ingested": "2026-11-23",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_st"
     },
@@ -5468,8 +5468,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261123.json",
-        "sha256": "efa35e37aefb17434a3eb06864af3e261b57c7f071d45d6234877b56d7ed7cf8"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -6520,13 +6520,34 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_unlock",
+      "note": "records only up to 20260318 infoPublDate; no upcoming unlock within 90d"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sz000002": {
@@ -6923,8 +6944,8 @@
       "ingested": "2026-11-15"
     },
     "income": {
-      "asof": "2026-11-25",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -6949,7 +6970,7 @@
           2.38,
           3.0
         ],
-        "yield_ttm": 7.35,
+        "yield_ttm": 7.36,
         "three_year_yield_median": 6.2,
         "not_st": true,
         "liquidity_pass": true,
@@ -6958,23 +6979,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 7.36,
-          "forward_pct": 7.36,
-          "provider_pct": 7.35,
-          "price": 40.78,
-          "asof": "2026-11-25",
-          "ingested": "2026-11-25",
+          "ttm_window_pct": 7.37,
+          "forward_pct": 7.37,
+          "provider_pct": 7.36,
+          "price": 40.7,
+          "asof": "2026-11-26",
+          "ingested": "2026-11-26",
           "source": {
-            "path": "backtest/raw/div-20261125.json",
-            "sha256": "f7673a99831e00d73948d8e3a4c8bb431737b5d18e90399e90a8325884c03bf4",
+            "path": "backtest/raw/div-20261126.json",
+            "sha256": "6a6287616c3ddf0c7e79e675e2160dc3d3da6c9fc0d4feaca609282267daa4c4",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261125.json",
-        "sha256": "1909bd81fed41dfd91d5d5c2a4b34a1c67d416e8ccdabca53877618aa5986ad0"
+        "path": "staging/income-20261126.json",
+        "sha256": "55e7eba499ffaa65e1b884dec81e68f83bc5ea88de047627942bb8db9990f13a"
       }
     }
   },
@@ -9764,13 +9785,45 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.45,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 0.45%; pledge.date 空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_returned"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh600845": {
@@ -9942,8 +9995,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-11-25",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -9968,7 +10021,7 @@
           0.82,
           0.943
         ],
-        "yield_ttm": 3.13,
+        "yield_ttm": 3.14,
         "three_year_yield_median": 3.47,
         "not_st": true,
         "liquidity_pass": true,
@@ -9977,23 +10030,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.13,
-          "forward_pct": 3.13,
-          "provider_pct": 3.13,
-          "price": 31.96,
-          "asof": "2026-11-25",
-          "ingested": "2026-11-25",
+          "ttm_window_pct": 3.14,
+          "forward_pct": 3.14,
+          "provider_pct": 3.14,
+          "price": 31.8,
+          "asof": "2026-11-26",
+          "ingested": "2026-11-26",
           "source": {
-            "path": "backtest/raw/div-20261125.json",
-            "sha256": "f7673a99831e00d73948d8e3a4c8bb431737b5d18e90399e90a8325884c03bf4",
+            "path": "backtest/raw/div-20261126.json",
+            "sha256": "6a6287616c3ddf0c7e79e675e2160dc3d3da6c9fc0d4feaca609282267daa4c4",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261125.json",
-        "sha256": "1909bd81fed41dfd91d5d5c2a4b34a1c67d416e8ccdabca53877618aa5986ad0"
+        "path": "staging/income-20261126.json",
+        "sha256": "55e7eba499ffaa65e1b884dec81e68f83bc5ea88de047627942bb8db9990f13a"
       }
     }
   },
@@ -10072,13 +10125,45 @@
     },
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 1.09,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 1.09%; pledge.date 空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_returned"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_label_absent_delisting"
     }
   },
   "sh601012": {
@@ -15744,11 +15829,11 @@
   "sh600036": {
     "not_st": {
       "value": true,
-      "asof": "2026-11-24",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "backtest/raw/risk-20261125.json",
-        "sha256": "9faf7e6a4ea766239764c3ea290027f3900525df485b12b82a17f5100ccd2c9f"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_st"
     },
@@ -15790,8 +15875,8 @@
       "asof": "2026-11-12",
       "ingested": "2026-11-12",
       "source": {
-        "path": "backtest/raw/risk-20261125.json",
-        "sha256": "9faf7e6a4ea766239764c3ea290027f3900525df485b12b82a17f5100ccd2c9f"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
       "basis": "provider_label_absent_delisting"
     },
@@ -15971,8 +16056,8 @@
       "ingested": "2026-10-29"
     },
     "income": {
-      "asof": "2026-11-25",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -15997,7 +16082,7 @@
           0.883,
           0.505
         ],
-        "yield_ttm": 4.25,
+        "yield_ttm": 4.14,
         "three_year_yield_median": 7.23,
         "not_st": true,
         "liquidity_pass": true,
@@ -16006,23 +16091,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.25,
-          "forward_pct": 4.25,
-          "provider_pct": 4.25,
-          "price": 13.04,
-          "asof": "2026-11-25",
-          "ingested": "2026-11-25",
+          "ttm_window_pct": 4.13,
+          "forward_pct": 4.13,
+          "provider_pct": 4.14,
+          "price": 13.4,
+          "asof": "2026-11-26",
+          "ingested": "2026-11-26",
           "source": {
-            "path": "backtest/raw/div-20261125.json",
-            "sha256": "f7673a99831e00d73948d8e3a4c8bb431737b5d18e90399e90a8325884c03bf4",
+            "path": "backtest/raw/div-20261126.json",
+            "sha256": "6a6287616c3ddf0c7e79e675e2160dc3d3da6c9fc0d4feaca609282267daa4c4",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261125.json",
-        "sha256": "1909bd81fed41dfd91d5d5c2a4b34a1c67d416e8ccdabca53877618aa5986ad0"
+        "path": "staging/income-20261126.json",
+        "sha256": "55e7eba499ffaa65e1b884dec81e68f83bc5ea88de047627942bb8db9990f13a"
       }
     }
   },
@@ -16504,13 +16589,84 @@
   "sh601601": {
     "not_st": {
       "value": true,
-      "asof": "2026-09-30",
+      "asof": "2026-11-25",
+      "ingested": "2026-11-26",
       "source": {
-        "path": "/Users/leo/.workbuddy/projects/Users-leo-AI-Invest/98275453-b5d6-412a-ae08-93cd826fb970/tool-results/mcp-westock-mcp-data_quote-1793970893657-108ada.txt",
-        "sha256": "d545ded91a0855150bd283721ea9d70a5286da904ce52d6941c916c54d7963ad"
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
       },
-      "basis": "provider_security_name",
-      "ingested": "2026-09-30"
+      "basis": "provider_label_absent_st"
+    },
+    "pledge_pct": {
+      "value": 0.17,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 0.17%; pledge.date 空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_returned"
+    },
+    "goodwill_pct": {
+      "value": 0.411,
+      "asof": "2026-10-29",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 1357000000 / SEWithoutMI 330146000000, 报告期 2026-09-30; asof=披露日"
+    },
+    "not_delisting": {
+      "value": true,
+      "asof": "2026-11-12",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/risk-20261126.json",
+        "sha256": "7173c5c889b75f42629f4a3eb207f7f1e090582a534a33cd236ce3ffb3c8d53b"
+      },
+      "basis": "provider_label_absent_delisting"
+    },
+    "f19": {
+      "value": 5,
+      "basis": "quarterly",
+      "asof": "2026-10-29",
+      "report_period": "2026-09-30",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/fin-f16.json",
+        "sha256": "d02c16e618a6812fb6147d05d0535a62ab33f923a335aae5a5249fccc016d177"
+      },
+      "components": {
+        "revenue_growth_q": -45.0,
+        "net_profit_growth_q": -68.4,
+        "previous_net_profit_growth_q": 13.5612,
+        "roe_ttm": 13.3904,
+        "previous_report_period": "2026-06-30"
+      }
+    },
+    "logic": {
+      "npg": -68.4,
+      "roe_ttm": 13.3904,
+      "asof": "2026-10-29",
+      "ingested": "2026-11-26",
+      "source": {
+        "path": "backtest/raw/fin-f16.json",
+        "sha256": "d02c16e618a6812fb6147d05d0535a62ab33f923a335aae5a5249fccc016d177"
+      }
     }
   },
   "sh601628": {
@@ -16847,8 +17003,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-11-25",
-      "ingested": "2026-11-25",
+      "asof": "2026-11-26",
+      "ingested": "2026-11-26",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -16873,7 +17029,7 @@
           0.236,
           0.352
         ],
-        "yield_ttm": 3.02,
+        "yield_ttm": 3.01,
         "three_year_yield_median": 4.29,
         "not_st": true,
         "liquidity_pass": true,
@@ -16884,21 +17040,21 @@
           "gap_pp": 0.0,
           "ttm_window_pct": 3.01,
           "forward_pct": 3.01,
-          "provider_pct": 3.02,
-          "price": 7.5,
-          "asof": "2026-11-25",
-          "ingested": "2026-11-25",
+          "provider_pct": 3.01,
+          "price": 7.51,
+          "asof": "2026-11-26",
+          "ingested": "2026-11-26",
           "source": {
-            "path": "backtest/raw/div-20261125.json",
-            "sha256": "f7673a99831e00d73948d8e3a4c8bb431737b5d18e90399e90a8325884c03bf4",
+            "path": "backtest/raw/div-20261126.json",
+            "sha256": "6a6287616c3ddf0c7e79e675e2160dc3d3da6c9fc0d4feaca609282267daa4c4",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261125.json",
-        "sha256": "1909bd81fed41dfd91d5d5c2a4b34a1c67d416e8ccdabca53877618aa5986ad0"
+        "path": "staging/income-20261126.json",
+        "sha256": "55e7eba499ffaa65e1b884dec81e68f83bc5ea88de047627942bb8db9990f13a"
       }
     }
   },
