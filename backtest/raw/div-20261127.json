@@ -1,0 +1,42 @@
+{
+ "source": "westock-mcp data_dividend (years=3, 逐只查询；codes 批量返回空)",
+ "asof": "2026-11-27",
+ "codes": {
+  "sz000651": {"price": 40.26, "plans": [
+   {"exDiviDate": "20260827", "cashDiviRMB": "20.00", "dividendPlan": "10派20.000元", "reportEndDate": "20251231"},
+   {"exDiviDate": "20260123", "cashDiviRMB": "10.00", "dividendPlan": "10派10.000元", "reportEndDate": "20250930"},
+   {"exDiviDate": "20250829", "cashDiviRMB": "20.00", "dividendPlan": "10派20.000元", "reportEndDate": "20241231"},
+   {"exDiviDate": "20250515", "cashDiviRMB": "10.00", "dividendPlan": "10派10.000元", "reportEndDate": "20240630"},
+   {"exDiviDate": "20240828", "cashDiviRMB": "23.80", "dividendPlan": "10派23.800元", "reportEndDate": "20231231"}
+  ]},
+  "sh601009": {"price": 13.05, "plans": [
+   {"exDiviDate": "20261125", "cashDiviRMB": "3.31", "dividendPlan": "10派3.312元", "reportEndDate": "20260630"},
+   {"exDiviDate": "20260615", "cashDiviRMB": "2.23", "dividendPlan": "10派2.229元", "reportEndDate": "20251231"},
+   {"exDiviDate": "20251120", "cashDiviRMB": "3.06", "dividendPlan": "10派3.062元", "reportEndDate": "20250630"},
+   {"exDiviDate": "20250623", "cashDiviRMB": "1.99", "dividendPlan": "10派1.993元", "reportEndDate": "20241231"},
+   {"exDiviDate": "20241101", "cashDiviRMB": "3.46", "dividendPlan": "10派3.463元", "reportEndDate": "20240630"},
+   {"exDiviDate": "20240614", "cashDiviRMB": "5.37", "dividendPlan": "10派5.367元", "reportEndDate": "20231231"}
+  ]},
+  "sh601988": {"price": 7.33, "plans": [
+   {"exDiviDate": "20260710", "cashDiviRMB": "1.17", "dividendPlan": "10派1.169元", "reportEndDate": "20251231"},
+   {"exDiviDate": "20251211", "cashDiviRMB": "1.09", "dividendPlan": "10派1.094元", "reportEndDate": "20250630"},
+   {"exDiviDate": "20250425", "cashDiviRMB": "1.22", "dividendPlan": "10派1.216元", "reportEndDate": "20241231"},
+   {"exDiviDate": "20250123", "cashDiviRMB": "1.21", "dividendPlan": "10派1.208元", "reportEndDate": "20240630"},
+   {"exDiviDate": "20240717", "cashDiviRMB": "2.36", "dividendPlan": "10派2.364元", "reportEndDate": "20231231"}
+  ]},
+  "sh600900": {"price": 31.22, "plans": [
+   {"exDiviDate": "20260717", "cashDiviRMB": "7.90", "dividendPlan": "10派7.900元", "reportEndDate": "20251231"},
+   {"exDiviDate": "20260212", "cashDiviRMB": "2.10", "dividendPlan": "10派2.100元", "reportEndDate": "20250930"},
+   {"exDiviDate": "20250718", "cashDiviRMB": "7.33", "dividendPlan": "10派7.330元", "reportEndDate": "20241231"},
+   {"exDiviDate": "20250124", "cashDiviRMB": "2.10", "dividendPlan": "10派2.100元", "reportEndDate": "20240630"},
+   {"exDiviDate": "20240719", "cashDiviRMB": "8.20", "dividendPlan": "10派8.200元", "reportEndDate": "20231231"}
+  ]},
+  "sh601088": {"price": 50.86, "plans": [
+   {"exDiviDate": "20261026", "cashDiviRMB": "9.80", "dividendPlan": "10派9.800元", "reportEndDate": "20260630"},
+   {"exDiviDate": "20260713", "cashDiviRMB": "10.30", "dividendPlan": "10派10.300元", "reportEndDate": "20251231"},
+   {"exDiviDate": "20251110", "cashDiviRMB": "9.80", "dividendPlan": "10派9.800元", "reportEndDate": "20250630"},
+   {"exDiviDate": "20250707", "cashDiviRMB": "22.60", "dividendPlan": "10派22.600元", "reportEndDate": "20241231"},
+   {"exDiviDate": "20240708", "cashDiviRMB": "22.60", "dividendPlan": "10派22.600元", "reportEndDate": "20231231"}
+  ]}
+ }
+}
