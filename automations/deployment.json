@@ -43,7 +43,15 @@
   "at": "2026-11-23T16:25+08:00",
   "file": "automations/daily.md",
   "change": "同步段新增：收息池只放待买，已成交转持仓组，outbox.notes 的「收息」备注须用 portfolio_watchlist_note 写入持仓组（group_id 实时解析）并读回。",
-  "remote_readback": "not_verified_after_change",
-  "note": "本地正文已改，云端任务正文尚未重新部署；下次部署后须逐字读回，未读回前不得声称已同步。"
+  "remote_readback": "verified_2026-11-29",
+  "note": "2026-11-29 周日任务用 automation_update(view) 实际读回每日正文，该约束句确在云端正文内，本地 sha256 仍为 2aa4d8cc…3310，判定已部署；无需重新部署。"
+ },
+ "readback_2026-11-29": {
+  "at": "2026-11-29T20:06+08:00",
+  "method": "automation_update(view) 拉取两任务云端正文，与本地文件逐段比对（远端接口不返回 hash，故为段级比对，非 sha 相等）",
+  "daily": {"segments": "13/13", "equal": true, "local_sha256": "2aa4d8ccb43edb5e0e543b6c222ad926027140ad2f84ecb7406b92e306a33310", "bytes": 6111},
+  "weekly": {"segments": "7/7", "equal": true, "local_sha256": "5706e4aaf1ec544a3ab4525ac92e1d00ca615a749c304fc2a79b8f7a5e3432d2", "bytes": 1935},
+  "schedule_unchanged": true,
+  "changed_this_week": false
  }
 }
