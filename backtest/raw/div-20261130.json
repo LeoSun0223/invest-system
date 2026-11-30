@@ -1,0 +1,135 @@
+{
+ "source": "westock-mcp data_dividend (years=3, codes 批量)",
+ "asof": "2026-11-30",
+ "codes": {
+  "sz000651": {
+   "price": 40.0,
+   "plans": [
+    {
+     "exDiviDate": "20260827",
+     "cashDiviRMB": "20.00"
+    },
+    {
+     "exDiviDate": "20260123",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20250829",
+     "cashDiviRMB": "20.00"
+    },
+    {
+     "exDiviDate": "20250515",
+     "cashDiviRMB": "10.00"
+    },
+    {
+     "exDiviDate": "20240828",
+     "cashDiviRMB": "23.80"
+    }
+   ]
+  },
+  "sh601009": {
+   "price": 13.11,
+   "plans": [
+    {
+     "exDiviDate": "20261125",
+     "cashDiviRMB": "3.31"
+    },
+    {
+     "exDiviDate": "20260615",
+     "cashDiviRMB": "2.23"
+    },
+    {
+     "exDiviDate": "20251120",
+     "cashDiviRMB": "3.06"
+    },
+    {
+     "exDiviDate": "20250623",
+     "cashDiviRMB": "1.99"
+    },
+    {
+     "exDiviDate": "20241101",
+     "cashDiviRMB": "3.46"
+    },
+    {
+     "exDiviDate": "20240614",
+     "cashDiviRMB": "5.37"
+    }
+   ]
+  },
+  "sh601988": {
+   "price": 7.29,
+   "plans": [
+    {
+     "exDiviDate": "20260710",
+     "cashDiviRMB": "1.17"
+    },
+    {
+     "exDiviDate": "20251211",
+     "cashDiviRMB": "1.09"
+    },
+    {
+     "exDiviDate": "20250425",
+     "cashDiviRMB": "1.22"
+    },
+    {
+     "exDiviDate": "20250123",
+     "cashDiviRMB": "1.21"
+    },
+    {
+     "exDiviDate": "20240717",
+     "cashDiviRMB": "2.36"
+    }
+   ]
+  },
+  "sh600900": {
+   "price": 31.03,
+   "plans": [
+    {
+     "exDiviDate": "20260717",
+     "cashDiviRMB": "7.90"
+    },
+    {
+     "exDiviDate": "20260212",
+     "cashDiviRMB": "2.10"
+    },
+    {
+     "exDiviDate": "20250718",
+     "cashDiviRMB": "7.33"
+    },
+    {
+     "exDiviDate": "20250124",
+     "cashDiviRMB": "2.10"
+    },
+    {
+     "exDiviDate": "20240719",
+     "cashDiviRMB": "8.20"
+    }
+   ]
+  },
+  "sh601088": {
+   "price": 50.35,
+   "plans": [
+    {
+     "exDiviDate": "20261026",
+     "cashDiviRMB": "9.80"
+    },
+    {
+     "exDiviDate": "20260713",
+     "cashDiviRMB": "10.30"
+    },
+    {
+     "exDiviDate": "20251110",
+     "cashDiviRMB": "9.80"
+    },
+    {
+     "exDiviDate": "20250707",
+     "cashDiviRMB": "22.60"
+    },
+    {
+     "exDiviDate": "20240708",
+     "cashDiviRMB": "22.60"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "captured": "2026-11-30",
+ "provider": "westock-mcp tool_label(names=risk_st,risk_delisting) + data_risk(codes=sh600009,sh600028,sh603369 types=pledge,unlock)",
+ "note": "ST 名单快照日 2026-11-29（197 只），退市整理期名单 2026-11-12（1 只 sz002731 萃华退），池内均未命中。sh600009/sh603369 的 data_risk pledge 返回 null，单码重查仍为 null；定期报告质押栏无新披露（最新为 2026 三季报，披露日 2026-10-31，已满 21 个交易日），故不写 0，保持 UNKNOWN。sh600028 pledge 0.13% asof 2026-11-30，unlock 返回空数组按 0 记。sh600028 goodwill 由 fact_expiry 补 statutory expires（2027-04-30），不再按 20 日窗口判 stale。",
+ "labels": {
+  "st": {
+   "date": "2026-11-29",
+   "hit": []
+  },
+  "delisting": {
+   "date": "2026-11-12",
+   "hit": [
+    "sz002731"
+   ]
+  }
+ },
+ "checked_labels": [
+  "sz300760",
+  "sh600233",
+  "sh603501",
+  "sh600028",
+  "sz000333",
+  "sh601077",
+  "sh601398",
+  "sz300832",
+  "sh601998",
+  "sh600406",
+  "sh603369",
+  "sh600009",
+  "sh601288",
+  "sh601919",
+  "sz002050",
+  "sz002142",
+  "sh600309",
+  "sh601607",
+  "sz002028",
+  "sh605117",
+  "sh688506",
+  "sh688041",
+  "sz300014",
+  "sz002371",
+  "sh603893",
+  "sh601328",
+  "sz002475",
+  "sh603259",
+  "sh601138",
+  "sz002463",
+  "sh688072",
+  "sz000651",
+  "sh601009",
+  "sh601988",
+  "sh600900",
+  "sh601088",
+  "sh600276",
+  "sh600674",
+  "sh601658",
+  "sh600803",
+  "sh600036"
+ ],
+ "pledge": {
+  "sh600028": {
+   "value": 0.13,
+   "asof": "2026-11-30",
+   "note": "provider pledgeRatio 0.13%（13 笔、12,919.34 万股），asof 记取数日"
+  }
+ },
+ "unlock": {
+  "sh600028": {
+   "value": 0,
+   "asof": "2026-11-30",
+   "note": "unlock 返回空数组，无未来解禁记录"
+  }
+ },
+ "goodwill": {}
+}
