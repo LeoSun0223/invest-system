@@ -1,0 +1,103 @@
+{
+  "captured": "2026-12-01",
+  "provider": "westock-mcp data_risk + tool_label + data_finance(balance)",
+  "note": "5 只当日 A 信号的资格事实补采",
+  "labels": {
+    "st": {
+      "date": "2026-11-30",
+      "hit": []
+    },
+    "delisting": {
+      "date": "2026-11-12",
+      "hit": []
+    }
+  },
+  "checked_labels": [
+    "sh600015",
+    "sh601169",
+    "sh601766",
+    "sh601985",
+    "sz000001"
+  ],
+  "pledge": {
+    "sh600015": {
+      "value": 1.06,
+      "asof": "2026-12-01",
+      "note": "provider pledgeRatio 1.06%; pledge.date 空，asof 取数日"
+    },
+    "sh601169": {
+      "value": 1.24,
+      "asof": "2026-12-01",
+      "note": "provider pledgeRatio 1.24%; pledge.date 空，asof 取数日"
+    },
+    "sh601766": {
+      "value": 0.11,
+      "asof": "2026-12-01",
+      "note": "provider pledgeRatio 0.11%; pledge.date 空，asof 取数日"
+    },
+    "sh601985": {
+      "value": 0.03,
+      "asof": "2026-12-01",
+      "note": "provider pledgeRatio 0.03%; pledge.date 空，asof 取数日"
+    },
+    "sz000001": {
+      "value": 0.23,
+      "asof": "2026-12-01",
+      "note": "provider pledgeRatio 0.23%; pledge.date 空，asof 取数日"
+    }
+  },
+  "unlock": {
+    "sh600015": {
+      "value": 0.0,
+      "asof": "2026-12-01",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601169": {
+      "value": 0.0,
+      "asof": "2026-12-01",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601766": {
+      "value": 0.0,
+      "asof": "2026-12-01",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601985": {
+      "value": 0.0,
+      "asof": "2026-12-01",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz000001": {
+      "value": 0.0,
+      "asof": "2026-12-01",
+      "note": "no_unlock_record_within_90d"
+    }
+  },
+  "goodwill": {
+    "sh600015": {
+      "value": 0.0,
+      "asof": "2026-10-31",
+      "note": "无 GoodWill 科目，记 0"
+    },
+    "sh601169": {
+      "value": 0.0,
+      "asof": "2026-10-31",
+      "note": "无 GoodWill 科目，记 0"
+    },
+    "sh601766": {
+      "value": 0.1726,
+      "asof": "2026-10-31",
+      "note": "GoodWill 303444000.00 / SEWithoutMI 175760254000.00, 报告期 2026-09-30; asof=披露日"
+    },
+    "sh601985": {
+      "value": 4.4592,
+      "asof": "2026-10-28",
+      "note": "GoodWill 5418885467.77 / SEWithoutMI 121520456342.06, 报告期 2026-09-30; asof=披露日"
+    },
+    "sz000001": {
+      "value": 1.3594,
+      "asof": "2026-10-24",
+      "note": "GoodWill 7568000000.00 / SEWithoutMI 556701000000.00, 报告期 2026-09-30; asof=披露日"
+    }
+  }
+}
