@@ -295,8 +295,8 @@
     "limit_rate": 0.1,
     "t_plus": 1,
     "name": "中国石化",
-    "theme": "UNKNOWN",
-    "classification_source": null
+    "theme": "石油石化",
+    "classification_source": "2026-12-02 人工分类（用户拍板手工补；12-02 因 UNKNOWN_THEME 丢掉 A 信号）"
   },
   "sh600029": {
     "type": "stock",
