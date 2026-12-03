@@ -3264,6 +3264,43 @@
         "sha256": "bf296b038136d321300ac7bb267f1224b2e6350b4f19986c15a71064444fd813"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d;provider 仅返回 2026-08-21 已实施的历史解禁记录（股权激励/核心骨干），无未来 90 日内解禁"
+    },
+    "goodwill_pct": {
+      "value": 0.1486,
+      "asof": "2026-09-30",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 362504741.28 / TotalAssets 243899835123.14",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
+    },
+    "pledge_pct": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "report_period": "2026-09-30",
+      "source": {
+        "path": "backtest/raw/pledge-20261203.json",
+        "sha256": "acedd3b3f15a33d8729b82e831b2b2e222c502765d0c1769adcd7e1edaa43c1c",
+        "provider": "periodic_report_top10_pledge_column"
+      },
+      "basis": "report_top10_bound",
+      "note": "前十大股东合计 89.14% 且质押栏全部为「无」→ 全口径质押上界 10.86% < 50% 闸门；非 provider 实测值，属上界推断。报告期 2026-09-30；asof 取采集日 2026-12-03——季报数据在下一份定期报告披露前不变，20 会话从采集日计，不再按报告期算出「出生即过期」"
     }
   },
   "sh600025": {
@@ -4988,8 +5025,8 @@
       "ingested": "2026-10-24"
     },
     "income": {
-      "asof": "2026-12-02",
-      "ingested": "2026-12-02",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -5014,7 +5051,7 @@
           2.26,
           3.24
         ],
-        "yield_ttm": 4.01,
+        "yield_ttm": 4.03,
         "three_year_yield_median": 8.0,
         "not_st": true,
         "liquidity_pass": true,
@@ -5023,23 +5060,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.04,
-          "forward_pct": 4.04,
-          "provider_pct": 4.01,
-          "price": 49.7,
-          "asof": "2026-12-02",
-          "ingested": "2026-12-02",
+          "ttm_window_pct": 4.06,
+          "forward_pct": 4.06,
+          "provider_pct": 4.03,
+          "price": 49.53,
+          "asof": "2026-12-03",
+          "ingested": "2026-12-03",
           "source": {
-            "path": "tmp/div-20261202.json",
-            "sha256": "78a5a177a33f2363390495a84bf9bf61f320d8f88e08ebf02d02024a1aa64df2",
+            "path": "backtest/raw/div-20261203.json",
+            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261202.json",
-        "sha256": "7207175509630c442d0c9dbe0fff251e39bf54453426161c68537a026efe3fd1"
+        "path": "staging/income-20261203.json",
+        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
       }
     }
   },
@@ -5093,6 +5130,41 @@
         "sha256": "bf296b038136d321300ac7bb267f1224b2e6350b4f19986c15a71064444fd813"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.51,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 0.51%; pledge.date 为空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.0151,
+      "asof": "2026-09-30",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 40969118.74 / TotalAssets 271774948369.54",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
     }
   },
   "sh601238": {
@@ -5436,11 +5508,11 @@
     },
     "unlock_pct": {
       "value": 0.0,
-      "asof": "2026-11-23",
-      "ingested": "2026-11-23",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
-        "path": "backtest/raw/risk-20261123-newfaces.json",
-        "sha256": "8bccaa82a9e0d4daaa678b2c8876cd623e9e0a1c2d42457fc9e0ff440d2e5e29"
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
       },
       "basis": "provider_unlock",
       "note": "no_unlock_record_within_90d"
@@ -5454,6 +5526,19 @@
         "sha256": "bf296b038136d321300ac7bb267f1224b2e6350b4f19986c15a71064444fd813"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "goodwill_pct": {
+      "value": 0.7818,
+      "asof": "2026-09-30",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 340475037.28 / TotalAssets 43549954500.11",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
     }
   },
   "sh601728": {
@@ -5749,6 +5834,41 @@
         "sha256": "bf296b038136d321300ac7bb267f1224b2e6350b4f19986c15a71064444fd813"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 0.07,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 0.07%; pledge.date 为空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 0.2242,
+      "asof": "2026-09-30",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 6963000000.00 / TotalAssets 3106379000000.00",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
     }
   },
   "sh601888": {
@@ -7531,8 +7651,8 @@
       "ingested": "2026-11-15"
     },
     "income": {
-      "asof": "2026-12-02",
-      "ingested": "2026-12-02",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -7557,7 +7677,7 @@
           2.38,
           3.0
         ],
-        "yield_ttm": 7.51,
+        "yield_ttm": 7.5,
         "three_year_yield_median": 6.2,
         "not_st": true,
         "liquidity_pass": true,
@@ -7566,23 +7686,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 7.52,
-          "forward_pct": 7.52,
-          "provider_pct": 7.51,
-          "price": 39.89,
-          "asof": "2026-12-02",
-          "ingested": "2026-12-02",
+          "ttm_window_pct": 7.51,
+          "forward_pct": 7.51,
+          "provider_pct": 7.5,
+          "price": 39.96,
+          "asof": "2026-12-03",
+          "ingested": "2026-12-03",
           "source": {
-            "path": "tmp/div-20261202.json",
-            "sha256": "78a5a177a33f2363390495a84bf9bf61f320d8f88e08ebf02d02024a1aa64df2",
+            "path": "backtest/raw/div-20261203.json",
+            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261202.json",
-        "sha256": "7207175509630c442d0c9dbe0fff251e39bf54453426161c68537a026efe3fd1"
+        "path": "staging/income-20261203.json",
+        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
       }
     }
   },
@@ -11107,8 +11227,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-12-02",
-      "ingested": "2026-12-02",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -11145,20 +11265,20 @@
           "ttm_window_pct": 3.23,
           "forward_pct": 3.23,
           "provider_pct": 3.23,
-          "price": 30.94,
-          "asof": "2026-12-02",
-          "ingested": "2026-12-02",
+          "price": 31,
+          "asof": "2026-12-03",
+          "ingested": "2026-12-03",
           "source": {
-            "path": "tmp/div-20261202.json",
-            "sha256": "78a5a177a33f2363390495a84bf9bf61f320d8f88e08ebf02d02024a1aa64df2",
+            "path": "backtest/raw/div-20261203.json",
+            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261202.json",
-        "sha256": "7207175509630c442d0c9dbe0fff251e39bf54453426161c68537a026efe3fd1"
+        "path": "staging/income-20261203.json",
+        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
       }
     }
   },
@@ -15844,6 +15964,41 @@
         "sha256": "bf296b038136d321300ac7bb267f1224b2e6350b4f19986c15a71064444fd813"
       },
       "basis": "provider_label_absent_delisting"
+    },
+    "pledge_pct": {
+      "value": 1.72,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_pledge",
+      "note": "provider pledgeRatio 1.72%; pledge.date 为空，asof 取数日"
+    },
+    "unlock_pct": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_unlock",
+      "note": "no_unlock_record_within_90d"
+    },
+    "goodwill_pct": {
+      "value": 2.7196,
+      "asof": "2026-09-30",
+      "ingested": "2026-12-03",
+      "source": {
+        "path": "backtest/raw/risk-20261203.json",
+        "sha256": "4832e85565a232bda1d8c674772c65e5a6ac747c0aa73e870c0df4490e596d05"
+      },
+      "basis": "provider_goodwill",
+      "note": "GoodWill 2095902904.98 / TotalAssets 77066214150.04",
+      "expires": "2027-04-30",
+      "expiry_basis": "statutory_report_deadline"
     }
   },
   "sz300308": {
@@ -18546,8 +18701,8 @@
       "ingested": "2026-10-29"
     },
     "income": {
-      "asof": "2026-12-02",
-      "ingested": "2026-12-02",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -18584,20 +18739,20 @@
           "ttm_window_pct": 4.25,
           "forward_pct": 4.25,
           "provider_pct": 4.25,
-          "price": 13.04,
-          "asof": "2026-12-02",
-          "ingested": "2026-12-02",
+          "price": 13.05,
+          "asof": "2026-12-03",
+          "ingested": "2026-12-03",
           "source": {
-            "path": "tmp/div-20261202.json",
-            "sha256": "78a5a177a33f2363390495a84bf9bf61f320d8f88e08ebf02d02024a1aa64df2",
+            "path": "backtest/raw/div-20261203.json",
+            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261202.json",
-        "sha256": "7207175509630c442d0c9dbe0fff251e39bf54453426161c68537a026efe3fd1"
+        "path": "staging/income-20261203.json",
+        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
       }
     }
   },
@@ -19837,8 +19992,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-12-02",
-      "ingested": "2026-12-02",
+      "asof": "2026-12-03",
+      "ingested": "2026-12-03",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -19863,7 +20018,7 @@
           0.236,
           0.352
         ],
-        "yield_ttm": 3.12,
+        "yield_ttm": 3.14,
         "three_year_yield_median": 4.29,
         "not_st": true,
         "liquidity_pass": true,
@@ -19872,23 +20027,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.11,
-          "forward_pct": 3.11,
-          "provider_pct": 3.12,
-          "price": 7.26,
-          "asof": "2026-12-02",
-          "ingested": "2026-12-02",
+          "ttm_window_pct": 3.14,
+          "forward_pct": 3.14,
+          "provider_pct": 3.14,
+          "price": 7.2,
+          "asof": "2026-12-03",
+          "ingested": "2026-12-03",
           "source": {
-            "path": "tmp/div-20261202.json",
-            "sha256": "78a5a177a33f2363390495a84bf9bf61f320d8f88e08ebf02d02024a1aa64df2",
+            "path": "backtest/raw/div-20261203.json",
+            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261202.json",
-        "sha256": "7207175509630c442d0c9dbe0fff251e39bf54453426161c68537a026efe3fd1"
+        "path": "staging/income-20261203.json",
+        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
       }
     }
   },

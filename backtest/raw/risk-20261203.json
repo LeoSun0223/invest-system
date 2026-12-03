@@ -1,0 +1,88 @@
+{
+  "captured": "2026-12-03",
+  "provider": "westock-mcp data_risk + data_finance(balance)",
+  "note": "本次只补采 5 只（sh600018/sh601225/sh601689/sh601857/sz300124）的质押、解禁、商誉事实，未刷新全市场标签。",
+  "labels": {},
+  "checked_labels": [],
+  "pledge": {
+    "sh600018": {
+      "value": null,
+      "asof": "2026-12-03",
+      "note": "provider pledge 字段为 null，无 pledgeRatio 可用，按缺失记 null 不记 0"
+    },
+    "sh601225": {
+      "value": 0.51,
+      "asof": "2026-12-03",
+      "note": "provider pledgeRatio 0.51%; pledge.date 为空，asof 取数日"
+    },
+    "sh601689": {
+      "value": null,
+      "asof": "2026-12-03",
+      "note": "provider pledge 字段为 null，无 pledgeRatio 可用，按缺失记 null 不记 0"
+    },
+    "sh601857": {
+      "value": 0.07,
+      "asof": "2026-12-03",
+      "note": "provider pledgeRatio 0.07%; pledge.date 为空，asof 取数日"
+    },
+    "sz300124": {
+      "value": 1.72,
+      "asof": "2026-12-03",
+      "note": "provider pledgeRatio 1.72%; pledge.date 为空，asof 取数日"
+    }
+  },
+  "unlock": {
+    "sh600018": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "note": "no_unlock_record_within_90d;provider 仅返回 2026-08-21 已实施的历史解禁记录（股权激励/核心骨干），无未来 90 日内解禁"
+    },
+    "sh601225": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601689": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sh601857": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "note": "no_unlock_record_within_90d"
+    },
+    "sz300124": {
+      "value": 0.0,
+      "asof": "2026-12-03",
+      "note": "no_unlock_record_within_90d"
+    }
+  },
+  "goodwill": {
+    "sh600018": {
+      "value": 0.1486,
+      "asof": "2026-09-30",
+      "note": "GoodWill 362504741.28 / TotalAssets 243899835123.14"
+    },
+    "sh601225": {
+      "value": 0.0151,
+      "asof": "2026-09-30",
+      "note": "GoodWill 40969118.74 / TotalAssets 271774948369.54"
+    },
+    "sh601689": {
+      "value": 0.7818,
+      "asof": "2026-09-30",
+      "note": "GoodWill 340475037.28 / TotalAssets 43549954500.11"
+    },
+    "sh601857": {
+      "value": 0.2242,
+      "asof": "2026-09-30",
+      "note": "GoodWill 6963000000.00 / TotalAssets 3106379000000.00"
+    },
+    "sz300124": {
+      "value": 2.7196,
+      "asof": "2026-09-30",
+      "note": "GoodWill 2095902904.98 / TotalAssets 77066214150.04"
+    }
+  }
+}
