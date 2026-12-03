@@ -16,6 +16,14 @@ That bound is only written when it is **below the 50% gate**, i.e. when the evid
 alone decides the threshold. Above the bound the fact stays UNKNOWN. The written fact
 carries `basis=report_top10_bound` and the bound in its note, so nobody can later
 mistake it for a provider-measured 0%.
+
+Timing (2026-12-02, user decision): `asof` is the **capture date**, not the report
+period, and the report period is kept in `report_period`. Before this the asof was the
+report date (e.g. 2026-10-31), so the fact was already older than
+`fact_expiry_sessions` the moment it was written and fell back to UNKNOWN the next day
+— sh600009/sh603369 cycled UNKNOWN every session. A quarterly table does not decay on
+a daily clock: it is superseded at the next periodic report, so counting the 20-session
+window from the capture date is the honest approximation.
 """
 from pathlib import Path
 
@@ -40,7 +48,8 @@ def apply(capture, root=ROOT, write=True):
     for code, row in (raw.get('codes') or {}).items():
         entry = facts.setdefault(code, {})
         prior = entry.get('pledge_pct')
-        if prior and str(prior.get('asof', '')) > str(row.get('asof', '')):
+        # asof 现在是采集日，幂等判断也必须按采集日比，否则重放旧采集会盖掉新事实。
+        if prior and str(prior.get('asof', '')) > str(day):
             skipped.append({'code': code, 'reason': 'local_fact_is_newer'})
             continue
         if row.get('pledge_shares'):
@@ -58,11 +67,14 @@ def apply(capture, root=ROOT, write=True):
             skipped.append({'code': code, 'reason': f'bound_not_below_gate({bound:.2f}>={limit:.0f})'})
             continue
         entry['pledge_pct'] = {
-            'value': 0.0, 'asof': str(row['asof'])[:10], 'ingested': day,
+            'value': 0.0, 'asof': day, 'ingested': day,
+            'report_period': str(row['asof'])[:10],
             'source': src, 'basis': 'report_top10_bound',
             'note': (f'前十大股东合计 {float(top10):.2f}% 且质押栏全部为「无」→ '
                      f'全口径质押上界 {bound:.2f}% < {limit:.0f}% 闸门；'
-                     f'非 provider 实测值，属上界推断'),
+                     f'非 provider 实测值，属上界推断。报告期 {str(row["asof"])[:10]}；'
+                     f'asof 取采集日 {day}——季报数据在下一份定期报告披露前不变，'
+                     f'20 会话从采集日计，不再按报告期算出「出生即过期」'),
         }
         written.append({'code': code, 'bound': bound, 'top10_pct': float(top10)})
     if write:
