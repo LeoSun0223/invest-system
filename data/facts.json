@@ -5025,8 +5025,8 @@
       "ingested": "2026-10-24"
     },
     "income": {
-      "asof": "2026-12-03",
-      "ingested": "2026-12-03",
+      "asof": "2026-12-04",
+      "ingested": "2026-12-04",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -5051,7 +5051,7 @@
           2.26,
           3.24
         ],
-        "yield_ttm": 4.03,
+        "yield_ttm": 4.01,
         "three_year_yield_median": 8.0,
         "not_st": true,
         "liquidity_pass": true,
@@ -5060,23 +5060,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.06,
-          "forward_pct": 4.06,
-          "provider_pct": 4.03,
-          "price": 49.53,
-          "asof": "2026-12-03",
-          "ingested": "2026-12-03",
+          "ttm_window_pct": 4.05,
+          "forward_pct": 4.05,
+          "provider_pct": 4.01,
+          "price": 49.66,
+          "asof": "2026-12-04",
+          "ingested": "2026-12-04",
           "source": {
-            "path": "backtest/raw/div-20261203.json",
-            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
+            "path": "backtest/raw/div-20261204.json",
+            "sha256": "150c0310b948d90c3031ff76cc9f3115a99249f124aa56500a562e6ac9d902a5",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261203.json",
-        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
+        "path": "staging/income-20261204.json",
+        "sha256": "d48e67c08550bc625a216c78e053eadb4c20dfe37f600103c469d2647987c113"
       }
     }
   },
@@ -7651,8 +7651,8 @@
       "ingested": "2026-11-15"
     },
     "income": {
-      "asof": "2026-12-03",
-      "ingested": "2026-12-03",
+      "asof": "2026-12-04",
+      "ingested": "2026-12-04",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -7677,7 +7677,7 @@
           2.38,
           3.0
         ],
-        "yield_ttm": 7.5,
+        "yield_ttm": 7.38,
         "three_year_yield_median": 6.2,
         "not_st": true,
         "liquidity_pass": true,
@@ -7686,23 +7686,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 7.51,
-          "forward_pct": 7.51,
-          "provider_pct": 7.5,
-          "price": 39.96,
-          "asof": "2026-12-03",
-          "ingested": "2026-12-03",
+          "ttm_window_pct": 7.39,
+          "forward_pct": 7.39,
+          "provider_pct": 7.38,
+          "price": 40.6,
+          "asof": "2026-12-04",
+          "ingested": "2026-12-04",
           "source": {
-            "path": "backtest/raw/div-20261203.json",
-            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
+            "path": "backtest/raw/div-20261204.json",
+            "sha256": "150c0310b948d90c3031ff76cc9f3115a99249f124aa56500a562e6ac9d902a5",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261203.json",
-        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
+        "path": "staging/income-20261204.json",
+        "sha256": "d48e67c08550bc625a216c78e053eadb4c20dfe37f600103c469d2647987c113"
       }
     }
   },
@@ -11227,8 +11227,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-12-03",
-      "ingested": "2026-12-03",
+      "asof": "2026-12-04",
+      "ingested": "2026-12-04",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -11253,7 +11253,7 @@
           0.82,
           0.943
         ],
-        "yield_ttm": 3.23,
+        "yield_ttm": 3.21,
         "three_year_yield_median": 3.47,
         "not_st": true,
         "liquidity_pass": true,
@@ -11262,23 +11262,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.23,
-          "forward_pct": 3.23,
-          "provider_pct": 3.23,
-          "price": 31,
-          "asof": "2026-12-03",
-          "ingested": "2026-12-03",
+          "ttm_window_pct": 3.21,
+          "forward_pct": 3.21,
+          "provider_pct": 3.21,
+          "price": 31.15,
+          "asof": "2026-12-04",
+          "ingested": "2026-12-04",
           "source": {
-            "path": "backtest/raw/div-20261203.json",
-            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
+            "path": "backtest/raw/div-20261204.json",
+            "sha256": "150c0310b948d90c3031ff76cc9f3115a99249f124aa56500a562e6ac9d902a5",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261203.json",
-        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
+        "path": "staging/income-20261204.json",
+        "sha256": "d48e67c08550bc625a216c78e053eadb4c20dfe37f600103c469d2647987c113"
       }
     }
   },
@@ -18701,8 +18701,8 @@
       "ingested": "2026-10-29"
     },
     "income": {
-      "asof": "2026-12-03",
-      "ingested": "2026-12-03",
+      "asof": "2026-12-04",
+      "ingested": "2026-12-04",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -18727,7 +18727,7 @@
           0.883,
           0.505
         ],
-        "yield_ttm": 4.25,
+        "yield_ttm": 4.16,
         "three_year_yield_median": 7.23,
         "not_st": true,
         "liquidity_pass": true,
@@ -18736,23 +18736,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.25,
-          "forward_pct": 4.25,
-          "provider_pct": 4.25,
-          "price": 13.05,
-          "asof": "2026-12-03",
-          "ingested": "2026-12-03",
+          "ttm_window_pct": 4.16,
+          "forward_pct": 4.16,
+          "provider_pct": 4.16,
+          "price": 13.32,
+          "asof": "2026-12-04",
+          "ingested": "2026-12-04",
           "source": {
-            "path": "backtest/raw/div-20261203.json",
-            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
+            "path": "backtest/raw/div-20261204.json",
+            "sha256": "150c0310b948d90c3031ff76cc9f3115a99249f124aa56500a562e6ac9d902a5",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261203.json",
-        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
+        "path": "staging/income-20261204.json",
+        "sha256": "d48e67c08550bc625a216c78e053eadb4c20dfe37f600103c469d2647987c113"
       }
     }
   },
@@ -19992,8 +19992,8 @@
       "ingested": "2026-10-31"
     },
     "income": {
-      "asof": "2026-12-03",
-      "ingested": "2026-12-03",
+      "asof": "2026-12-04",
+      "ingested": "2026-12-04",
       "source": {
         "path": "backtest/raw/div-20261119.json",
         "sha256": "b57eafcb701b74a196c1c8017ba9f3fb56978f3df44fc26effaad3b1fed342dc",
@@ -20018,7 +20018,7 @@
           0.236,
           0.352
         ],
-        "yield_ttm": 3.14,
+        "yield_ttm": 3.1,
         "three_year_yield_median": 4.29,
         "not_st": true,
         "liquidity_pass": true,
@@ -20027,23 +20027,23 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.14,
-          "forward_pct": 3.14,
-          "provider_pct": 3.14,
-          "price": 7.2,
-          "asof": "2026-12-03",
-          "ingested": "2026-12-03",
+          "ttm_window_pct": 3.1,
+          "forward_pct": 3.1,
+          "provider_pct": 3.1,
+          "price": 7.3,
+          "asof": "2026-12-04",
+          "ingested": "2026-12-04",
           "source": {
-            "path": "backtest/raw/div-20261203.json",
-            "sha256": "548175632c2d635d942bc1339cf2d7b50eddf7aca32d417f84c85b5cb4b0631b",
+            "path": "backtest/raw/div-20261204.json",
+            "sha256": "150c0310b948d90c3031ff76cc9f3115a99249f124aa56500a562e6ac9d902a5",
             "provider": "westock-mcp data_dividend"
           },
           "forward_days": 90
         }
       },
       "price_source": {
-        "path": "staging/income-20261203.json",
-        "sha256": "2b6d2f043c11b4422a1cd3d9ac5344fdb720e28b93f2613d96a4d3ac44363448"
+        "path": "staging/income-20261204.json",
+        "sha256": "d48e67c08550bc625a216c78e053eadb4c20dfe37f600103c469d2647987c113"
       }
     }
   },

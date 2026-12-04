@@ -62,3 +62,8 @@
 {"date": "2026-12-03", "code": "sh601988", "name": "中国银行", "yield_ttm": 3.14, "price": 7.2, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-03", "ingested": "2026-12-03"}
 {"date": "2026-12-03", "code": "sh600900", "name": "长江电力", "yield_ttm": 3.23, "price": 31, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-03", "ingested": "2026-12-03"}
 {"date": "2026-12-03", "code": "sh601088", "name": "中国神华", "yield_ttm": 4.03, "price": 49.53, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-03", "ingested": "2026-12-03"}
+{"date": "2026-12-04", "code": "sz000651", "name": "格力电器", "yield_ttm": 7.38, "price": 40.6, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-04", "ingested": "2026-12-04"}
+{"date": "2026-12-04", "code": "sh601009", "name": "南京银行", "yield_ttm": 4.16, "price": 13.32, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-04", "ingested": "2026-12-04"}
+{"date": "2026-12-04", "code": "sh601988", "name": "中国银行", "yield_ttm": 3.1, "price": 7.3, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-04", "ingested": "2026-12-04"}
+{"date": "2026-12-04", "code": "sh600900", "name": "长江电力", "yield_ttm": 3.21, "price": 31.15, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-04", "ingested": "2026-12-04"}
+{"date": "2026-12-04", "code": "sh601088", "name": "中国神华", "yield_ttm": 4.01, "price": 49.66, "source": "data_quote.dividend_ratio_ttm", "asof": "2026-12-04", "ingested": "2026-12-04"}

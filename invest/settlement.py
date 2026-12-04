@@ -95,7 +95,10 @@ def settle(asof, root=ROOT, trades=None, out=None, write=False, cohort='paper'):
             # Repeated later settlement must not recalculate identity solely because asof advanced.
             identity={k:v for k,v in row.items() if k not in ('calculated_asof','data_hash')}
             comparable={k:v for k,v in (prev or {}).items() if k not in ('calculated_asof','data_hash','event_id','correction_of')}
-            if prev and identity==comparable:continue
+            # Compare canonically: `pending` comes back from JSONL as lists while the fresh
+            # run holds tuples, so `==` reported a change every session and appended a
+            # spurious correction row for the same card/window (2026-12-04).
+            if prev and digest(identity)==digest(comparable):continue
             if prev:row['correction_of']=prev.get('event_id') or 'legacy:'+digest(prev)
             row['event_id']='outcome-'+digest(row)[:24];new.append(row)
     if write:
