@@ -49,9 +49,40 @@
  "readback_2026-11-29": {
   "at": "2026-11-29T20:06+08:00",
   "method": "automation_update(view) 拉取两任务云端正文，与本地文件逐段比对（远端接口不返回 hash，故为段级比对，非 sha 相等）",
-  "daily": {"segments": "13/13", "equal": true, "local_sha256": "2aa4d8ccb43edb5e0e543b6c222ad926027140ad2f84ecb7406b92e306a33310", "bytes": 6111},
-  "weekly": {"segments": "7/7", "equal": true, "local_sha256": "5706e4aaf1ec544a3ab4525ac92e1d00ca615a749c304fc2a79b8f7a5e3432d2", "bytes": 1935},
+  "daily": {
+   "segments": "13/13",
+   "equal": true,
+   "local_sha256": "2aa4d8ccb43edb5e0e543b6c222ad926027140ad2f84ecb7406b92e306a33310",
+   "bytes": 6111
+  },
+  "weekly": {
+   "segments": "7/7",
+   "equal": true,
+   "local_sha256": "5706e4aaf1ec544a3ab4525ac92e1d00ca615a749c304fc2a79b8f7a5e3432d2",
+   "bytes": 1935
+  },
   "schedule_unchanged": true,
   "changed_this_week": false
+ },
+ "readback_2026-12-07": {
+  "at": "2026-12-07T20:05:00+08:00",
+  "run": "weekly-2026-12-04",
+  "method": "automation_update(view) 实读两任务云端正文，段级 + 关键约束句比对；远端接口不返回 hash，未做 sha 相等声明",
+  "daily_segments": "13/13",
+  "weekly_segments": "7/7",
+  "daily_local_sha256": "2aa4d8ccb43edb5e0e543b6c222ad926027140ad2f84ecb7406b92e306a33310",
+  "weekly_local_sha256": "5706e4aaf1ec544a3ab4525ac92e1d00ca615a749c304fc2a79b8f7a5e3432d2",
+  "changed": false,
+  "note": "正文零改动，字节 6111B/1935B 持平；但本次周任务实际执行在 2026-12-07 19:54（周一晚），与 rrule SU 20:00 不符，需查调度或离线补跑",
+  "tasks": {
+   "daily": {
+    "status": "ACTIVE",
+    "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=15;BYMINUTE=30"
+   },
+   "weekly": {
+    "status": "ACTIVE",
+    "rrule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0"
+   }
+  }
  }
 }
