@@ -940,58 +940,6 @@
       "bucket": "core",
       "can_create_card": false,
       "far_days": 0
-    },
-    {
-      "code": "sh601919",
-      "name": "中远海控",
-      "first_seen": "2026-11-26",
-      "inbox_first_seen_date": "2026-11-26",
-      "bucket": "core",
-      "theme": "交通运输",
-      "price_state": "回踩MA20",
-      "status": "回踩MA20",
-      "days_in_pool": 6,
-      "phase_entered": "2026-12-03",
-      "phase_days": 1,
-      "eligibility_state": "PASS",
-      "can_create_card": false,
-      "action": "等待A信号",
-      "close": 17.92,
-      "ma20": 17.476499999999998,
-      "ma60": 16.726,
-      "d20": 0.02537693474093805,
-      "eligibility": {
-        "state": "PASS",
-        "failures": [],
-        "unknown": []
-      },
-      "far_days": 0
-    },
-    {
-      "code": "sh600887",
-      "name": "伊利股份",
-      "first_seen": "2026-12-02",
-      "inbox_first_seen_date": "2026-12-02",
-      "bucket": "core",
-      "theme": "UNKNOWN",
-      "price_state": "回踩MA20",
-      "status": "回踩MA20",
-      "days_in_pool": 2,
-      "phase_entered": "2026-12-04",
-      "phase_days": 0,
-      "eligibility_state": "PASS",
-      "can_create_card": false,
-      "action": "等待A信号",
-      "close": 33.39,
-      "ma20": 32.45,
-      "ma60": 29.424666666666667,
-      "d20": 0.028967642526964488,
-      "eligibility": {
-        "state": "PASS",
-        "failures": [],
-        "unknown": []
-      },
-      "far_days": 0
     }
   ],
   "inbox": [
@@ -3033,6 +2981,62 @@
         "unknown": []
       },
       "far_days": 0
+    },
+    {
+      "code": "sh601919",
+      "name": "中远海控",
+      "first_seen": "2026-11-26",
+      "inbox_first_seen_date": "2026-11-26",
+      "bucket": "core",
+      "theme": "交通运输",
+      "price_state": "回踩MA20",
+      "status": "回踩MA20",
+      "days_in_pool": 6,
+      "phase_entered": "2026-12-03",
+      "phase_days": 1,
+      "eligibility_state": "PASS",
+      "can_create_card": false,
+      "action": "等待A信号",
+      "close": 17.92,
+      "ma20": 17.476499999999998,
+      "ma60": 16.726,
+      "d20": 0.02537693474093805,
+      "eligibility": {
+        "state": "PASS",
+        "failures": [],
+        "unknown": []
+      },
+      "far_days": 0,
+      "exit_reason": "WEEKLY_CAPACITY",
+      "exit_date": "2026-12-04"
+    },
+    {
+      "code": "sh600887",
+      "name": "伊利股份",
+      "first_seen": "2026-12-02",
+      "inbox_first_seen_date": "2026-12-02",
+      "bucket": "core",
+      "theme": "UNKNOWN",
+      "price_state": "回踩MA20",
+      "status": "回踩MA20",
+      "days_in_pool": 2,
+      "phase_entered": "2026-12-04",
+      "phase_days": 0,
+      "eligibility_state": "PASS",
+      "can_create_card": false,
+      "action": "等待A信号",
+      "close": 33.39,
+      "ma20": 32.45,
+      "ma60": 29.424666666666667,
+      "d20": 0.028967642526964488,
+      "eligibility": {
+        "state": "PASS",
+        "failures": [],
+        "unknown": []
+      },
+      "far_days": 0,
+      "exit_reason": "WEEKLY_CAPACITY",
+      "exit_date": "2026-12-04"
     }
   ],
   "_pending": {
@@ -3329,7 +3333,7 @@
   },
   "holding_count": 9,
   "pool_counts": {
-    "core": 17,
+    "core": 15,
     "theme": 3,
     "inbox": 26,
     "income": 5

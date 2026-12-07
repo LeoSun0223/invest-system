@@ -590,3 +590,5 @@
 {"event_id": "pool-b9c8bb71f8b7cc0f1a8d", "date": "2026-12-04", "code": "sh688041", "from": "inbox", "to": "inbox", "price_state": "破MA60", "eligibility_state": "PASS", "rule_version": "1.9.5", "account_id": "paper", "schema_version": 2}
 {"event_id": "pool-382546cdb53136174a41", "date": "2026-12-04", "code": "sz300014", "from": "inbox", "to": "inbox", "price_state": "破MA60", "eligibility_state": "PASS", "rule_version": "1.9.5", "account_id": "paper", "schema_version": 2}
 {"event_id": "pool-7aa3f1d40398705d2b57", "date": "2026-12-04", "code": "sh688072", "from": "inbox", "to": "inbox", "price_state": "均线未金叉", "eligibility_state": "PASS", "rule_version": "1.9.5", "account_id": "paper", "schema_version": 2}
+{"event_id": "capacity-8136787d4b893b09196e", "date": "2026-12-04", "code": "sh601919", "from": "core", "to": "rejected", "action": "CAPACITY_EXIT", "account_id": "paper", "rule_version": "1.9.5", "schema_version": 2}
+{"event_id": "capacity-b3b038c524669dbb513d", "date": "2026-12-04", "code": "sh600887", "from": "core", "to": "rejected", "action": "CAPACITY_EXIT", "account_id": "paper", "rule_version": "1.9.5", "schema_version": 2}
