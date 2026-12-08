@@ -1,0 +1,171 @@
+{
+ "captured": "2026-12-08",
+ "source": "westock-mcp data_dividend",
+ "codes": {
+  "sz000651": {
+   "plans": [
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "20.00",
+     "dividendFlag": "是",
+     "dividendPlan": "10派20.000元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260827",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20251231",
+     "rightRegDate": "20260826",
+     "totalCashDiviComRMB": "11201820282.00",
+     "tranAddShareRatio": ""
+    },
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "10.00",
+     "dividendFlag": "是",
+     "dividendPlan": "10派10.000元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260123",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20250930",
+     "rightRegDate": "20260122",
+     "totalCashDiviComRMB": "5585138741.00",
+     "tranAddShareRatio": ""
+    }
+   ],
+   "price": 40.56
+  },
+  "sh601009": {
+   "plans": [
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "3.31",
+     "dividendFlag": "是",
+     "dividendPlan": "10派3.312元",
+     "dividendType": "有分红",
+     "exDiviDate": "20261125",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20260630",
+     "rightRegDate": "20261124",
+     "totalCashDiviComRMB": "4095060742.89",
+     "tranAddShareRatio": ""
+    },
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "2.23",
+     "dividendFlag": "是",
+     "dividendPlan": "10派2.229元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260615",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20251231",
+     "rightRegDate": "20260612",
+     "totalCashDiviComRMB": "2756457317.27",
+     "tranAddShareRatio": ""
+    }
+   ],
+   "price": 13.31
+  },
+  "sh601988": {
+   "plans": [
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "1.19",
+     "dividendFlag": "是",
+     "dividendPlan": "10派1.190元",
+     "dividendType": "有分红",
+     "exDiviDate": "20261211",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20260630",
+     "rightRegDate": "20261210",
+     "totalCashDiviComRMB": "38343277005.87",
+     "tranAddShareRatio": ""
+    },
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "1.17",
+     "dividendFlag": "是",
+     "dividendPlan": "10派1.169元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260710",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20251231",
+     "rightRegDate": "20260709",
+     "totalCashDiviComRMB": "37666630941.06",
+     "tranAddShareRatio": ""
+    }
+   ],
+   "price": 7.14
+  },
+  "sh600900": {
+   "plans": [
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "7.90",
+     "dividendFlag": "是",
+     "dividendPlan": "10派7.900元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260717",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20251231",
+     "rightRegDate": "20260716",
+     "totalCashDiviComRMB": "19329891995.64",
+     "tranAddShareRatio": ""
+    },
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "2.10",
+     "dividendFlag": "是",
+     "dividendPlan": "10派2.100元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260212",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20250930",
+     "rightRegDate": "20260211",
+     "totalCashDiviComRMB": "5138325720.36",
+     "tranAddShareRatio": ""
+    }
+   ],
+   "price": 30.5
+  },
+  "sh601088": {
+   "plans": [
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "9.80",
+     "dividendFlag": "是",
+     "dividendPlan": "10派9.800元",
+     "dividendType": "有分红",
+     "exDiviDate": "20261026",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20260630",
+     "rightRegDate": "20261023",
+     "totalCashDiviComRMB": "21255645617.92",
+     "tranAddShareRatio": ""
+    },
+    {
+     "bonusShareRatio": "",
+     "cashDiviRMB": "10.30",
+     "dividendFlag": "是",
+     "dividendPlan": "10派10.300元",
+     "dividendType": "有分红",
+     "exDiviDate": "20260713",
+     "procedure": "方案实施",
+     "proposalSn": 1,
+     "reportEndDate": "20251231",
+     "rightRegDate": "20260710",
+     "totalCashDiviComRMB": "22340117333.12",
+     "tranAddShareRatio": ""
+    }
+   ],
+   "price": 49.5
+  }
+ }
+}

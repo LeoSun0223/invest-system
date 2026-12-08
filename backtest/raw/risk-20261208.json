@@ -1,0 +1,58 @@
+{
+ "captured": "2026-12-08",
+ "provider": "westock-mcp data_risk(pledge/unlock/goodwill)",
+ "note": "只采集 3 只；商誉与 F19 未到期的其余池内成员未重采",
+ "labels": {},
+ "checked_labels": [],
+ "pledge": {
+  "sh688256": {
+   "value": 0.0,
+   "asof": "2026-12-08",
+   "note": "data_risk 返回 pledgeRatio=0（provider 原值，百分数）；同时返回 pledgeNum=1、totalPledge=2.82（万股），质押股数相对总股本可忽略、ratio 四舍五入为 0，故按 provider 原值写 0.0 而非 null。注意 pledge.date 字段为空字符串，asof 仅代表采集日，非质押公告日。"
+  },
+  "sh601607": {
+   "value": null,
+   "asof": "2026-12-08",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh601689": {
+   "value": null,
+   "asof": "2026-12-08",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  }
+ },
+ "unlock": {
+  "sh688256": {
+   "value": 0.0,
+   "asof": "2026-12-08",
+   "note": "data_risk unlock 非空（26 条，13 条重复两遍），但 infoPublDate 全为 2026-04-09，均早于采集日；provider 未给解禁日期与比例字段，仅给实际解禁股数绝对值，无法按比例累加。按公告日判断未来 90 日（至 2027-03-08）无解禁，value=0.0；口径=记录 infoPublDate 均在过去，非空数组折算 0。"
+  },
+  "sh601607": {
+   "value": 0.0,
+   "asof": "2026-12-08",
+   "note": "data_risk unlock 返回空，未来 90 日无解禁"
+  },
+  "sh601689": {
+   "value": 0.0,
+   "asof": "2026-12-08",
+   "note": "data_risk unlock 返回空，未来 90 日无解禁"
+  }
+ },
+ "goodwill": {
+  "sh688256": {
+   "value": null,
+   "asof": "2026-12-08",
+   "note": "data_risk 不支持 goodwill 类型（返回『未知风险事件类型: goodwill』）；data_finance balance fields=all 取 2026-09-30 与 2026-06-30 两期均无 GoodWill 科目，判定资产负债表无商誉科目，保持 null 不写 0。"
+  },
+  "sh601607": {
+   "value": 15.9458,
+   "asof": "2026-12-08",
+   "note": "provider 无 goodwillRatio 字段，用 data_finance balance(2026-09-30) GoodWill=12652019687.62 / 归母净资产SEWithoutMI=79343843010.25 计算，basis=goodwill/net_assets；按总资产口径为 5.2271%。"
+  },
+  "sh601689": {
+   "value": 1.3761,
+   "asof": "2026-12-08",
+   "note": "provider 无 goodwillRatio 字段，用 data_finance balance(2026-09-30) GoodWill=340475037.28 / 归母净资产SEWithoutMI=24742427149.40 计算，basis=goodwill/net_assets；按总资产口径为 0.7818%。"
+  }
+ }
+}
