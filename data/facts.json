@@ -5067,7 +5067,7 @@
       "value": 0.4699
     },
     "income": {
-      "asof": "2026-12-08",
+      "asof": "2026-12-09",
       "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
       "detail": {
         "computed_yield": 3.26,
@@ -5095,25 +5095,25 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 3.28,
-          "forward_pct": 3.28,
-          "provider_pct": 3.28,
-          "price": 30.5,
-          "asof": "2026-12-08",
-          "ingested": "2026-12-08",
+          "ttm_window_pct": 3.29,
+          "forward_pct": 3.29,
+          "provider_pct": 3.29,
+          "price": 30.4,
+          "asof": "2026-12-09",
+          "ingested": "2026-12-09",
           "source": {
-            "path": "backtest/raw/div-20261208.json",
-            "sha256": "b6fe4f49d0d3263bc9ba303f08c95e1f041fb7ad2cbecc559087434f393ed17e",
-            "provider": "westock-mcp data_dividend"
+            "path": "backtest/raw/div-20261209.json",
+            "sha256": "d1ce89aa970898c26bb0c999ab5b9898720542546373407264a1c7a3a1f7092d",
+            "provider": "westock-mcp data_dividend (years=4, 逐只调用；批量 codes 返回空)"
           },
           "forward_days": 90
         },
-        "yield_ttm": 3.28
+        "yield_ttm": 3.29
       },
-      "ingested": "2026-12-08",
+      "ingested": "2026-12-09",
       "price_source": {
-        "path": "staging/income-20261208.json",
-        "sha256": "46d873985ba8499b8982f7a2d8c002835d463e8e9b6f3391c142b82e37a21ff7"
+        "path": "staging/income-20261209.json",
+        "sha256": "b982e23a5c36b1fcfe2028ef91c9dcbe11fe54a1adddfb00dc0a77972addfb20"
       },
       "source": {
         "path": "backtest/raw/div-20261119.json",
@@ -5651,7 +5651,7 @@
       "value": 0.0964
     },
     "income": {
-      "asof": "2026-12-08",
+      "asof": "2026-12-09",
       "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
       "detail": {
         "computed_yield": 3.99,
@@ -5679,25 +5679,25 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.16,
-          "forward_pct": 4.16,
-          "provider_pct": 4.16,
-          "price": 13.31,
-          "asof": "2026-12-08",
-          "ingested": "2026-12-08",
+          "ttm_window_pct": 4.2,
+          "forward_pct": 4.2,
+          "provider_pct": 4.2,
+          "price": 13.2,
+          "asof": "2026-12-09",
+          "ingested": "2026-12-09",
           "source": {
-            "path": "backtest/raw/div-20261208.json",
-            "sha256": "b6fe4f49d0d3263bc9ba303f08c95e1f041fb7ad2cbecc559087434f393ed17e",
-            "provider": "westock-mcp data_dividend"
+            "path": "backtest/raw/div-20261209.json",
+            "sha256": "d1ce89aa970898c26bb0c999ab5b9898720542546373407264a1c7a3a1f7092d",
+            "provider": "westock-mcp data_dividend (years=4, 逐只调用；批量 codes 返回空)"
           },
           "forward_days": 90
         },
-        "yield_ttm": 4.16
+        "yield_ttm": 4.2
       },
-      "ingested": "2026-12-08",
+      "ingested": "2026-12-09",
       "price_source": {
-        "path": "staging/income-20261208.json",
-        "sha256": "46d873985ba8499b8982f7a2d8c002835d463e8e9b6f3391c142b82e37a21ff7"
+        "path": "staging/income-20261209.json",
+        "sha256": "b982e23a5c36b1fcfe2028ef91c9dcbe11fe54a1adddfb00dc0a77972addfb20"
       },
       "source": {
         "path": "backtest/raw/div-20261119.json",
@@ -6164,7 +6164,7 @@
       "value": 0.0
     },
     "income": {
-      "asof": "2026-12-08",
+      "asof": "2026-12-09",
       "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
       "detail": {
         "computed_yield": 3.97,
@@ -6192,25 +6192,25 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 4.06,
-          "forward_pct": 4.06,
-          "provider_pct": 4.03,
-          "price": 49.5,
-          "asof": "2026-12-08",
-          "ingested": "2026-12-08",
+          "ttm_window_pct": 4.03,
+          "forward_pct": 4.03,
+          "provider_pct": 4.0,
+          "price": 49.89,
+          "asof": "2026-12-09",
+          "ingested": "2026-12-09",
           "source": {
-            "path": "backtest/raw/div-20261208.json",
-            "sha256": "b6fe4f49d0d3263bc9ba303f08c95e1f041fb7ad2cbecc559087434f393ed17e",
-            "provider": "westock-mcp data_dividend"
+            "path": "backtest/raw/div-20261209.json",
+            "sha256": "d1ce89aa970898c26bb0c999ab5b9898720542546373407264a1c7a3a1f7092d",
+            "provider": "westock-mcp data_dividend (years=4, 逐只调用；批量 codes 返回空)"
           },
           "forward_days": 90
         },
-        "yield_ttm": 4.03
+        "yield_ttm": 4.0
       },
-      "ingested": "2026-12-08",
+      "ingested": "2026-12-09",
       "price_source": {
-        "path": "staging/income-20261208.json",
-        "sha256": "46d873985ba8499b8982f7a2d8c002835d463e8e9b6f3391c142b82e37a21ff7"
+        "path": "staging/income-20261209.json",
+        "sha256": "b982e23a5c36b1fcfe2028ef91c9dcbe11fe54a1adddfb00dc0a77972addfb20"
       },
       "source": {
         "path": "backtest/raw/div-20261119.json",
@@ -9526,7 +9526,7 @@
       "value": 0.0832
     },
     "income": {
-      "asof": "2026-12-08",
+      "asof": "2026-12-09",
       "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
       "detail": {
         "computed_yield": 3.08,
@@ -9553,26 +9553,26 @@
         "years_dividend": 5,
         "yield_cross": {
           "state": "DIVERGENT",
-          "gap_pp": 1.67,
-          "ttm_window_pct": 1.64,
-          "forward_pct": 3.31,
-          "provider_pct": 3.17,
-          "price": 7.14,
-          "asof": "2026-12-08",
-          "ingested": "2026-12-08",
+          "gap_pp": 1.68,
+          "ttm_window_pct": 3.17,
+          "forward_pct": 4.85,
+          "provider_pct": 3.18,
+          "price": 7.12,
+          "asof": "2026-12-09",
+          "ingested": "2026-12-09",
           "source": {
-            "path": "backtest/raw/div-20261208.json",
-            "sha256": "b6fe4f49d0d3263bc9ba303f08c95e1f041fb7ad2cbecc559087434f393ed17e",
-            "provider": "westock-mcp data_dividend"
+            "path": "backtest/raw/div-20261209.json",
+            "sha256": "d1ce89aa970898c26bb0c999ab5b9898720542546373407264a1c7a3a1f7092d",
+            "provider": "westock-mcp data_dividend (years=4, 逐只调用；批量 codes 返回空)"
           },
           "forward_days": 90
         },
-        "yield_ttm": 3.17
+        "yield_ttm": 3.18
       },
-      "ingested": "2026-12-08",
+      "ingested": "2026-12-09",
       "price_source": {
-        "path": "staging/income-20261208.json",
-        "sha256": "46d873985ba8499b8982f7a2d8c002835d463e8e9b6f3391c142b82e37a21ff7"
+        "path": "staging/income-20261209.json",
+        "sha256": "b982e23a5c36b1fcfe2028ef91c9dcbe11fe54a1adddfb00dc0a77972addfb20"
       },
       "source": {
         "path": "backtest/raw/div-20261119.json",
@@ -13811,7 +13811,7 @@
       "value": 0.8799
     },
     "income": {
-      "asof": "2026-12-08",
+      "asof": "2026-12-09",
       "basis": "yield_ttm=行情 dividend_ratio_ttm；3年yield中位数=2023/2024/2025年末交易日 dividend_ratio_ttm 的中位数；分红按除权年份归集（每10股派现÷10），dividend_totals 为 2023/2024/2025 每股年化总额；years_dividend 为 2021-2025 有现金分红的年数",
       "detail": {
         "computed_yield": 7.36,
@@ -13839,25 +13839,25 @@
         "yield_cross": {
           "state": "OK",
           "gap_pp": 0.0,
-          "ttm_window_pct": 7.4,
-          "forward_pct": 7.4,
-          "provider_pct": 7.39,
-          "price": 40.56,
-          "asof": "2026-12-08",
-          "ingested": "2026-12-08",
+          "ttm_window_pct": 7.7,
+          "forward_pct": 7.7,
+          "provider_pct": 7.69,
+          "price": 38.98,
+          "asof": "2026-12-09",
+          "ingested": "2026-12-09",
           "source": {
-            "path": "backtest/raw/div-20261208.json",
-            "sha256": "b6fe4f49d0d3263bc9ba303f08c95e1f041fb7ad2cbecc559087434f393ed17e",
-            "provider": "westock-mcp data_dividend"
+            "path": "backtest/raw/div-20261209.json",
+            "sha256": "d1ce89aa970898c26bb0c999ab5b9898720542546373407264a1c7a3a1f7092d",
+            "provider": "westock-mcp data_dividend (years=4, 逐只调用；批量 codes 返回空)"
           },
           "forward_days": 90
         },
-        "yield_ttm": 7.39
+        "yield_ttm": 7.69
       },
-      "ingested": "2026-12-08",
+      "ingested": "2026-12-09",
       "price_source": {
-        "path": "staging/income-20261208.json",
-        "sha256": "46d873985ba8499b8982f7a2d8c002835d463e8e9b6f3391c142b82e37a21ff7"
+        "path": "staging/income-20261209.json",
+        "sha256": "b982e23a5c36b1fcfe2028ef91c9dcbe11fe54a1adddfb00dc0a77972addfb20"
       },
       "source": {
         "path": "backtest/raw/div-20261119.json",
