@@ -898,32 +898,6 @@
       "bucket": "core",
       "can_create_card": false,
       "far_days": 0
-    },
-    {
-      "code": "sh601939",
-      "name": "建设银行",
-      "first_seen": "2026-12-02",
-      "inbox_first_seen_date": "2026-12-02",
-      "bucket": "core",
-      "theme": "UNKNOWN",
-      "price_state": "回踩MA20",
-      "status": "回踩MA20",
-      "days_in_pool": 5,
-      "phase_entered": "2026-12-04",
-      "phase_days": 3,
-      "eligibility_state": "PASS",
-      "can_create_card": false,
-      "action": "等待A信号",
-      "close": 11.85,
-      "ma20": 12.313500000000001,
-      "ma60": 11.6915,
-      "d20": -0.037641612863929974,
-      "eligibility": {
-        "state": "PASS",
-        "failures": [],
-        "unknown": []
-      },
-      "far_days": 0
     }
   ],
   "inbox": [
@@ -3171,6 +3145,34 @@
         ]
       },
       "far_days": 0
+    },
+    {
+      "code": "sh601939",
+      "name": "建设银行",
+      "first_seen": "2026-12-02",
+      "inbox_first_seen_date": "2026-12-02",
+      "bucket": "core",
+      "theme": "UNKNOWN",
+      "price_state": "回踩MA20",
+      "status": "回踩MA20",
+      "days_in_pool": 5,
+      "phase_entered": "2026-12-04",
+      "phase_days": 3,
+      "eligibility_state": "PASS",
+      "can_create_card": false,
+      "action": "等待A信号",
+      "close": 11.85,
+      "ma20": 12.313500000000001,
+      "ma60": 11.6915,
+      "d20": -0.037641612863929974,
+      "eligibility": {
+        "state": "PASS",
+        "failures": [],
+        "unknown": []
+      },
+      "far_days": 0,
+      "exit_reason": "WEEKLY_CAPACITY",
+      "exit_date": "2026-12-09"
     }
   ],
   "_pending": {
@@ -3467,7 +3469,7 @@
   },
   "holding_count": 9,
   "pool_counts": {
-    "core": 16,
+    "core": 15,
     "theme": 3,
     "inbox": 25,
     "income": 5
