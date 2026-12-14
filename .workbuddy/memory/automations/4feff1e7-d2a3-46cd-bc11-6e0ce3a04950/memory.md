@@ -339,3 +339,13 @@
 - 格力今日破 MA60（38.98 < 39.104，量比 2.82），MA60_3D 第 1 日；距止损 37.574 仅 3.74%。
 - 提交 3d25c46（已自动推送），日报 signals/2026-12-09.md 14 节完整。
 - 待拍板：退市名单冻结怎么办、9 只核心 theme、质押 UNKNOWN 3 只、南京 yield 口径、待删除 4 只。
+
+## 2026-12-14（周一）——取数工具未挂载，全流程停止，未写业务资产
+- 无 maintenance.json；check ok=true/errors=[]/ready=false、PASS 39/UNKNOWN 4；selfcheck 4/4 PASS。
+- **阻塞**：westock-mcp 报告 connected，但会话未挂载任何行情工具（data_kline/data_quote/data_risk 全部 not available，工具检索 kline/quote/watchlist 无匹配）→ 取数 0/313，交易日未验证。按规则不借其他数据源、不联网抓价、不倒填。未写 ledger / 未改 state / 未发布行情 / 未跑 plan-apply / 未同步云端（outbox 42 项原样保留）。
+- settle --asof 2026-12-14 直接报 `benchmark asof unavailable`；levels 与 settle --dry-run 只能以 12-09 为数据日跑，已在日报标注非今日价。
+- 悬空：`Tc10f1285ddc47dc5` sh600028 READY，fill_due 2026-12-10、跳空线 6.0358、1600 股/9390.06、止损 5.4113。恢复取数后按 12-10 开盘回补并标 late_fill=true（25 根窗口仍覆盖 12-10）。
+- 12-10 到期 21 条 outcome 未写（paper 4 / shadow 17），复用 weekly-2026-12-09.md 口径，不重算。
+- **最大风险兑现**：facts 里 328 条 not_delisting 的 asof 全是 2026-11-12，截至 12-09 用掉 19 个交易日，12-10 即第 20 个 → 下一个有效数据日全池资格转 stale/UNKNOWN、新开仓全停；provider 快照冻结使刷新推不动 asof。已在日报 ⑭-1 给出 A/B/C 并推荐 B（给 not_delisting 写 expires，同 F19/商誉机制，不新增字段）。
+- 调度缺口扩大到 3 个交易日（12-10/11/14 无 daily 运行），signals 停 12-09；周报 weekly-2026-12-09.md 于今日 19:28 生成并已记录该缺口。
+- 日报 signals/2026-12-14.md 已落盘（14 节，各节标明未执行原因）。今日未改任何流程。
