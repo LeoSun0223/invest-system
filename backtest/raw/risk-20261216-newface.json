@@ -1,0 +1,28 @@
+{
+ "captured": "2026-12-16",
+ "provider": "westock-mcp data_risk(pledge/unlock) + data_finance balance(goodwill)",
+ "note": "新面孔 sz300015 爱尔眼科 资格事实补采（F19 已有 asof 2026-10-30 值 11，不重采）",
+ "labels": {},
+ "checked_labels": [],
+ "pledge": {
+  "sz300015": {
+   "value": 11.25,
+   "asof": "2026-12-16",
+   "note": "data_risk 返回 pledgeRatio=11.25（provider 原值，百分数）；pledge.date=空串，asof 为采集日"
+  }
+ },
+ "unlock": {
+  "sz300015": {
+   "value": 0.0,
+   "asof": "2026-12-16",
+   "note": "data_risk unlock 返回空，未来90日无解禁"
+  }
+ },
+ "goodwill": {
+  "sz300015": {
+   "value": 42.7628,
+   "asof": "2026-12-16",
+   "note": "data_finance balance 2026-09-30 GoodWill=9697804718.44 / SEWithoutMI=22678138003.44 = 42.7628%（basis=goodwill/net_assets；公告日 2026-10-30）"
+  }
+ }
+}

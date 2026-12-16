@@ -349,3 +349,27 @@
 - **最大风险兑现**：facts 里 328 条 not_delisting 的 asof 全是 2026-11-12，截至 12-09 用掉 19 个交易日，12-10 即第 20 个 → 下一个有效数据日全池资格转 stale/UNKNOWN、新开仓全停；provider 快照冻结使刷新推不动 asof。已在日报 ⑭-1 给出 A/B/C 并推荐 B（给 not_delisting 写 expires，同 F19/商誉机制，不新增字段）。
 - 调度缺口扩大到 3 个交易日（12-10/11/14 无 daily 运行），signals 停 12-09；周报 weekly-2026-12-09.md 于今日 19:28 生成并已记录该缺口。
 - 日报 signals/2026-12-14.md 已落盘（14 节，各节标明未执行原因）。今日未改任何流程。
+
+## 2026-12-15（周二）——恢复首日全链路跑通，退市快照冻结致全池 UNKNOWN、0 建卡
+- 无维护锁；交易日成立（日历 + 510300 最后一根 12-15 收 4.065、−0.12%）。取数 313/313，4 批 80/80/80/73，limit=25，逐批集合与 batches 全等、唯一 313、跨批 0；当日 amount/exchange 零缺口，流动性 313 PASS。
+- **QFQ_REBASE 第 7 次 sh601136**：3 段翻页 516 根整段替换（备份 backups/qfq-20261215/），重发批 2。
+- **阻塞**：`tool_label risk_delisting` 快照冻结 2026-11-12（已 23 个交易日 > 20 日 TTL），`not_delisting` 全池 stale → 资格 PASS 39/UNKNOWN 4 → **UNKNOWN 45/45**，核心 15 + 主题 3 全部回落收件箱；core 0 / theme 0 / inbox 45 / income 5 / rejected 51；6 个 A 全部 REJECTED/WAIT_POOL_OR_ELIGIBILITY（601825、002142、002179、002714、300122、301269），0 建卡 0 成交。未绕过、未写假 asof。
+- 补记：sh600028 漏成交卡 12-10 开盘 5.88 ≤ 跳空线 6.0358 → fill 5.88882、1500 股 8,833.23、`late_fill=true`、复核 2027-01-08（单独 reconciliation plan 提交）；回放补记 12-11 恒瑞清仓（STAGNATION_20D @48.9265）、12-14 川投减 300（剩 200）/邮储减 900（剩 800）。持仓 9。
+- 收息：income-refresh 5/5；income-cross 5/5 OK gap 0.00pp（中行恢复一致）；全部 PASS/WAIT，无首批；家电 100% 豁免已过 13 日、到期 12-24、禁加仓。
+- settle：paper +16（累计 32）、shadow +56（累计 136），共 168 行；shadow entry_gaps 仍 15。selfcheck 4/4 PASS；check ok errors=[]，ready=false 因 45 只缺完整资格。
+- 云端 21 move + 1 batch_add + 1 note「收息」（超基线 4，已记录原因），逐组读回全等，sync-ack verified（d800e5a7…）；清理遗留 sh601939（核心→收件箱→待删除）、sh600276 持仓→待删除；持仓组按 paper∪real=16 比。
+- 净值 99,223.16（现金 44,696.16，仓位 54.95%，浮亏 −1.69%）；滚动 20 日窗（11-18~12-15）paper −1.486% vs 基准 +0.172% = **−1.659pp、扣成本 −1.959pp 未达标**；真实 ETF −33.51%（总资产 100,091.97，12-04 约定不清仓）。
+- 备注读回第 9 次失败；质押 null 12 只、goodwill 缺 3 只；2027 日历 provisional。日报 signals/2026-12-15.md 14 节完整。
+- 待拍板：退市快照冻结处置（A人工补采 / B not_delisting 写 expires / C换源）、质押 null 12 只、南京 yield 口径、待删除 6 只是否彻底删、2027 日历。
+
+## 2026-12-16（周三）——退市冻结第 2 日 A=6 全挡 0 建卡，邮储清仓，QFQ 2 只整段替换
+- 无维护锁；交易日成立（日历 + 510300 收 4.071、+0.15%、额 39.27 亿）。取数 313/313，4 批 80/80/80/73，limit=25，逐批 set 全等、唯一 313、跨批 0；当日 amount/exchange 零缺口，流动性 313 PASS。
+- **QFQ_REBASE 2 只**：sh601788、sh600887 各分 3 页 750 根全历史整段替换（备份 backups/qfq-20261216/），重发批 2 通过。
+- 退市快照仍冻结 2026-11-12（24 个交易日 >20 TTL），45 只 inbox 全 UNKNOWN；**A=6 全 REJECTED/WAIT_POOL_OR_ELIGIBILITY**：3 FAIL（sh600585/sh600023 f19=0+KNOWN_LOGIC_BREAK、sz300015 goodwill 42.7628%），3 UNKNOWN（sh601825 缺商誉、sz002179 缺质押、sz300760 仅退市 stale）；0 建卡 0 成交。
+- **清仓**：T60165820261112 sh601658 卖 800 股 STAGNATION_20D @5.51172，卡 CLOSED；持仓 8；新面孔 3 只入箱→rejected；core 0/theme 0/inbox 45/income 5，rejected 54。
+- 事实：ST 快照 12-15 命中 0；risk 18 只（pledge 5 有效/13 null、unlock 18=0）；sz300015 补采 pledge 11.25/unlock0/goodwill 42.7628%；F19/商誉 expires 2027-04-30。质押无效 12 只、商誉缺 2 只。
+- 收息 5/5 刷新 + cross 5/5 gap 0.00pp；格力 PASS WAIT_SECOND，南京/中行/神华 WAIT_BELOW_MEDIAN，长电 WAIT_BELOW_MIN_YIELD；无首批卡；豁免 BEFORE_POLICY、11-26 起 14 日、12-24 到期、家电 100% 超限禁加仓。
+- settle：paper +3（35 行）/shadow +11（147 行），outcomes 182；entry_gaps 15。selfcheck 4/4 PASS；check ok errors=[]，ready=false。
+- 云端 2 写（move sh601658 持仓→待删除、note sz000651 收息），逐组读回全等 + sync-ack verified（1880b2a9…）；备注读回第 10 次无法验证。
+- 净值 99,059.54（现金 49,105.54，仓位 50.43%，浮亏 −1.99%）；滚动 20 日（11-19~12-16）−1.546% vs 基准 +0.271% = −1.817pp，扣成本 −2.117pp 未达标；真实 ETF −33.38%。
+- 日报 signals/2026-12-16.md 14 节落盘。

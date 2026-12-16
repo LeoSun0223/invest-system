@@ -1,0 +1,398 @@
+{
+ "captured": "2026-12-15",
+ "provider": "westock-mcp data_risk(pledge/unlock) + data_finance balance(goodwill)",
+ "note": "刷新池内/持仓/A候选 36 只到期的质押/解禁事实；5 只缺商誉的补采/确认无科目",
+ "labels": {},
+ "checked_labels": [],
+ "pledge": {
+  "sh600233": {
+   "value": 0.05,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.05（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh600276": {
+   "value": 0.9,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.9（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh600309": {
+   "value": 3.95,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=3.95（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh600406": {
+   "value": 0.03,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.03（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh600674": {
+   "value": 4.0,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=4（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh600803": {
+   "value": 19.73,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=19.73（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601077": {
+   "value": 4.54,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=4.54（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601138": {
+   "value": 0.29,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.29（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601288": {
+   "value": 0.05,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.05（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601328": {
+   "value": 0.47,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.47（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601398": {
+   "value": 0.15,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.15（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601607": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh601658": {
+   "value": 0.22,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.22（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601689": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh601825": {
+   "value": 1.64,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=1.64（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh601998": {
+   "value": 0.17,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.17（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh603259": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.0（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sh688041": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh688506": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sz000333": {
+   "value": 0.85,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.85（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz000651": {
+   "value": 17.58,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=17.58（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz002028": {
+   "value": 0.02,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.02（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz002142": {
+   "value": 0.05,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.05（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz002179": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sz002475": {
+   "value": 14.06,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=14.06（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz002714": {
+   "value": 0.13,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=0.13（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz300014": {
+   "value": 14.69,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=14.69（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz300760": {
+   "value": 5.08,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=5.08（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz300832": {
+   "value": 13.42,
+   "asof": "2026-12-15",
+   "note": "data_risk 返回 pledgeRatio=13.42（provider 原值，百分数）；pledge.date 为空串，asof 为采集日"
+  },
+  "sz301269": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh603893": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh605117": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sh688072": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sz002050": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sz002371": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  },
+  "sz002463": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_risk pledge 为 null，保持 UNKNOWN 不写 0"
+  }
+ },
+ "unlock": {
+  "sh600233": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh600276": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh600309": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh600406": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh600674": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh600803": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601077": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601138": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601288": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601328": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601398": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601607": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601658": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601689": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601825": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh601998": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh603259": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh688041": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh688506": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz000333": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz000651": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002028": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002142": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002179": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002475": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002714": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz300014": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz300760": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz300832": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz301269": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh603893": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh605117": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sh688072": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002050": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002371": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  },
+  "sz002463": {
+   "value": 0.0,
+   "asof": "2026-12-15",
+   "note": "no_unlock_record_within_90d（data_risk unlock 记录 infoPublDate 均早于采集日，未来90日无解禁）"
+  }
+ },
+ "goodwill": {
+  "sh601825": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_finance balance 2026-09-30 无 GoodWill 字段（银行报表无商誉科目），保持 UNKNOWN 不写 0"
+  },
+  "sh688256": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_finance balance 2026-09-30 无 GoodWill 字段，保持 UNKNOWN 不写 0"
+  },
+  "sz002179": {
+   "value": 0.2755,
+   "asof": "2026-12-15",
+   "note": "data_finance balance 2026-09-30 GoodWill=69121895.47 / SEWithoutMI=25083295559.65 = 0.2755%（basis=goodwill/net_assets）"
+  },
+  "sz002714": {
+   "value": null,
+   "asof": "2026-12-15",
+   "note": "data_finance balance 2026-09-30 无 GoodWill 字段，保持 UNKNOWN 不写 0"
+  },
+  "sz301269": {
+   "value": 0.8494,
+   "asof": "2026-12-15",
+   "note": "data_finance balance 2026-09-30 GoodWill=45735983.68 / SEWithoutMI=5384740450.55 = 0.8494%（basis=goodwill/net_assets）"
+  }
+ }
+}
