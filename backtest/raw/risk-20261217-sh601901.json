@@ -1,0 +1,28 @@
+{
+ "captured": "2026-12-17",
+ "provider": "westock-mcp data_risk + data_finance balance",
+ "note": "A信号 sh601901 补采",
+ "labels": {},
+ "checked_labels": [],
+ "pledge": {
+  "sh601901": {
+   "value": 0.49,
+   "asof": "2026-12-17",
+   "note": "data_risk pledgeRatio=0.49（provider 原值，百分数）"
+  }
+ },
+ "unlock": {
+  "sh601901": {
+   "value": 0.0,
+   "asof": "2026-12-17",
+   "note": "data_risk unlock 返回空，未来90日无解禁"
+  }
+ },
+ "goodwill": {
+  "sh601901": {
+   "value": 7.9808,
+   "asof": "2026-12-17",
+   "note": "data_finance balance 2026-09-30 GoodWill=4340207334.430001 / SEWithoutMI=54382832766.9 = 7.9808%（basis=goodwill/net_assets）"
+  }
+ }
+}

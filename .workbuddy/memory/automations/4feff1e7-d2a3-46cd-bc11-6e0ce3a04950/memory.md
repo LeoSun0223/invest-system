@@ -373,3 +373,15 @@
 - 云端 2 写（move sh601658 持仓→待删除、note sz000651 收息），逐组读回全等 + sync-ack verified（1880b2a9…）；备注读回第 10 次无法验证。
 - 净值 99,059.54（现金 49,105.54，仓位 50.43%，浮亏 −1.99%）；滚动 20 日（11-19~12-16）−1.546% vs 基准 +0.271% = −1.817pp，扣成本 −2.117pp 未达标；真实 ETF −33.38%。
 - 日报 signals/2026-12-16.md 14 节落盘。
+
+## 2026-12-17（周四）——退市冻结第 3 日，A=5 全挡 0 建卡，10 只 INBOX_30D 出池，check 现新 error
+- 无维护锁；交易日成立（日历 + 510300 收 4.069、−0.05%、额 66.91 亿）。取数 313/313，4 批 80/80/80/73，limit=25，逐批 set 全等、唯一 313、跨批 0；当日 amount/exchange 零缺口，流动性 313 PASS。
+- **QFQ_REBASE 第 8 次 sh600372**：3 页 750 根整段替换（备份 backups/qfq-20261217/），重发批 1 通过。
+- 退市快照仍冻结 2026-11-12（25 个交易日 >20 TTL），36 只 inbox 全 UNKNOWN；A=5：sh600803 已持仓；sh688036(5)/sh601618(0)/sh688303(0+KNOWN_LOGIC_BREAK) FAIL；sh601901（补采 F19=11、质押0.49、商誉7.9808%）仅退市 stale UNKNOWN；0 建卡 0 成交。
+- **10 只 INBOX_30D 出池**（6 ETF sh510300/500/880/050/180/360 + sh600309/603259/688072/sz300014）+ 3 FAIL → rejected；三池 0/0/36，income 5，rejected 67，持仓 8。
+- **新缺陷**：check ok=false，"state/HS300 universe union changed; regenerate manifest explicitly"——6 只 ETF 进 rejected 后 check 观测并集 307≠313；未绕过，列 ⑬/⑭。
+- 收息 5/5 + cross 5/5 gap 0.00pp；无首批卡；豁免 BEFORE_POLICY 15 日、12-24 到期、家电 100% 禁加仓。
+- settle paper +3（38）/shadow +17（164），outcomes 202；selfcheck 4/4 PASS。
+- 云端 12 写（超基线 4：1 add + 10 move + 1 note），读回全等 sync-ack verified（16a13fe6…）；备注读回第 11 次失败。
+- 净值 98,895.54（现金 49,105.54，50.35%）；滚动 20 日（11-20~12-17）−2.077% vs 基准 +1.269% = −3.346pp，扣成本 −3.646pp 未达标；真实 ETF −33.29%。
+- 日报 signals/2026-12-17.md 14 节落盘。
